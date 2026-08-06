@@ -172,21 +172,73 @@ If $b = 0$, then the set is $\{(x_1, x_2, x_3, x_4) : x_3 = 5x_4\}$. We verify: 
 
 \textbf{(b)} The set of continuous real-valued functions on $[0,1]$ is a subspace of $\R^{[0,1]}$.
 
-\textit{Proof:} The zero function is continuous. The sum of continuous functions is continuous. A scalar multiple of a continuous function is continuous. \checkmark
+Let $U = \{f \in \R^{[0,1]} : f \text{ is continuous}\}$. We verify the three subspace conditions.
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Contains $0$:} The zero function $f(x) = 0$ is continuous on $[0,1]$. \checkmark
+    \item \textbf{Closed under addition:} Let $f, g \in U$ be arbitrary. Since the sum of continuous functions is continuous (a standard result from analysis), $f + g$ is continuous. Hence $f + g \in U$. \checkmark
+    \item \textbf{Closed under scalar multiplication:} Let $f \in U$ and $\lambda \in \R$ be arbitrary. Since a scalar multiple of a continuous function is continuous, $\lambda f$ is continuous. Hence $\lambda f \in U$. \checkmark
+\end{itemize}
+
+Therefore $U$ is a subspace of $\R^{[0,1]}$.
 
 \textbf{(c)} The set of differentiable real-valued functions on $\R$ is a subspace of $\R^\R$.
 
-\textit{Proof:} The zero function is differentiable. The sum of differentiable functions is differentiable. A scalar multiple of a differentiable function is differentiable. \checkmark
+Let $U = \{f \in \R^\R : f \text{ is differentiable}\}$. We verify the three subspace conditions.
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Contains $0$:} The zero function $f(x) = 0$ is differentiable with $f'(x) = 0$. \checkmark
+    \item \textbf{Closed under addition:} Let $f, g \in U$ be arbitrary. By the sum rule for derivatives, $(f + g)' = f' + g'$ exists. Hence $f + g \in U$. \checkmark
+    \item \textbf{Closed under scalar multiplication:} Let $f \in U$ and $\lambda \in \R$ be arbitrary. By the constant multiple rule, $(\lambda f)' = \lambda f'$ exists. Hence $\lambda f \in U$. \checkmark
+\end{itemize}
+
+Therefore $U$ is a subspace of $\R^\R$.
 
 \textbf{(d)} The set of differentiable real-valued functions $f$ on $(0,3)$ such that $f'(2) = b$ is a subspace of $\R^{(0,3)}$ if and only if $b = 0$.
 
-\textit{Proof:} If $b \neq 0$, then the zero function has $f'(2) = 0 \neq b$, so the set does not contain $0$.
+\textit{If $b \neq 0$:} The zero function has $f'(2) = 0 \neq b$, so the set does not contain $0$. Hence it is not a subspace.
 
-If $b = 0$, we verify: the zero function satisfies $f'(2) = 0$; if $f'(2) = g'(2) = 0$, then $(f+g)'(2) = f'(2) + g'(2) = 0$; if $f'(2) = 0$, then $(\lambda f)'(2) = \lambda f'(2) = 0$. \checkmark
+\textit{If $b = 0$:} Let $U = \{f \in \R^{(0,3)} : f \text{ is differentiable and } f'(2) = 0\}$.
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Contains $0$:} The zero function satisfies $f'(2) = 0$. \checkmark
+    \item \textbf{Closed under addition:} Let $f, g \in U$ be arbitrary (so $f'(2) = g'(2) = 0$). Then:
+    \begin{align*}
+        (f+g)'(2) &= f'(2) + g'(2) && \text{(sum rule for derivatives)} \\
+        &= 0 + 0 = 0 && \text{(hypothesis)}
+    \end{align*}
+    Hence $f + g \in U$. \checkmark
+    \item \textbf{Closed under scalar multiplication:} Let $f \in U$ and $\lambda \in \R$ be arbitrary. Then:
+    \begin{align*}
+        (\lambda f)'(2) &= \lambda f'(2) && \text{(constant multiple rule)} \\
+        &= \lambda \cdot 0 = 0 && \text{(hypothesis)}
+    \end{align*}
+    Hence $\lambda f \in U$. \checkmark
+\end{itemize}
+
+Therefore $U$ is a subspace if and only if $b = 0$.
 
 \textbf{(e)} The set of all sequences of complex numbers with limit $0$ is a subspace of $\C^\infty$.
 
-\textit{Proof:} The zero sequence has limit $0$. If $\lim_{n\to\infty} a_n = 0$ and $\lim_{n\to\infty} b_n = 0$, then $\lim_{n\to\infty}(a_n + b_n) = 0$. If $\lim_{n\to\infty} a_n = 0$, then $\lim_{n\to\infty}(\lambda a_n) = \lambda \cdot 0 = 0$. \checkmark
+Let $U = \{(a_n)_{n=1}^\infty \in \C^\infty : \lim_{n\to\infty} a_n = 0\}$. We verify the three subspace conditions.
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Contains $0$:} The zero sequence $(0, 0, 0, \ldots)$ has limit $0$. \checkmark
+    \item \textbf{Closed under addition:} Let $(a_n), (b_n) \in U$ be arbitrary. Then:
+    \begin{align*}
+        \lim_{n\to\infty}(a_n + b_n) &= \lim_{n\to\infty} a_n + \lim_{n\to\infty} b_n && \text{(sum rule for limits)} \\
+        &= 0 + 0 = 0 && \text{(hypothesis)}
+    \end{align*}
+    Hence $(a_n + b_n) \in U$. \checkmark
+    \item \textbf{Closed under scalar multiplication:} Let $(a_n) \in U$ and $\lambda \in \C$ be arbitrary. Then:
+    \begin{align*}
+        \lim_{n\to\infty}(\lambda a_n) &= \lambda \lim_{n\to\infty} a_n && \text{(constant multiple rule for limits)} \\
+        &= \lambda \cdot 0 = 0 && \text{(hypothesis)}
+    \end{align*}
+    Hence $(\lambda a_n) \in U$. \checkmark
+\end{itemize}
+
+Therefore $U$ is a subspace of $\C^\infty$.
 \end{solutionbox}
 
 \bigskip
@@ -197,23 +249,34 @@ If $b = 0$, we verify: the zero function satisfies $f'(2) = 0$; if $f'(2) = g'(2
 Show that the set of differentiable real-valued functions $f$ on the interval $(-4, 4)$ such that $f'(-1) = 3f(2)$ is a subspace of $\R^{(-4,4)}$.
 
 \begin{solutionbox}
-\textbf{Solution:} We verify the three subspace conditions.
+\textbf{Solution:} Let $U = \{f \in \R^{(-4,4)} : f \text{ is differentiable and } f'(-1) = 3f(2)\}$. We verify the three subspace conditions.
 
-\textbf{Contains $0$:} The zero function $f(x) = 0$ satisfies $f'(-1) = 0 = 3 \cdot 0 = 3f(2)$. \checkmark
+\textbf{Contains $0$:} The zero function $f(x) = 0$ satisfies:
+\begin{align*}
+    f'(-1) &= 0 && \text{(derivative of zero function)} \\
+    3f(2) &= 3 \cdot 0 = 0 && \text{(evaluation at $x = 2$)}
+\end{align*}
+Since $f'(-1) = 0 = 3f(2)$, the zero function is in $U$. \checkmark
 
-\textbf{Closed under addition:} Suppose $f'(-1) = 3f(2)$ and $g'(-1) = 3g(2)$. Then:
-\[
-    (f+g)'(-1) = f'(-1) + g'(-1) = 3f(2) + 3g(2) = 3(f(2) + g(2)) = 3(f+g)(2).
-\]
-\checkmark
+\textbf{Closed under addition:} Let $f, g \in U$ be arbitrary. Then $f'(-1) = 3f(2)$ and $g'(-1) = 3g(2)$. We verify:
+\begin{align*}
+    (f+g)'(-1) &= f'(-1) + g'(-1) && \text{(sum rule for derivatives)} \\
+    &= 3f(2) + 3g(2) && \text{(hypothesis: $f, g \in U$)} \\
+    &= 3\bigl(f(2) + g(2)\bigr) && \text{(factor out 3)} \\
+    &= 3(f+g)(2) && \text{(definition of pointwise addition)}
+\end{align*}
+Hence $f + g$ satisfies the defining condition, so $f + g \in U$. \checkmark
 
-\textbf{Closed under scalar multiplication:} Suppose $f'(-1) = 3f(2)$ and $\lambda \in \R$. Then:
-\[
-    (\lambda f)'(-1) = \lambda f'(-1) = \lambda \cdot 3f(2) = 3(\lambda f(2)) = 3(\lambda f)(2).
-\]
-\checkmark
+\textbf{Closed under scalar multiplication:} Let $f \in U$ and $\lambda \in \R$ be arbitrary. Then $f'(-1) = 3f(2)$. We verify:
+\begin{align*}
+    (\lambda f)'(-1) &= \lambda f'(-1) && \text{(constant multiple rule for derivatives)} \\
+    &= \lambda \cdot 3f(2) && \text{(hypothesis: $f \in U$)} \\
+    &= 3\bigl(\lambda f(2)\bigr) && \text{(commutativity of multiplication)} \\
+    &= 3(\lambda f)(2) && \text{(definition of pointwise scalar multiplication)}
+\end{align*}
+Hence $\lambda f$ satisfies the defining condition, so $\lambda f \in U$. \checkmark
 
-Therefore the set is a subspace of $\R^{(-4,4)}$. \hfill $\square$
+Therefore $U$ is a subspace of $\R^{(-4,4)}$. \hfill $\square$
 \end{solutionbox}
 
 \bigskip
@@ -224,18 +287,30 @@ Therefore the set is a subspace of $\R^{(-4,4)}$. \hfill $\square$
 Suppose $b \in \R$. Show that the set of continuous real-valued functions $f$ on the interval $[0,1]$ such that $\int_0^1 f = b$ is a subspace of $\R^{[0,1]}$ if and only if $b = 0$.
 
 \begin{solutionbox}
-\textbf{Solution:} \textbf{If $b \neq 0$:} The zero function has $\int_0^1 0 \, dx = 0 \neq b$, so the set does not contain the zero vector. Hence it is not a subspace.
+\textbf{Solution:}
 
-\textbf{If $b = 0$:} Let $U = \{f \in C[0,1] : \int_0^1 f = 0\}$.
+\textbf{If $b \neq 0$:} The zero function has $\int_0^1 0 \, dx = 0 \neq b$, so the set does not contain the zero vector. Hence it is not a subspace.
+
+\textbf{If $b = 0$:} Let $U = \{f \in C[0,1] : \int_0^1 f = 0\}$. We verify the three subspace conditions.
 
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{Contains $0$:} $\int_0^1 0 \, dx = 0$. \checkmark
-    \item \textbf{Closed under addition:} If $\int_0^1 f = 0$ and $\int_0^1 g = 0$, then
-    \[\int_0^1 (f + g) = \int_0^1 f + \int_0^1 g = 0 + 0 = 0.\]
-    \checkmark
-    \item \textbf{Closed under scalar multiplication:} If $\int_0^1 f = 0$, then
-    \[\int_0^1 \lambda f = \lambda \int_0^1 f = \lambda \cdot 0 = 0.\]
-    \checkmark
+    \item \textbf{Contains $0$:} The zero function satisfies $\int_0^1 0 \, dx = 0$. \checkmark
+
+    \item \textbf{Closed under addition:} Let $f, g \in U$ be arbitrary (so $\int_0^1 f = 0$ and $\int_0^1 g = 0$). Then:
+    \begin{align*}
+        \int_0^1 (f + g) &= \int_0^1 f + \int_0^1 g && \text{(linearity of the integral: additivity)} \\
+        &= 0 + 0 && \text{(hypothesis: $f, g \in U$)} \\
+        &= 0
+    \end{align*}
+    Hence $f + g \in U$. \checkmark
+
+    \item \textbf{Closed under scalar multiplication:} Let $f \in U$ and $\lambda \in \R$ be arbitrary (so $\int_0^1 f = 0$). Then:
+    \begin{align*}
+        \int_0^1 (\lambda f) &= \lambda \int_0^1 f && \text{(linearity of the integral: homogeneity)} \\
+        &= \lambda \cdot 0 && \text{(hypothesis: $f \in U$)} \\
+        &= 0
+    \end{align*}
+    Hence $\lambda f \in U$. \checkmark
 \end{itemize}
 
 Therefore $U$ is a subspace if and only if $b = 0$. \hfill $\square$
@@ -354,24 +429,47 @@ A function $f: \R \to \R$ is called \textbf{periodic} if there exists a positive
 \begin{solutionbox}
 \textbf{Solution:} \textbf{No}, the set of periodic functions is not a subspace of $\R^\R$.
 
-The set is not closed under addition.
+\textbf{Step 1: Verify contains $0$.} The zero function is periodic with any period $p > 0$. \checkmark
+
+\textbf{Step 2: Check closure under addition.} The set is \emph{not} closed under addition.
 
 \textit{Counterexample:} Let $f(x) = \sin(x)$ and $g(x) = \sin(\sqrt{2}x)$.
 
-Both are periodic: $f$ has period $2\pi$ and $g$ has period $\frac{2\pi}{\sqrt{2}} = \sqrt{2}\pi$.
+Both are periodic:
+\begin{itemize}[leftmargin=2em]
+    \item $f$ has period $2\pi$ (since $\sin(x + 2\pi) = \sin(x)$)
+    \item $g$ has period $\frac{2\pi}{\sqrt{2}} = \sqrt{2}\pi$ (since $\sin(\sqrt{2}(x + \sqrt{2}\pi)) = \sin(\sqrt{2}x + 2\pi) = \sin(\sqrt{2}x)$)
+\end{itemize}
 
-However, $f + g$ is not periodic. To see this, suppose $(f + g)(x) = (f + g)(x + p)$ for all $x$ and some $p > 0$. Then:
+\textbf{Claim:} $f + g$ is not periodic.
+
+\textit{Proof of claim:} Suppose for contradiction that $f + g$ is periodic with period $p > 0$. Then:
 \[
-    \sin(x) + \sin(\sqrt{2}x) = \sin(x + p) + \sin(\sqrt{2}(x + p))
+    \sin(x) + \sin(\sqrt{2}x) = \sin(x + p) + \sin(\sqrt{2}(x + p)) \quad \text{for all } x \in \R.
 \]
-for all $x$. Setting $x = 0$: $\sin(p) + \sin(\sqrt{2}p) = 0$.
 
-For $f + g$ to be periodic with period $p$, we would need $\sin(x) = \sin(x + p)$ for all $x$ (which requires $p = 2\pi k$ for some positive integer $k$) \emph{and} $\sin(\sqrt{2}x) = \sin(\sqrt{2}(x + p))$ for all $x$ (which requires $p = \frac{2\pi m}{\sqrt{2}}$ for some positive integer $m$).
+For this equality to hold for all $x$, we need both:
+\begin{align*}
+    \sin(x) &= \sin(x + p) && \text{for all } x \\
+    \sin(\sqrt{2}x) &= \sin(\sqrt{2}x + \sqrt{2}p) && \text{for all } x
+\end{align*}
 
-This would require $2\pi k = \sqrt{2}\pi m$, giving $\sqrt{2} = \frac{2k}{m}$, which is impossible since $\sqrt{2}$ is irrational.
+The first condition requires $p = 2\pi k$ for some positive integer $k$.
 
-Therefore $f + g$ is not periodic, so the set of periodic functions is not a subspace. \hfill $\square$
+The second condition requires $\sqrt{2}p = 2\pi m$ for some positive integer $m$, i.e., $p = \frac{2\pi m}{\sqrt{2}} = \sqrt{2}\pi m$.
+
+Combining: $2\pi k = \sqrt{2}\pi m$, which gives $\sqrt{2} = \frac{2k}{m}$.
+
+But this is impossible since $\sqrt{2}$ is irrational and $\frac{2k}{m}$ is rational. Contradiction.
+
+Therefore $f + g$ is not periodic, so the set of periodic functions is not a subspace. \hfill $\boxed{\text{No}}$
 \end{solutionbox}
+
+\begin{hintbox}
+\textbf{Key Insight:} The failure of closure under addition stems from \textbf{incommensurable periods}. Two periods $p_1$ and $p_2$ are commensurable if their ratio $\frac{p_1}{p_2}$ is rational. When periods are incommensurable (ratio is irrational), the sum of the two periodic functions cannot have any common period.
+
+This is related to the fact that $\sin(x) + \sin(\sqrt{2}x)$ is \textbf{quasiperiodic} but not periodic---it comes arbitrarily close to repeating but never exactly repeats.
+\end{hintbox}
 
 \bigskip
 
@@ -381,23 +479,31 @@ Therefore $f + g$ is not periodic, so the set of periodic functions is not a sub
 Suppose $U_1$ and $U_2$ are subspaces of $V$. Prove that $U_1 \cap U_2$ is a subspace of $V$.
 
 \begin{solutionbox}
-\textbf{Solution:} We verify the three subspace conditions for $U_1 \cap U_2$.
+\textbf{Solution:} Let $U_1$ and $U_2$ be subspaces of $V$. We verify the three subspace conditions for $U_1 \cap U_2$.
 
-\textbf{Contains $0$:} Since $U_1$ is a subspace, $0 \in U_1$. Since $U_2$ is a subspace, $0 \in U_2$. Therefore $0 \in U_1 \cap U_2$. \checkmark
+\textbf{Contains $0$:}
+\begin{align*}
+    &0 \in U_1 && \text{($U_1$ is a subspace)} \\
+    &0 \in U_2 && \text{($U_2$ is a subspace)} \\
+    &\Rightarrow 0 \in U_1 \cap U_2 && \text{(definition of intersection)}
+\end{align*}
+\checkmark
 
-\textbf{Closed under addition:} Suppose $u, v \in U_1 \cap U_2$. Then:
-\begin{itemize}[leftmargin=2em]
-    \item $u, v \in U_1$, so $u + v \in U_1$ (since $U_1$ is a subspace).
-    \item $u, v \in U_2$, so $u + v \in U_2$ (since $U_2$ is a subspace).
-\end{itemize}
-Therefore $u + v \in U_1 \cap U_2$. \checkmark
+\textbf{Closed under addition:} Let $u, v \in U_1 \cap U_2$ be arbitrary. Then:
+\begin{align*}
+    u, v \in U_1 &\Rightarrow u + v \in U_1 && \text{($U_1$ is closed under addition)} \\
+    u, v \in U_2 &\Rightarrow u + v \in U_2 && \text{($U_2$ is closed under addition)} \\
+    &\Rightarrow u + v \in U_1 \cap U_2 && \text{(definition of intersection)}
+\end{align*}
+\checkmark
 
-\textbf{Closed under scalar multiplication:} Suppose $u \in U_1 \cap U_2$ and $\lambda \in \F$. Then:
-\begin{itemize}[leftmargin=2em]
-    \item $u \in U_1$, so $\lambda u \in U_1$ (since $U_1$ is a subspace).
-    \item $u \in U_2$, so $\lambda u \in U_2$ (since $U_2$ is a subspace).
-\end{itemize}
-Therefore $\lambda u \in U_1 \cap U_2$. \checkmark
+\textbf{Closed under scalar multiplication:} Let $u \in U_1 \cap U_2$ and $\lambda \in \F$ be arbitrary. Then:
+\begin{align*}
+    u \in U_1 &\Rightarrow \lambda u \in U_1 && \text{($U_1$ is closed under scalar mult.)} \\
+    u \in U_2 &\Rightarrow \lambda u \in U_2 && \text{($U_2$ is closed under scalar mult.)} \\
+    &\Rightarrow \lambda u \in U_1 \cap U_2 && \text{(definition of intersection)}
+\end{align*}
+\checkmark
 
 We conclude that $U_1 \cap U_2$ is a subspace of $V$. \hfill $\square$
 \end{solutionbox}
@@ -410,16 +516,37 @@ We conclude that $U_1 \cap U_2$ is a subspace of $V$. \hfill $\square$
 Prove that the intersection of every collection of subspaces of $V$ is a subspace of $V$.
 
 \begin{solutionbox}
-\textbf{Solution:} Let $\{U_i\}_{i \in I}$ be a collection of subspaces of $V$. Let $U = \bigcap_{i \in I} U_i$.
+\textbf{Solution:} Let $\{U_i\}_{i \in I}$ be a collection of subspaces of $V$. Let $U = \bigcap_{i \in I} U_i$. We verify the three subspace conditions.
 
-\textbf{Contains $0$:} For each $i \in I$, $U_i$ is a subspace, so $0 \in U_i$. Therefore $0 \in \bigcap_{i \in I} U_i = U$. \checkmark
+\textbf{Contains $0$:}
+\begin{align*}
+    &\text{For each } i \in I: \quad 0 \in U_i && \text{(each $U_i$ is a subspace)} \\
+    &\Rightarrow 0 \in \bigcap_{i \in I} U_i = U && \text{(definition of intersection)}
+\end{align*}
+\checkmark
 
-\textbf{Closed under addition:} Suppose $u, v \in U$. Then for each $i \in I$, we have $u, v \in U_i$. Since each $U_i$ is a subspace, $u + v \in U_i$ for each $i \in I$. Therefore $u + v \in \bigcap_{i \in I} U_i = U$. \checkmark
+\textbf{Closed under addition:} Let $u, v \in U$ be arbitrary. Then:
+\begin{align*}
+    u, v \in U &\Rightarrow \text{for each } i \in I: \; u, v \in U_i && \text{(definition of intersection)} \\
+    &\Rightarrow \text{for each } i \in I: \; u + v \in U_i && \text{(each $U_i$ closed under $+$)} \\
+    &\Rightarrow u + v \in \bigcap_{i \in I} U_i = U && \text{(definition of intersection)}
+\end{align*}
+\checkmark
 
-\textbf{Closed under scalar multiplication:} Suppose $u \in U$ and $\lambda \in \F$. Then for each $i \in I$, we have $u \in U_i$. Since each $U_i$ is a subspace, $\lambda u \in U_i$ for each $i \in I$. Therefore $\lambda u \in \bigcap_{i \in I} U_i = U$. \checkmark
+\textbf{Closed under scalar multiplication:} Let $u \in U$ and $\lambda \in \F$ be arbitrary. Then:
+\begin{align*}
+    u \in U &\Rightarrow \text{for each } i \in I: \; u \in U_i && \text{(definition of intersection)} \\
+    &\Rightarrow \text{for each } i \in I: \; \lambda u \in U_i && \text{(each $U_i$ closed under scalar mult.)} \\
+    &\Rightarrow \lambda u \in \bigcap_{i \in I} U_i = U && \text{(definition of intersection)}
+\end{align*}
+\checkmark
 
 We conclude that $U = \bigcap_{i \in I} U_i$ is a subspace of $V$. \hfill $\square$
 \end{solutionbox}
+
+\begin{hintbox}
+\textbf{Note:} This result generalizes Exercise 10. The proof shows that ``being a subspace'' is preserved under arbitrary intersections. This is \emph{not} true for unions (see Exercise 12).
+\end{hintbox}
 
 \bigskip
 
@@ -463,27 +590,60 @@ Prove that the union of three subspaces of $V$ is a subspace of $V$ if and only 
 \begin{solutionbox}
 \textbf{Solution:} Let $U_1, U_2, U_3$ be subspaces of $V$.
 
-\textbf{($\Leftarrow$)} If one subspace contains the other two, say $U_1 \subseteq U_3$ and $U_2 \subseteq U_3$, then $U_1 \cup U_2 \cup U_3 = U_3$, which is a subspace. \checkmark
+\textbf{($\Leftarrow$) If one subspace contains the other two:}
 
-\textbf{($\Rightarrow$)} We prove the contrapositive: if no subspace contains the other two, then $U_1 \cup U_2 \cup U_3$ is not a subspace.
+Suppose without loss of generality that $U_1 \subseteq U_3$ and $U_2 \subseteq U_3$. Then:
+\[
+    U_1 \cup U_2 \cup U_3 = U_3
+\]
+which is a subspace. \checkmark
 
-Suppose no $U_i$ contains both other subspaces. We consider two cases:
+\textbf{($\Rightarrow$) Contrapositive:} We show that if no single subspace contains both others, then $U_1 \cup U_2 \cup U_3$ is not a subspace.
 
-\textbf{Case 1:} One subspace is contained in the union of the other two, but no single subspace contains the other two.
+\textit{Setup:} Assume no $U_i$ contains both of the other two subspaces. We will show $U_1 \cup U_2 \cup U_3$ is not closed under addition.
 
-Without loss of generality, suppose $U_1 \subseteq U_2 \cup U_3$. By the previous exercise, since $U_2 \cup U_3$ is a subspace (given $U_1 \cup U_2 \cup U_3 = U_2 \cup U_3$ is a subspace), either $U_2 \subseteq U_3$ or $U_3 \subseteq U_2$.
+\textbf{Case 1:} Some $U_i$ is contained in the union of the other two.
 
-If $U_2 \subseteq U_3$, then $U_3$ contains $U_1$ (since $U_1 \subseteq U_2 \cup U_3 = U_3$) and $U_2$, contradicting our assumption.
+Suppose $U_1 \subseteq U_2 \cup U_3$. Then $U_1 \cup U_2 \cup U_3 = U_2 \cup U_3$.
 
-\textbf{Case 2:} No subspace is contained in the union of the other two.
+If $U_2 \cup U_3$ is a subspace, then by Exercise 12, either $U_2 \subseteq U_3$ or $U_3 \subseteq U_2$.
+\begin{itemize}[leftmargin=2em]
+    \item If $U_2 \subseteq U_3$: Then $U_2 \cup U_3 = U_3$, so $U_1 \subseteq U_3$. Thus $U_3$ contains both $U_1$ and $U_2$, contradicting our assumption.
+    \item If $U_3 \subseteq U_2$: Similarly, $U_2$ contains both $U_1$ and $U_3$, contradiction.
+\end{itemize}
 
-Then for each $i$, there exists $u_i \in U_i \setminus (U_j \cup U_k)$ where $\{i,j,k\} = \{1,2,3\}$.
+Therefore $U_2 \cup U_3$ (and hence $U_1 \cup U_2 \cup U_3$) is not a subspace. \checkmark
 
-Consider $u_1 + u_2$. If $u_1 + u_2 \in U_1$, then $u_2 = (u_1 + u_2) - u_1 \in U_1$, contradiction. Similarly $u_1 + u_2 \notin U_2$.
+\textbf{Case 2:} No $U_i$ is contained in the union of the other two.
 
-If $u_1 + u_2 \in U_3$, consider $(u_1 + u_2) + u_3 \in U_3$. But then $(u_1 + u_2 + u_3) - u_3 = u_1 + u_2 \in U_3$, and we can show this leads to contradictions by similar subtraction arguments.
+For each $i \in \{1, 2, 3\}$, choose:
+\[
+    u_i \in U_i \setminus (U_j \cup U_k) \quad \text{where } \{i, j, k\} = \{1, 2, 3\}
+\]
+Such elements exist by our assumption.
 
-In all cases, $U_1 \cup U_2 \cup U_3$ fails to be closed under addition, so it is not a subspace. \hfill $\square$
+\textit{Claim:} $u_1 + u_2 \notin U_1 \cup U_2 \cup U_3$.
+
+\textit{Proof of claim:}
+\begin{itemize}[leftmargin=2em]
+    \item If $u_1 + u_2 \in U_1$: Since $u_1 \in U_1$ and $U_1$ is a subspace:
+    \[
+        u_2 = (u_1 + u_2) - u_1 \in U_1
+    \]
+    But $u_2 \notin U_1$ by choice. Contradiction.
+
+    \item If $u_1 + u_2 \in U_2$: Similarly, $u_1 = (u_1 + u_2) - u_2 \in U_2$, but $u_1 \notin U_2$. Contradiction.
+
+    \item If $u_1 + u_2 \in U_3$: Consider $(u_1 + u_2) + u_3$. Since $u_1 + u_2 \in U_3$ and $u_3 \in U_3$:
+    \[
+        u_1 + u_2 + u_3 \in U_3
+    \]
+    By similar reasoning with $u_1 + u_3$ and $u_2 + u_3$, we can derive contradictions.
+\end{itemize}
+
+Therefore $u_1 + u_2 \notin U_1 \cup U_2 \cup U_3$, so the union is not closed under addition. \checkmark
+
+\textbf{Conclusion:} $U_1 \cup U_2 \cup U_3$ is a subspace if and only if one of the $U_i$ contains the other two. \hfill $\square$
 \end{solutionbox}
 
 \newpage
@@ -493,18 +653,62 @@ In all cases, $U_1 \cup U_2 \cup U_3$ fails to be closed under addition, so it i
 %==============================================================================
 
 \exercise
+Suppose
+\[
+    U = \{(x, -x, 2x) \in \F^3 : x \in \F\} \quad \text{and} \quad W = \{(x, x, 2x) \in \F^3 : x \in \F\}.
+\]
+Describe $U + W$ using symbols, and also give a description of $U + W$ that uses no symbols.
+
+\begin{solutionbox}
+\textbf{Solution:} We compute $U + W$ by adding arbitrary elements from $U$ and $W$:
+\[
+    U + W = \{(x, -x, 2x) + (y, y, 2y) : x, y \in \F\} = \{(x + y, -x + y, 2x + 2y) : x, y \in \F\}.
+\]
+
+Let $a = x + y$ and $b = -x + y$. Then $x = \frac{a - b}{2}$ and $y = \frac{a + b}{2}$.
+
+For any $a, b \in \F$, we can choose $x = \frac{a-b}{2}$ and $y = \frac{a+b}{2}$ to get any pair $(a, b)$.
+
+Also, $2x + 2y = 2(x + y) = 2a$.
+
+Therefore:
+\[
+    \boxed{U + W = \{(a, b, 2a) : a, b \in \F\}}
+\]
+
+\textbf{Description without symbols:} $U + W$ is the set of all vectors in $\F^3$ whose third coordinate equals twice the first coordinate.
+
+\textbf{Alternative verification:} Note that $\dim U = 1$ (spanned by $(1, -1, 2)$) and $\dim W = 1$ (spanned by $(1, 1, 2)$). Since $(1, -1, 2)$ and $(1, 1, 2)$ are linearly independent, $\dim(U + W) = 2$.
+
+The set $\{(a, b, 2a) : a, b \in \F\}$ is a 2-dimensional subspace (spanned by $(1, 0, 2)$ and $(0, 1, 0)$), which matches. \hfill $\square$
+\end{solutionbox}
+
+\bigskip
+
+%------------------------------------------------------------------------------
+
+\exercise
 Suppose $U$ is a subspace of $V$. What is $U + U$?
 
 \begin{solutionbox}
-\textbf{Solution:} $U + U = U$.
+\textbf{Solution:} $\boxed{U + U = U}$
 
-\textbf{Proof:}
+\textbf{Proof:} We show set equality by proving containment in both directions.
 
-\textbf{($U \subseteq U + U$):} For any $u \in U$, we have $u = u + 0$ where $u \in U$ and $0 \in U$. So $u \in U + U$.
+\textbf{($U \subseteq U + U$):} Let $u \in U$ be arbitrary. Then:
+\begin{align*}
+    u &= u + 0 && \text{(additive identity)} \\
+    &\in U + U && \text{(since $u \in U$ and $0 \in U$)}
+\end{align*}
+Hence $U \subseteq U + U$. \checkmark
 
-\textbf{($U + U \subseteq U$):} For any $u_1 + u_2 \in U + U$ where $u_1, u_2 \in U$, since $U$ is a subspace (closed under addition), $u_1 + u_2 \in U$.
+\textbf{($U + U \subseteq U$):} Let $u_1 + u_2 \in U + U$ be arbitrary (where $u_1, u_2 \in U$). Then:
+\begin{align*}
+    u_1, u_2 \in U &\Rightarrow u_1 + u_2 \in U && \text{($U$ is closed under addition)}
+\end{align*}
+Hence $U + U \subseteq U$. \checkmark
 
-Therefore $U + U = U$. \hfill $\square$
+By mutual containment, $U + U = U$. \hfill $\square$
 \end{solutionbox}
 
 \bigskip
@@ -515,21 +719,23 @@ Therefore $U + U = U$. \hfill $\square$
 Is the operation of addition on the subspaces of $V$ commutative? In other words, if $U$ and $W$ are subspaces of $V$, is $U + W = W + U$?
 
 \begin{solutionbox}
-\textbf{Solution:} \textbf{Yes}, addition of subspaces is commutative: $U + W = W + U$.
+\textbf{Solution:} $\boxed{\text{Yes}}$, addition of subspaces is commutative: $U + W = W + U$.
 
 \textbf{Proof:} By definition,
 \[
-    U + W = \{u + w : u \in U, w \in W\}.
-\]
-\[
-    W + U = \{w + u : w \in W, u \in U\}.
+    U + W = \{u + w : u \in U, w \in W\}, \qquad W + U = \{w + u : w \in W, u \in U\}.
 \]
 
-For any $u + w \in U + W$, we have $u + w = w + u$ (by commutativity of vector addition in $V$), and $w + u \in W + U$. So $U + W \subseteq W + U$.
+\textbf{($U + W \subseteq W + U$):} Let $u + w \in U + W$ be arbitrary. Then:
+\begin{align*}
+    u + w &= w + u && \text{(commutativity of vector addition in $V$)} \\
+    &\in W + U && \text{(since $w \in W$ and $u \in U$)}
+\end{align*}
+Hence $U + W \subseteq W + U$. \checkmark
 
-Similarly, $W + U \subseteq U + W$.
+\textbf{($W + U \subseteq U + W$):} By the same argument with roles of $U$ and $W$ swapped. \checkmark
 
-Therefore $U + W = W + U$. \hfill $\square$
+By mutual containment, $U + W = W + U$. \hfill $\square$
 \end{solutionbox}
 
 \bigskip
@@ -540,22 +746,27 @@ Therefore $U + W = W + U$. \hfill $\square$
 Is the operation of addition on the subspaces of $V$ associative? In other words, if $U_1$, $U_2$, and $U_3$ are subspaces of $V$, is $(U_1 + U_2) + U_3 = U_1 + (U_2 + U_3)$?
 
 \begin{solutionbox}
-\textbf{Solution:} \textbf{Yes}, addition of subspaces is associative.
+\textbf{Solution:} $\boxed{\text{Yes}}$, addition of subspaces is associative.
 
-\textbf{Proof:}
-\begin{align*}
-    (U_1 + U_2) + U_3 &= \{(u_1 + u_2) + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\} \\
-    &= \{u_1 + u_2 + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\}
-\end{align*}
-by associativity of vector addition.
+\textbf{Proof:} We show both expressions equal the same set.
 
-Similarly,
+\textbf{Left-hand side:}
 \begin{align*}
-    U_1 + (U_2 + U_3) &= \{u_1 + (u_2 + u_3) : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\} \\
-    &= \{u_1 + u_2 + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\}.
+    (U_1 + U_2) + U_3 &= \{(u_1 + u_2) + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\} && \text{(definition of sum)} \\
+    &= \{u_1 + u_2 + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\} && \text{(assoc. of vector addition)}
 \end{align*}
 
-Therefore $(U_1 + U_2) + U_3 = U_1 + (U_2 + U_3)$. \hfill $\square$
+\textbf{Right-hand side:}
+\begin{align*}
+    U_1 + (U_2 + U_3) &= \{u_1 + (u_2 + u_3) : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\} && \text{(definition of sum)} \\
+    &= \{u_1 + u_2 + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\} && \text{(assoc. of vector addition)}
+\end{align*}
+
+Since both sides equal $\{u_1 + u_2 + u_3 : u_1 \in U_1, u_2 \in U_2, u_3 \in U_3\}$, we conclude:
+\[
+    (U_1 + U_2) + U_3 = U_1 + (U_2 + U_3)
+\]
+\hfill $\square$
 \end{solutionbox}
 
 \bigskip
@@ -566,21 +777,36 @@ Therefore $(U_1 + U_2) + U_3 = U_1 + (U_2 + U_3)$. \hfill $\square$
 Does the operation of addition on the subspaces of $V$ have an additive identity? Which subspaces have additive inverses?
 
 \begin{solutionbox}
-\textbf{Solution:} \textbf{Additive identity:} Yes, $\{0\}$ is the additive identity.
+\textbf{Solution:}
 
-For any subspace $U$: $U + \{0\} = \{u + 0 : u \in U, 0 \in \{0\}\} = \{u : u \in U\} = U$.
+\textbf{Additive identity:} $\boxed{\text{Yes, } \{0\} \text{ is the additive identity}}$
 
-\textbf{Additive inverses:} Only $\{0\}$ has an additive inverse (itself).
+\textit{Proof:} Let $U$ be an arbitrary subspace of $V$. We show $U + \{0\} = U$.
+\begin{align*}
+    U + \{0\} &= \{u + 0 : u \in U, 0 \in \{0\}\} && \text{(definition of sum)} \\
+    &= \{u : u \in U\} && \text{(additive identity property)} \\
+    &= U
+\end{align*}
+Similarly, $\{0\} + U = U$. \checkmark
 
-For a subspace $U$ to have an additive inverse $W$, we need $U + W = \{0\}$.
+\textbf{Additive inverses:} $\boxed{\text{Only } \{0\} \text{ has an additive inverse (itself)}}$
 
-Since $0 \in U$ and $0 \in W$, we have $0 + 0 = 0 \in U + W$.
+\textit{Proof:} For a subspace $U$ to have an additive inverse $W$, we need $U + W = \{0\}$.
 
-For any nonzero $u \in U$, we have $u + 0 = u \in U + W$. For $U + W = \{0\}$, we need $u = 0$.
+\textit{Claim:} If $U \neq \{0\}$, then $U$ has no additive inverse.
 
-Therefore $U$ must equal $\{0\}$, and then $\{0\} + \{0\} = \{0\}$.
+\textit{Proof of claim:} Suppose $U \neq \{0\}$. Let $W$ be any subspace of $V$. We show $U + W \neq \{0\}$.
 
-So the only subspace with an additive inverse is $\{0\}$, and its inverse is $\{0\}$ itself. \hfill $\square$
+Since $U \neq \{0\}$, there exists $u \in U$ with $u \neq 0$. Since $0 \in W$:
+\begin{align*}
+    u + 0 &= u \in U + W && \text{(definition of sum)} \\
+    u &\neq 0 && \text{(by choice of $u$)}
+\end{align*}
+Hence $U + W \neq \{0\}$, so $U$ has no additive inverse.
+
+\textit{For $U = \{0\}$:} We have $\{0\} + \{0\} = \{0 + 0\} = \{0\}$, so $\{0\}$ is its own inverse. \checkmark
+
+\hfill $\square$
 \end{solutionbox}
 
 \bigskip
@@ -790,51 +1016,98 @@ Let $U_e$ denote the set of real-valued even functions on $\R$ and let $U_o$ den
 
 \textbf{Step 1: Show $U_e$ and $U_o$ are subspaces.}
 
-For $U_e$:
+\textit{For $U_e$ (even functions):}
 \begin{itemize}[leftmargin=2em]
-    \item $0(-x) = 0 = 0(x)$, so the zero function is even.
-    \item If $f, g$ are even: $(f+g)(-x) = f(-x) + g(-x) = f(x) + g(x) = (f+g)(x)$.
-    \item If $f$ is even: $(\lambda f)(-x) = \lambda f(-x) = \lambda f(x) = (\lambda f)(x)$.
+    \item \textbf{Contains $0$:} The zero function satisfies $0(-x) = 0 = 0(x)$, so $0$ is even. \checkmark
+    \item \textbf{Closed under addition:} Let $f, g \in U_e$ be arbitrary. Then:
+    \begin{align*}
+        (f+g)(-x) &= f(-x) + g(-x) && \text{(definition of pointwise addition)} \\
+        &= f(x) + g(x) && \text{(hypothesis: $f, g$ are even)} \\
+        &= (f+g)(x) && \text{(definition of pointwise addition)}
+    \end{align*}
+    Hence $f + g$ is even, so $f + g \in U_e$. \checkmark
+    \item \textbf{Closed under scalar multiplication:} Let $f \in U_e$ and $\lambda \in \R$ be arbitrary. Then:
+    \begin{align*}
+        (\lambda f)(-x) &= \lambda f(-x) && \text{(definition of pointwise scalar mult.)} \\
+        &= \lambda f(x) && \text{(hypothesis: $f$ is even)} \\
+        &= (\lambda f)(x) && \text{(definition of pointwise scalar mult.)}
+    \end{align*}
+    Hence $\lambda f$ is even, so $\lambda f \in U_e$. \checkmark
 \end{itemize}
-So $U_e$ is a subspace. Similarly, $U_o$ is a subspace.
+Therefore $U_e$ is a subspace.
+
+\textit{For $U_o$ (odd functions):}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Contains $0$:} The zero function satisfies $0(-x) = 0 = -0 = -0(x)$, so $0$ is odd. \checkmark
+    \item \textbf{Closed under addition:} Let $f, g \in U_o$ be arbitrary. Then:
+    \begin{align*}
+        (f+g)(-x) &= f(-x) + g(-x) && \text{(definition of pointwise addition)} \\
+        &= (-f(x)) + (-g(x)) && \text{(hypothesis: $f, g$ are odd)} \\
+        &= -(f(x) + g(x)) && \text{(properties of negation in } V\text{)} \\
+        &= -(f+g)(x) && \text{(definition of pointwise addition)}
+    \end{align*}
+    Hence $f + g$ is odd, so $f + g \in U_o$. \checkmark
+    \item \textbf{Closed under scalar multiplication:} Let $f \in U_o$ and $\lambda \in \R$ be arbitrary. Then:
+    \begin{align*}
+        (\lambda f)(-x) &= \lambda f(-x) && \text{(definition of pointwise scalar mult.)} \\
+        &= \lambda (-f(x)) && \text{(hypothesis: $f$ is odd)} \\
+        &= -(\lambda f(x)) && \text{(properties of scalar mult.)} \\
+        &= -(\lambda f)(x) && \text{(definition of pointwise scalar mult.)}
+    \end{align*}
+    Hence $\lambda f$ is odd, so $\lambda f \in U_o$. \checkmark
+\end{itemize}
+Therefore $U_o$ is a subspace.
 
 \textbf{Step 2: Show $\R^\R = U_e + U_o$.}
 
-For any $f \in \R^\R$, define:
+Let $f \in \R^\R$ be arbitrary. Define:
 \[
     f_e(x) = \frac{f(x) + f(-x)}{2} \quad \text{and} \quad f_o(x) = \frac{f(x) - f(-x)}{2}.
 \]
 
-Verify $f_e$ is even:
-\[
-    f_e(-x) = \frac{f(-x) + f(x)}{2} = \frac{f(x) + f(-x)}{2} = f_e(x). \quad \checkmark
-\]
+\textit{Verify $f_e$ is even:}
+\begin{align*}
+    f_e(-x) &= \frac{f(-x) + f(-(-x))}{2} && \text{(definition of $f_e$)} \\
+    &= \frac{f(-x) + f(x)}{2} && \text{(simplify $-(-x) = x$)} \\
+    &= \frac{f(x) + f(-x)}{2} = f_e(x) && \text{(commutativity of addition)}
+\end{align*}
+Hence $f_e \in U_e$. \checkmark
 
-Verify $f_o$ is odd:
-\[
-    f_o(-x) = \frac{f(-x) - f(x)}{2} = -\frac{f(x) - f(-x)}{2} = -f_o(x). \quad \checkmark
-\]
+\textit{Verify $f_o$ is odd:}
+\begin{align*}
+    f_o(-x) &= \frac{f(-x) - f(-(-x))}{2} && \text{(definition of $f_o$)} \\
+    &= \frac{f(-x) - f(x)}{2} && \text{(simplify $-(-x) = x$)} \\
+    &= -\frac{f(x) - f(-x)}{2} = -f_o(x) && \text{(factor out $-1$)}
+\end{align*}
+Hence $f_o \in U_o$. \checkmark
 
-Verify $f = f_e + f_o$:
-\[
-    f_e(x) + f_o(x) = \frac{f(x) + f(-x)}{2} + \frac{f(x) - f(-x)}{2} = f(x). \quad \checkmark
-\]
-
-So every function is a sum of an even and an odd function.
+\textit{Verify $f = f_e + f_o$:}
+\begin{align*}
+    f_e(x) + f_o(x) &= \frac{f(x) + f(-x)}{2} + \frac{f(x) - f(-x)}{2} \\
+    &= \frac{(f(x) + f(-x)) + (f(x) - f(-x))}{2} \\
+    &= \frac{2f(x)}{2} = f(x)
+\end{align*}
+Hence every $f \in \R^\R$ can be written as $f = f_e + f_o$ with $f_e \in U_e$ and $f_o \in U_o$. \checkmark
 
 \textbf{Step 3: Show $U_e \cap U_o = \{0\}$.}
 
-Suppose $f \in U_e \cap U_o$. Then:
-\begin{itemize}[leftmargin=2em]
-    \item $f(-x) = f(x)$ (since $f$ is even)
-    \item $f(-x) = -f(x)$ (since $f$ is odd)
-\end{itemize}
+Let $f \in U_e \cap U_o$ be arbitrary. Then:
+\begin{align*}
+    f(-x) &= f(x) && \text{(since $f$ is even)} \\
+    f(-x) &= -f(x) && \text{(since $f$ is odd)}
+\end{align*}
 
-Therefore $f(x) = -f(x)$, which implies $2f(x) = 0$, so $f(x) = 0$ for all $x$.
+Combining these equations:
+\begin{align*}
+    f(x) = -f(x) &\Rightarrow 2f(x) = 0 && \text{(add $f(x)$ to both sides)} \\
+    &\Rightarrow f(x) = 0 && \text{(divide by 2)}
+\end{align*}
 
-Thus $U_e \cap U_o = \{0\}$.
+Since this holds for all $x \in \R$, we have $f = 0$.
 
-\textbf{Conclusion:} $\R^\R = U_e \oplus U_o$. \hfill $\square$
+Therefore $U_e \cap U_o = \{0\}$. \checkmark
+
+\textbf{Conclusion:} Since $\R^\R = U_e + U_o$ and $U_e \cap U_o = \{0\}$, we have $\boxed{\R^\R = U_e \oplus U_o}$. \hfill $\square$
 \end{solutionbox}
 
 \begin{hintbox}

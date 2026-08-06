@@ -235,6 +235,41 @@ Comparing, LHS $=$ RHS. Therefore $\lambda(\alpha + \beta) = \lambda\alpha + \la
 \exercise
 Show that for every $\alpha \in \C$, there exists a unique $\beta \in \C$ such that $\alpha + \beta = 0$.
 
+\begin{hintbox}
+\textbf{Intuition: Existence \& Uniqueness Proofs}
+
+When a problem asks you to show ``there exists a \textbf{unique} object with property $P$,'' you must prove \textbf{two separate things}:
+
+\medskip
+\textbf{1. Existence} (``at least one works'')
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item \textbf{Question:} Can you point to one concrete example that satisfies the condition?
+    \item \textbf{Strategy:} \emph{Construct} an explicit object and verify it works.
+    \item \textbf{For Ex.\ 5:} Write $\alpha = a + bi$, then $\beta = -a - bi$ satisfies $\alpha + \beta = 0$.
+\end{itemize}
+
+\medskip
+\textbf{2. Uniqueness} (``at most one works'')
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item \textbf{Question:} Could there be two different objects that both satisfy the condition?
+    \item \textbf{Strategy:} Assume two candidates $\beta_1, \beta_2$ both work, then show $\beta_1 = \beta_2$.
+    \item \textbf{For Ex.\ 5:} If $\alpha + \beta_1 = 0$ and $\alpha + \beta_2 = 0$, then:
+    \[
+        \beta_1 = \beta_1 + 0 = \beta_1 + (\alpha + \beta_2) = (\beta_1 + \alpha) + \beta_2 = 0 + \beta_2 = \beta_2
+    \]
+\end{itemize}
+
+\medskip
+\textbf{Why separate?} Either can fail independently:
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item $x^2 = 1$: existence $\checkmark$, uniqueness $\times$ (two solutions: $\pm 1$)
+    \item $x^2 = -1$ over $\mathbb{R}$: existence $\times$, uniqueness $\times$
+\end{itemize}
+
+\medskip
+\textbf{Memorize:} Existence $=$ build one. Uniqueness $=$ any two must be equal.
+\end{hintbox}
+
 \begin{solutionbox}
 \textbf{Solution:} Let $\alpha = a + bi$ where $a, b \in \R$.
 
@@ -256,12 +291,86 @@ Then:
 Therefore $\beta$ is unique. \hfill $\square$
 \end{solutionbox}
 
+\begin{hintbox}
+\textbf{Definition: Existence and Uniqueness}
+
+\medskip
+\textbf{Existence:} A statement of the form ``there exists an $x$ such that $P(x)$'' asserts that \emph{at least one} object satisfies property $P$. To prove existence, construct or exhibit one concrete example.
+
+\medskip
+\textbf{Uniqueness:} A statement asserting uniqueness claims that \emph{at most one} object satisfies property $P$. To prove uniqueness, assume two objects $x_1$ and $x_2$ both satisfy $P$, then show $x_1 = x_2$.
+
+\medskip
+\textbf{Existence and Uniqueness Combined:} The phrase ``there exists a \textbf{unique} $x$ such that $P(x)$'' means \emph{exactly one} object satisfies $P$:
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item At least one (existence) $+$ at most one (uniqueness) $=$ exactly one
+\end{itemize}
+
+\medskip
+\textbf{Key Insight:} These are logically independent conditions. A property might have:
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item Many solutions (existence $\checkmark$, uniqueness $\times$)
+    \item No solutions (existence $\times$)
+    \item Exactly one solution (existence $\checkmark$, uniqueness $\checkmark$)
+\end{itemize}
+\end{hintbox}
+
 \bigskip
 
 %------------------------------------------------------------------------------
 
 \exercise
 Show that for every $\alpha \in \C$ with $\alpha \neq 0$, there exists a unique $\beta \in \C$ such that $\alpha\beta = 1$.
+
+\begin{hintbox}
+\textbf{Intuition: The Conjugate Trick for Multiplicative Inverses}
+
+This is another existence \& uniqueness proof (like Exercise 5). The key insight is the \textbf{conjugate multiplication trick}.
+
+\medskip
+\textbf{The Problem:} We want $\frac{1}{a+bi}$, but division by a complex number isn't directly defined.
+
+\medskip
+\textbf{The Trick:} Multiply top and bottom by the \textbf{conjugate} $\overline{\alpha} = a - bi$:
+\[
+\frac{1}{a+bi} = \frac{1}{a+bi} \cdot \frac{a-bi}{a-bi} = \frac{a-bi}{(a+bi)(a-bi)}
+\]
+
+\textbf{Why does this work?} The denominator becomes \emph{real}:
+\[
+(a+bi)(a-bi) = a^2 - (bi)^2 = a^2 - b^2i^2 = a^2 + b^2
+\]
+This is the \textbf{modulus squared} $|\alpha|^2$, always a positive real number (when $\alpha \neq 0$).
+
+\medskip
+\textbf{Why $\alpha \neq 0$ is essential:} If $\alpha = 0$, then $a = b = 0$, so $a^2 + b^2 = 0$ and we'd be dividing by zero. This is the \emph{only} case where no inverse exists.
+
+\medskip
+\textbf{What does ``well-defined'' mean?} A definition is \textbf{well-defined} when:
+\begin{enumerate}[nosep, leftmargin=1.5em]
+    \item \textbf{No undefined operations:} The formula doesn't involve illegal operations like $\frac{1}{0}$ or $\sqrt{-1}$ in $\R$.
+    \item \textbf{Unambiguous output:} The same input always produces the same output, regardless of how we represent it.
+\end{enumerate}
+
+\textbf{Example of NOT well-defined:} ``Define $f\left(\frac{a}{b}\right) = a + b$.'' This fails condition 2: $\frac{1}{2} = \frac{2}{4}$, but $f$ would give $1+2=3$ or $2+4=6$. The output depends on the representation, not just the value.
+
+\textbf{Here:} When we write $\beta = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}i$, we must check condition 1: is $a^2 + b^2 \neq 0$? Since $\alpha \neq 0$, at least one of $a, b$ is nonzero, so $a^2 + b^2 > 0$. The division is valid, so $\beta$ is well-defined.
+
+\medskip
+\textbf{The Formula:}
+\[
+\beta = \frac{1}{\alpha} = \frac{\overline{\alpha}}{|\alpha|^2} = \frac{a-bi}{a^2+b^2} = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}i
+\]
+
+\medskip
+\textbf{Uniqueness (same pattern as Ex.\ 5):} If $\alpha\beta_1 = 1$ and $\alpha\beta_2 = 1$, multiply both sides of the first equation by $\beta_2$:
+\[
+\beta_1 = \beta_1 \cdot 1 = \beta_1(\alpha\beta_2) = (\beta_1\alpha)\beta_2 = 1 \cdot \beta_2 = \beta_2
+\]
+
+\medskip
+\textbf{Memorize:} To divide by $a+bi$, multiply by $\frac{a-bi}{a^2+b^2}$.
+\end{hintbox}
 
 \begin{solutionbox}
 \textbf{Solution:} Let $\alpha = a + bi$ where $a, b \in \R$ and $a$ and $b$ are not both zero.
@@ -325,6 +434,72 @@ Therefore $\omega^3 = 1$, so $\omega$ is a cube root of $1$. \hfill $\square$
 \exercise
 Find two distinct square roots of $i$.
 
+\begin{hintbox}
+\textbf{Intuition:} The phrase ``two distinct square roots of $i$'' simply means: find two \emph{different} complex numbers whose square equals $i$.
+
+\textit{Why do two exist?} If $z^2 = i$, then $(-z)^2 = z^2 = i$ as well. So square roots come in $\pm$ pairs. Unless $z = 0$, these two are different.
+
+\textit{Why say ``distinct''?} To emphasize we want two different answers, not the same number listed twice.
+
+\textit{Why does ``no real solutions'' matter for complex numbers?} The solution writes $z = a + bi$ where $a, b \in \R$. This is crucial: even though $z$ is complex, the components $a$ and $b$ are \emph{required to be real} by the definition of complex number notation. When $a = -b$, we get $-2a^2 = 1$, which has no solution in $\R$. Since $a$ must be real, this case is impossible.
+
+\textit{Geometric view:} Squaring a complex number doubles its angle. The angles $\frac{\pi}{4}$ and $\frac{5\pi}{4}$ both double to $\frac{\pi}{2}$ (the angle of $i$). This is why every nonzero complex number has exactly two square roots.
+
+\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=2.0, >=Stealth]
+    % Axes
+    \draw[->] (-1.6,0) -- (1.6,0) node[right] {$\Re$};
+    \draw[->] (0,-1.6) -- (0,1.6) node[above] {$\Im$};
+
+    % Axis ticks
+    \draw (1,0.05) -- (1,-0.05) node[below, font=\scriptsize] {$1$};
+    \draw (-1,0.05) -- (-1,-0.05) node[below, font=\scriptsize] {$-1$};
+    \draw (0.05,-1) -- (-0.05,-1) node[left, font=\scriptsize] {$-i$};
+
+    % Unit circle
+    \draw[gray!40, thin] (0,0) circle (1);
+
+    % Square root z1 at angle pi/4
+    \fill[red!70!black] ({cos(45)},{sin(45)}) circle (2pt);
+    \node[red!70!black, right, font=\small] at ({cos(45)+0.08},{sin(45)-0.05}) {$z_1 = \frac{1+i}{\sqrt{2}}$};
+    \draw[red!70!black, thick, dashed] (0,0) -- ({cos(45)},{sin(45)});
+
+    % Square root z2 at angle 5pi/4
+    \fill[red!70!black] ({cos(225)},{sin(225)}) circle (2pt);
+    \node[red!70!black, left, font=\small] at ({cos(225)-0.08},{sin(225)+0.05}) {$z_2 = \frac{-1-i}{\sqrt{2}}$};
+    \draw[red!70!black, thick, dashed] (0,0) -- ({cos(225)},{sin(225)});
+
+    % Point i (target) - drawn after roots so it's on top
+    \fill[blue!70!black] (0,1) circle (2pt);
+    \node[blue!70!black, above left, font=\small] at (-0.05,1.05) {$i = z_1^2 = z_2^2$};
+
+    % Curved arrow from z1 to i (showing squaring)
+    \draw[->, thick, blue!50!black] ({1.25*cos(40)},{1.25*sin(40)})
+        arc[start angle=40, end angle=80, radius=1.25];
+    \node[blue!50!black, font=\scriptsize] at ({1.4*cos(60)},{1.4*sin(60)}) {$(\cdot)^2$};
+
+    % Curved arrow from z2 to i (showing squaring) - goes the long way
+    \draw[->, thick, blue!50!black] ({1.35*cos(230)},{1.35*sin(230)})
+        arc[start angle=230, end angle=100, radius=1.35];
+    \node[blue!50!black, font=\scriptsize] at (-1.5,0.4) {$(\cdot)^2$};
+
+    % Angle arc for pi/4
+    \draw[red!70!black, thick] (0.3,0) arc (0:45:0.3);
+    \node[red!70!black, font=\scriptsize] at (0.5,0.12) {$\frac{\pi}{4}$};
+
+    % Angle arc for pi/2
+    \draw[blue!70!black, thick] (0.5,0) arc (0:90:0.5);
+    \node[blue!70!black, font=\scriptsize] at (0.25,0.6) {$\frac{\pi}{2}$};
+
+    % Caption
+    \node[align=center, font=\small] at (0,-1.85) {
+        Squaring doubles the angle: $2 \cdot \tfrac{\pi}{4} = \tfrac{\pi}{2}$\quad and\quad $2 \cdot \tfrac{5\pi}{4} = \tfrac{\pi}{2} + 2\pi \equiv \tfrac{\pi}{2}$
+    };
+\end{tikzpicture}
+\end{center}
+\end{hintbox}
+
 \begin{solutionbox}
 \textbf{Solution:} We seek $z = a + bi$ such that $z^2 = i$, where $a, b \in \R$.
 
@@ -351,18 +526,6 @@ Therefore the two square roots of $i$ are:
     \boxed{z_1 = \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}i = \frac{\sqrt{2}}{2}(1 + i), \quad z_2 = -\frac{1}{\sqrt{2}} - \frac{1}{\sqrt{2}}i = -\frac{\sqrt{2}}{2}(1 + i)}
 \]
 \end{solutionbox}
-
-\begin{hintbox}
-\textbf{Intuition:} The phrase ``two distinct square roots of $i$'' simply means: find two \emph{different} complex numbers whose square equals $i$.
-
-\textit{Why do two exist?} If $z^2 = i$, then $(-z)^2 = z^2 = i$ as well. So square roots come in $\pm$ pairs. Unless $z = 0$, these two are different.
-
-\textit{Why say ``distinct''?} To emphasize we want two different answers, not the same number listed twice.
-
-\textit{Why does ``no real solutions'' matter for complex numbers?} The solution writes $z = a + bi$ where $a, b \in \R$. This is crucial: even though $z$ is complex, the components $a$ and $b$ are \emph{required to be real} by the definition of complex number notation. When $a = -b$, we get $-2a^2 = 1$, which has no solution in $\R$. Since $a$ must be real, this case is impossible.
-
-\textit{Geometric view:} Squaring a complex number doubles its angle. The angles $\frac{\pi}{4}$ and $\frac{5\pi}{4}$ both double to $\frac{\pi}{2}$ (the angle of $i$). This is why every nonzero complex number has exactly two square roots.
-\end{hintbox}
 
 \newpage
 
@@ -402,6 +565,53 @@ Explain why there does not exist $\lambda \in \C$ such that
 \[
     \lambda(2 - 3i, 5 + 4i, -6 + 7i) = (12 - 5i, 7 + 22i, -32 - 9i).
 \]
+
+\begin{hintbox}
+\textbf{Intuition: Checking for Scalar Multiples in $\C^n$}
+
+\medskip
+\textbf{The Core Question:} Can the second vector be obtained by uniformly rescaling the first?
+\begin{center}
+\emph{Does there exist a single $\lambda \in \C$ such that $\lambda v = w$?}
+\end{center}
+
+If such a $\lambda$ exists, then \textbf{every component} of $v$ must be multiplied by the \textbf{same} complex number to produce the corresponding component of $w$.
+
+\medskip
+\textbf{Geometric Perspective:} Multiplying a vector by $\lambda \in \C$ applies a \emph{uniform transformation} to all components:
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item Rotation by angle $\arg(\lambda)$
+    \item Scaling by factor $|\lambda|$
+\end{itemize}
+
+The key test: the ratio $\dfrac{w_j}{v_j}$ must yield the \textbf{same complex number} for every component $j$. If the ratios differ, no single $\lambda$ can work.
+
+\medskip
+\textbf{Proof Strategy:}
+\begin{enumerate}[nosep, leftmargin=1.5em]
+    \item \textbf{Suppose} such a $\lambda$ exists
+    \item \textbf{Determine} $\lambda$ from the first component: $\lambda = \frac{12-5i}{2-3i} = 3+2i$
+    \item \textbf{Verify} whether this $\lambda$ satisfies all remaining components
+\end{enumerate}
+
+Once step 2 is complete, there is \textbf{no flexibility}---if any $\lambda$ works, it must be $3+2i$.
+
+\medskip
+\textbf{Why the Third Component Fails:}
+\begin{itemize}[nosep, leftmargin=1.5em]
+    \item Computed: $(3+2i)(-6+7i) = -32 + 9i$
+    \item Required: $-32 - 9i$
+    \item The imaginary parts have \textbf{opposite signs}
+\end{itemize}
+
+A single complex scalar applies the same rotation to every component. It cannot produce $+9i$ for one component and $-9i$ for another.
+
+\medskip
+\textbf{Key Insight:} This is not a failure to find $\lambda$---it is a \emph{proof} that no such $\lambda$ exists. The first component forces $\lambda = 3+2i$, and this forced value contradicts the third component.
+
+\medskip
+\textbf{Looking Ahead:} Two vectors are scalar multiples if and only if all component ratios agree. This concept underlies linear dependence, span, and eigenvectors.
+\end{hintbox}
 
 \begin{solutionbox}
 \textbf{Solution:} If such a $\lambda$ exists, then each component equation must hold simultaneously.

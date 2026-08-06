@@ -353,15 +353,20 @@
 %   Use \newpage after exercises with hint boxes
 %   Use roughly every 4-6 exercises as a soft guideline
 %
-% HINT BOX PLACEMENT:
+% INTUITION/HINT BOX PLACEMENT:
 %
-%   Place immediately after solutionbox, before \bigskip:
+%   Place AFTER the exercise statement and BEFORE the solutionbox:
 %
-%       \end{solutionbox}
+%       \exercise
+%       Problem statement here...
 %
 %       \begin{hintbox}
-%       \textbf{Intuition:} ...
+%       \textbf{Intuition:} Why this problem matters or the key insight...
 %       \end{hintbox}
+%
+%       \begin{solutionbox}
+%       \textbf{Solution:} ...
+%       \end{solutionbox}
 %
 %       \bigskip
 %

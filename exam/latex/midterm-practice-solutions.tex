@@ -1,0 +1,677 @@
+%==============================================================================
+% MIDTERM PRACTICE SOLUTIONS
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% Solution box
+\newtcolorbox{solutionbox}{
+    breakable,
+    boxrule=0.5pt,
+    colback=black!3,
+    colframe=black!40,
+    arc=0pt,
+    boxsep=4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+% Light highlight for key results
+\newtcolorbox{result}{
+    breakable,
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Midterm Practice Solutions}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Midterm Practice Solutions} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Let $V$ be the subspace of $\mathcal{P}_3(\R)$ consisting of all polynomials $p(t)$
+of degree $\leq 3$ such that $p(1) = p(2)$.
+Construct a basis of $V$ and prove it is indeed a basis.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Use the condition $p(1) = p(2)$. If $c = p(1) = p(2)$, then $p(t) - c$ has roots $1$ and $2$, so it is divisible by $(t-1)(t-2)$.
+
+\medskip
+\noindent\textit{Step 1 (Describe all polynomials in $V$):}
+Let $p(t) \in V$. Set $c = p(1) = p(2)$. Then $p(t) - c$ vanishes at $t = 1$ and $t = 2$, so
+\[
+    p(t) - c = (t-1)(t-2)\,q(t)
+\]
+for some polynomial $q(t)$. Since $\deg p \leq 3$, we have $\deg q \leq 1$. Write $q(t) = a + bt$. Then
+\[
+    p(t) = c + a\,(t-1)(t-2) + b\,t(t-1)(t-2).
+\]
+
+\medskip
+\noindent\textit{Step 2 (Show these polynomials are in $V$):}
+\begin{itemize}
+    \item $1$: $p(1) = 1 = p(2)$. \checkmark
+    \item $(t-1)(t-2)$: equals $0$ at both $t = 1$ and $t = 2$. \checkmark
+    \item $t(t-1)(t-2)$: equals $0$ at both $t = 1$ and $t = 2$. \checkmark
+\end{itemize}
+
+\medskip
+\noindent\textit{Step 3 (Spanning):}
+From Step~1, every $p(t) \in V$ is a linear combination of $\{1,\,(t-1)(t-2),\,t(t-1)(t-2)\}$.
+
+\medskip
+\noindent\textit{Step 4 (Linear independence):}
+Suppose
+\[
+    \alpha \cdot 1 + \beta\,(t-1)(t-2) + \gamma\,t(t-1)(t-2) = 0.
+\]
+Set $t = 1$: the last two terms vanish, so $\alpha = 0$. Then
+\[
+    (t-1)(t-2)(\beta + \gamma t) = 0.
+\]
+Since this is the zero polynomial, $\beta + \gamma t = 0$ for all $t$, hence $\beta = 0$ and $\gamma = 0$.
+
+\medskip
+\begin{result}
+\textbf{Answer.} A basis of $V$ is
+$\{1,\ (t-1)(t-2),\ t(t-1)(t-2)\}$.
+The dimension of $V$ is $3$.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $F$.
+Prove that if $V$ and $W$ are isomorphic, then they have the same dimension.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} An isomorphism sends a basis to a basis.
+
+\medskip
+\noindent\textit{Step 1 (Setup):}
+Since $V \cong W$, there exists an isomorphism $T : V \to W$. Let $\{v_1, \ldots, v_n\}$ be a basis of $V$, so $\dim V = n$.
+
+\medskip
+\noindent\textit{Step 2 (Show $\{T(v_1), \ldots, T(v_n)\}$ spans $W$):}
+Take any $w \in W$. Since $T$ is surjective, there exists $v \in V$ with $T(v) = w$. Write $v = a_1 v_1 + \cdots + a_n v_n$. Then
+\[
+    w = T(v) = a_1 T(v_1) + \cdots + a_n T(v_n).
+\]
+
+\medskip
+\noindent\textit{Step 3 (Show linear independence):}
+Suppose $a_1 T(v_1) + \cdots + a_n T(v_n) = 0$. Then $T(a_1 v_1 + \cdots + a_n v_n) = 0$. Since $T$ is injective, $a_1 v_1 + \cdots + a_n v_n = 0$. Since $\{v_1, \ldots, v_n\}$ is linearly independent, $a_1 = \cdots = a_n = 0$.
+
+\medskip
+\noindent\textit{Step 4 (Conclude):}
+$\{T(v_1), \ldots, T(v_n)\}$ is a basis of $W$ with $n$ vectors, so $\dim W = n = \dim V$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+
+\begin{problem}
+Let $T \colon \mathcal{P}_3(\R) \to \mathcal{P}_2(\R)$ be defined by
+$T(p(t)) = p'(t) - 2p''(t)$.
+Find the matrix $\mathcal{M}(T)$ with respect to the basis $\{1, t, t^2, t^3\}$
+of $\mathcal{P}_3(\R)$ and the basis $\{1,\, t+1,\, t^2+1\}$ of $\mathcal{P}_2(\R)$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Apply $T$ to each domain basis vector, then express the result in the codomain basis.
+
+\medskip
+\noindent\textit{Step 1 (Compute $T$ on basis vectors):}
+\begin{align*}
+    T(1)   &= 0 - 0 = 0, \\
+    T(t)   &= 1 - 0 = 1, \\
+    T(t^2) &= 2t - 2(2) = 2t - 4, \\
+    T(t^3) &= 3t^2 - 2(6t) = 3t^2 - 12t.
+\end{align*}
+
+\medskip
+\noindent\textit{Step 2 (Change-of-basis for the codomain):}
+A general combination in $\gamma = \{1, t+1, t^2+1\}$ is
+\[
+    a \cdot 1 + b(t+1) + c(t^2+1) = (a + b + c) + bt + ct^2.
+\]
+So for a polynomial $A + Bt + Ct^2$, the coordinates in $\gamma$ are $(A - B - C,\; B,\; C)$.
+
+\medskip
+\noindent\textit{Step 3 (Convert each output):}
+\begin{align*}
+    [T(1)]_\gamma   &= \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}, \qquad
+    [T(t)]_\gamma    = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \\[6pt]
+    [T(t^2)]_\gamma &= \begin{pmatrix} -6 \\ 2 \\ 0 \end{pmatrix}, \qquad
+    [T(t^3)]_\gamma  = \begin{pmatrix} 9 \\ -12 \\ 3 \end{pmatrix}.
+\end{align*}
+
+\medskip
+\begin{result}
+\textbf{Answer.}
+$\displaystyle
+\mathcal{M}(T) =
+\begin{pmatrix}
+0 & 1 & -6 & 9 \\
+0 & 0 & 2 & -12 \\
+0 & 0 & 0 & 3
+\end{pmatrix}.
+$
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 4
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a two-dimensional vector space over $\R$ and $T \colon V \to V$
+a linear map. Suppose $\beta = \{x_1, x_2\}$ and $\beta' = \{y_1, y_2\}$ are
+two bases of $V$ such that $y_1 = x_1$, $y_2 = x_1 + x_2$.
+Find $\mathcal{M}(T)$ with respect to $\beta$ if $\mathcal{M}(T)$ with respect
+to $\beta'$ is
+$\begin{pmatrix} 2 & -1 \\ 3 & 1 \end{pmatrix}$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Read off $T(y_1)$ and $T(y_2)$ from the $\beta'$-matrix, rewrite in terms of $x_1, x_2$, then recover $T(x_1)$ and $T(x_2)$.
+
+\medskip
+\noindent\textit{Step 1 (Read the $\beta'$-matrix):}
+\[
+    T(y_1) = 2y_1 + 3y_2, \qquad T(y_2) = -y_1 + y_2.
+\]
+
+\medskip
+\noindent\textit{Step 2 (Compute $T(x_1)$):}
+Since $y_1 = x_1$,
+\[
+    T(x_1) = T(y_1) = 2y_1 + 3y_2 = 2x_1 + 3(x_1 + x_2) = 5x_1 + 3x_2.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Compute $T(x_2)$):}
+Since $y_2 = x_1 + x_2$, we have $T(y_2) = T(x_1) + T(x_2)$. Also,
+\[
+    T(y_2) = -y_1 + y_2 = -x_1 + (x_1 + x_2) = x_2.
+\]
+So $T(x_1) + T(x_2) = x_2$, giving
+\[
+    T(x_2) = x_2 - T(x_1) = x_2 - (5x_1 + 3x_2) = -5x_1 - 2x_2.
+\]
+
+\medskip
+\begin{result}
+\textbf{Answer.}
+$\displaystyle
+\mathcal{M}(T) \text{ w.r.t.\ } \beta =
+\begin{pmatrix}
+5 & -5 \\
+3 & -2
+\end{pmatrix}.
+$
+\end{result}
+
+\smallskip
+\noindent\textit{Alternative (change-of-basis formula):}
+The change-of-basis matrix is
+$P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+with
+$P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$.
+Then $[T]_\beta = P\,[T]_{\beta'}\,P^{-1}$, which gives the same result.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 5
+%==============================================================================
+
+\begin{problem}
+Let $f_1$ and $f_2$ be linear functionals on $\mathcal{P}_1(\R)$ defined by
+$f_1[p(t)] = p(1)$ and $f_2[p(t)] = p(2)$.
+Find the basis of $\mathcal{P}_1(\R)$ for which $\{f_1, f_2\}$ is the dual basis.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} We need $p_1, p_2 \in \mathcal{P}_1(\R)$ such that $f_i(p_j) = \delta_{ij}$.
+
+\medskip
+\noindent\textit{Step 1 (Find $p_1$):}
+We need $p_1(1) = 1$ and $p_1(2) = 0$. Let $p_1(t) = a + bt$. Then
+\[
+    a + b = 1, \qquad a + 2b = 0.
+\]
+Subtracting: $b = -1$, so $a = 2$. Thus $p_1(t) = 2 - t$.
+
+\medskip
+\noindent\textit{Step 2 (Find $p_2$):}
+We need $p_2(1) = 0$ and $p_2(2) = 1$. Let $p_2(t) = a + bt$. Then
+\[
+    a + b = 0, \qquad a + 2b = 1.
+\]
+Subtracting: $b = 1$, so $a = -1$. Thus $p_2(t) = t - 1$.
+
+\medskip
+\noindent\textit{Step 3 (Verify):}
+\[
+    f_1(p_1) = p_1(1) = 1, \quad f_2(p_1) = p_1(2) = 0, \quad
+    f_1(p_2) = p_2(1) = 0, \quad f_2(p_2) = p_2(2) = 1. \;\checkmark
+\]
+
+\medskip
+\begin{result}
+\textbf{Answer.} The basis is $\{2 - t,\; t - 1\}$.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 6
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a finite-dimensional vector space over a field $F$ and $T \colon V \to V$
+a linear map. Prove that $\range(T) \subset \nullsp(T)$ if and only if $T^2 = 0$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\medskip
+\noindent\textbf{($\Rightarrow$) Assume $\range(T) \subseteq \nullsp(T)$.}
+
+\medskip
+\noindent\textit{Step 1 (Apply $T$ twice to any $v$):}
+Take any $v \in V$. Then $T(v) \in \range(T) \subseteq \nullsp(T)$, so
+\[
+    T^2(v) = T(T(v)) = 0.
+\]
+Since $v$ was arbitrary, $T^2 = 0$.
+
+\hfill $\checkmark$
+
+\bigskip
+\noindent\textbf{($\Leftarrow$) Assume $T^2 = 0$.}
+
+\medskip
+\noindent\textit{Step 2 (Show every element of $\range(T)$ is in $\nullsp(T)$):}
+Take any $y \in \range(T)$. Then $y = T(v)$ for some $v \in V$. Apply $T$:
+\[
+    T(y) = T(T(v)) = T^2(v) = 0.
+\]
+So $y \in \nullsp(T)$. Therefore $\range(T) \subseteq \nullsp(T)$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 7 (T-invariant subspace)
+%==============================================================================
+
+\begin{problem}
+Let $V$ be an $n$-dimensional vector space over $F$ and $T \colon V \to V$ a linear map.
+Suppose that $W$ is a $k$-dimensional subspace of $V$, which is $T$-invariant
+(that is, $\forall\, v \in W$, we have $T(v) \in W$).
+Prove that there is a basis $\beta$ of $V$ such that each of the first $k$ columns
+of the matrix $\mathcal{M}(T)$ with respect to $\beta$ has the following property:
+its last $(n - k)$ entries are all equal to $0$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Choose a basis starting with a basis of $W$, then extend to all of $V$. $T$-invariance ensures the first $k$ columns stay within the $W$-coordinates.
+
+\medskip
+\noindent\textit{Step 1 (Choose a basis of $W$):}
+Since $\dim W = k$, let $\{w_1, \ldots, w_k\}$ be a basis of $W$.
+
+\medskip
+\noindent\textit{Step 2 (Extend to a basis of $V$):}
+By the basis extension theorem, extend to a basis of $V$:
+\[
+    \beta = \{w_1, \ldots, w_k, v_{k+1}, \ldots, v_n\}.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Use $T$-invariance):}
+For each $j = 1, \ldots, k$, we have $w_j \in W$. Since $W$ is $T$-invariant, $T(w_j) \in W$. Because $\{w_1, \ldots, w_k\}$ is a basis of $W$,
+\[
+    T(w_j) = a_{1j}\,w_1 + \cdots + a_{kj}\,w_k.
+\]
+There are \textbf{no} $v_{k+1}, \ldots, v_n$ terms.
+
+\medskip
+\noindent\textit{Step 4 (Matrix interpretation):}
+The $j$-th column of $[T]_\beta$ is the coordinate vector of $T(w_j)$ in $\beta$:
+\[
+    \begin{pmatrix} a_{1j} \\ \vdots \\ a_{kj} \\ 0 \\ \vdots \\ 0 \end{pmatrix},
+\]
+where the last $(n - k)$ entries are all $0$. This holds for each $j = 1, \ldots, k$.
+
+\medskip
+\begin{result}
+\textbf{Block form.} With respect to $\beta$, the matrix has the form
+$[T]_\beta = \begin{pmatrix} A & * \\ 0 & B \end{pmatrix}$
+where $A$ is $k \times k$ and $0$ is the $(n-k) \times k$ zero block.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 8 (Dual map)
+%==============================================================================
+
+\begin{problem}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $F$,
+let $T \colon V \to W$ be a linear map, and $T' \colon W' \to V'$ the dual map.
+\begin{enumerate}[label=(\alph*)]
+    \item Suppose $T$ is surjective. Prove that $T'$ is injective.
+    \item Suppose $T'$ is injective. Prove that $T$ is surjective.
+\end{enumerate}
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+Recall: $T'(\varphi) = \varphi \circ T$ for $\varphi \in W'$.
+
+%----------------------------------------------------------------------
+% PART (a)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (a): $T$ surjective $\implies$ $T'$ injective.}
+
+\medskip
+\noindent\textit{Step 1 (Take $\varphi \in \ker T'$):}
+Let $\varphi \in W'$ with $T'(\varphi) = 0$. Then $\varphi \circ T = 0$, i.e., $\varphi(T(v)) = 0$ for all $v \in V$.
+
+\medskip
+\noindent\textit{Step 2 (Show $\varphi = 0$ using surjectivity):}
+Take any $w \in W$. Since $T$ is surjective, $w = T(v)$ for some $v \in V$. Then
+\[
+    \varphi(w) = \varphi(T(v)) = 0.
+\]
+Since $w$ was arbitrary, $\varphi = 0$.
+
+\medskip
+\noindent\textit{Step 3 (Conclude injectivity):}
+$\ker(T') = \{0\}$, so $T'$ is injective.
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% PART (b)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (b): $T'$ injective $\implies$ $T$ surjective.}
+
+\medskip
+We prove the contrapositive: if $T$ is \emph{not} surjective, then $T'$ is \emph{not} injective.
+
+\medskip
+\noindent\textit{Step 1 (Assume $T$ not surjective):}
+Suppose $T$ is not surjective. Then $\range(T)$ is a proper subspace of $W$.
+
+\medskip
+\noindent\textit{Step 2 (Extend a basis of $\range(T)$):}
+Choose a basis $\{u_1, \ldots, u_k\}$ for $\range(T)$ and extend to a basis of $W$:
+\[
+    \{u_1, \ldots, u_k, u_{k+1}, \ldots, u_n\}, \qquad k < n.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Construct a nonzero $\varphi$ vanishing on $\range(T)$):}
+Define $\varphi \in W'$ by
+\[
+    \varphi(u_j) = 0 \text{ for } j = 1, \ldots, k, \qquad \varphi(u_{k+1}) = 1, \qquad \varphi(u_j) = 0 \text{ for } j = k+2, \ldots, n.
+\]
+
+\medskip
+\noindent\textit{Step 4 (Conclude $T'$ is not injective):}
+Then $\varphi \neq 0$ (since $\varphi(u_{k+1}) = 1$), but $\varphi$ vanishes on $\range(T)$. So for every $v \in V$,
+\[
+    T'(\varphi)(v) = \varphi(T(v)) = 0.
+\]
+Thus $T'(\varphi) = 0$ with $\varphi \neq 0$, so $T'$ is not injective.
+
+\medskip
+This proves the contrapositive: $T'$ injective $\implies$ $T$ surjective.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 9
+%==============================================================================
+
+\begin{problem}
+Suppose $U_1, U_2$ are subspaces of $V$. Prove that $U_1 \cap U_2$ is a subspace of $V$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+We verify the three subspace conditions.
+
+\medskip
+\noindent\textit{Step 1 (Additive identity):}
+Since $U_1$ and $U_2$ are subspaces, $0 \in U_1$ and $0 \in U_2$. So $0 \in U_1 \cap U_2$.
+
+\medskip
+\noindent\textit{Step 2 (Closed under addition):}
+Let $u, w \in U_1 \cap U_2$. Then $u, w \in U_1$ and $u, w \in U_2$. Since $U_1$ is a subspace, $u + w \in U_1$. Since $U_2$ is a subspace, $u + w \in U_2$. So $u + w \in U_1 \cap U_2$.
+
+\medskip
+\noindent\textit{Step 3 (Closed under scalar multiplication):}
+Let $a \in F$ and $u \in U_1 \cap U_2$. Then $u \in U_1$ implies $au \in U_1$, and $u \in U_2$ implies $au \in U_2$. So $au \in U_1 \cap U_2$.
+
+\medskip
+All three conditions hold, so $U_1 \cap U_2$ is a subspace of $V$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 10
+%==============================================================================
+
+\begin{problem}
+\textbf{(Axler 2B.8)}
+Suppose $v_1, \ldots, v_m$ is linearly independent in $V$ and $w \in V$. Prove that
+\[
+    \dim \spn(v_1 + w, \ldots, v_m + w) \geq m - 1.
+\]
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Take differences to eliminate $w$, producing $m - 1$ linearly independent vectors in the span.
+
+\medskip
+\noindent\textit{Step 1 (Form differences):}
+For each $j = 2, \ldots, m$, observe that
+\[
+    (v_j + w) - (v_1 + w) = v_j - v_1.
+\]
+Since each $v_j + w$ and $v_1 + w$ belong to $\spn(v_1 + w, \ldots, v_m + w)$, so does $v_j - v_1$.
+
+\medskip
+\noindent\textit{Step 2 (Show $v_2 - v_1, \ldots, v_m - v_1$ are linearly independent):}
+Suppose
+\[
+    a_2(v_2 - v_1) + a_3(v_3 - v_1) + \cdots + a_m(v_m - v_1) = 0.
+\]
+Expanding:
+\[
+    -(a_2 + a_3 + \cdots + a_m)\,v_1 + a_2\,v_2 + a_3\,v_3 + \cdots + a_m\,v_m = 0.
+\]
+Since $v_1, \ldots, v_m$ are linearly independent, all coefficients must be $0$:
+\[
+    a_2 = a_3 = \cdots = a_m = 0.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Conclude):}
+We have found $m - 1$ linearly independent vectors inside $\spn(v_1 + w, \ldots, v_m + w)$. Therefore
+\[
+    \dim \spn(v_1 + w, \ldots, v_m + w) \geq m - 1.
+\]
+
+\hfill $\square$
+\end{solutionbox}
+
+%==============================================================================
+
+\vfill
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Midterm Practice Solutions}
+\end{center}
+
+\end{document}

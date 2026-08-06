@@ -1,0 +1,459 @@
+%==============================================================================
+% MIDTERM PRACTICE 2 SOLUTIONS
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% Solution box
+\newtcolorbox{solutionbox}{
+    breakable,
+    boxrule=0.5pt,
+    colback=black!3,
+    colframe=black!40,
+    arc=0pt,
+    boxsep=4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+% Light highlight for key results
+\newtcolorbox{result}{
+    breakable,
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Midterm Practice 2 Solutions}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Midterm Practice 2 Solutions} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Assume $n \ge 1$. Let $V$ be the subspace of $\mathcal{P}_n(\R)$ consisting of all polynomials $p(t)$
+such that $p'(1) = 0$.
+Construct a basis of $V$ and prove it is indeed a basis.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+Write a general polynomial in $\mathcal{P}_n(\R)$:
+\[
+    p(t) = a_0 + a_1 t + a_2 t^2 + \cdots + a_n t^n.
+\]
+Differentiating:
+\[
+    p'(t) = a_1 + 2a_2 t + 3a_3 t^2 + \cdots + na_n t^{n-1}.
+\]
+The condition $p'(1) = 0$ becomes
+\[
+    a_1 + 2a_2 + 3a_3 + \cdots + na_n = 0,
+\]
+so $a_1 = -2a_2 - 3a_3 - \cdots - na_n$.
+The free parameters are $a_0, a_2, a_3, \ldots, a_n$, so we expect $\dim V = n$.
+
+Substituting back and grouping by each free coefficient:
+\[
+    p(t) = a_0 + a_2(t^2 - 2t) + a_3(t^3 - 3t) + \cdots + a_n(t^n - nt).
+\]
+
+\noindent\textit{Claim.} The set
+\[
+    \mathcal{B} = \{1,\; t^2 - 2t,\; t^3 - 3t,\; \ldots,\; t^n - nt\}
+\]
+is a basis of $V$.
+
+\medskip
+\noindent\textit{Membership in $V$.}
+(We must verify each proposed basis vector actually belongs to $V$,
+i.e., satisfies the defining condition $p'(1) = 0$.
+To check this for a polynomial $q(t)$: (1) differentiate to get $q'(t)$,
+(2) evaluate at $t = 1$, and (3) confirm the result is $0$.)
+
+The constant polynomial $1$ satisfies $1' = 0$, so $1 \in V$.
+For $k \geq 2$,
+\[
+    \frac{d}{dt}(t^k - kt) = kt^{k-1} - k,
+\]
+and evaluating at $t = 1$ gives $k(1)^{k-1} - k = k - k = 0$.
+Hence every element of $\mathcal{B}$ lies in $V$.
+
+\medskip
+\noindent\textit{Spanning.}
+Let $p \in V$. By the substitution above,
+\[
+    p(t) = a_0 \cdot 1 + a_2(t^2 - 2t) + a_3(t^3 - 3t) + \cdots + a_n(t^n - nt),
+\]
+so $p \in \spn(\mathcal{B})$. Therefore $\mathcal{B}$ spans $V$.
+
+\medskip
+\noindent\textit{Linear independence.}
+Suppose
+\[
+    c_0 \cdot 1 + c_2(t^2 - 2t) + c_3(t^3 - 3t) + \cdots + c_n(t^n - nt) = 0.
+\]
+Comparing the coefficient of $t^k$ for $k = n, n-1, \ldots, 2$ gives
+$c_n = c_{n-1} = \cdots = c_2 = 0$.
+Then the constant term gives $c_0 = 0$. So all coefficients are zero,
+and $\mathcal{B}$ is linearly independent.
+
+\medskip
+\begin{result}
+A basis of $V$ is
+\[
+    \{1,\; t^2 - 2t,\; t^3 - 3t,\; \ldots,\; t^n - nt\},
+\]
+and therefore $\dim V = n$.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $T \colon \mathcal{P}_2(\R) \to \mathcal{P}_3(\R)$ be defined by
+\[
+    T(p(t)) = t\,p(t) - p'(t).
+\]
+Find the matrix of $T$ with respect to the basis
+\[
+    \beta = \{1,\, t+1,\, t^2+t\}
+\]
+of $\mathcal{P}_2(\R)$ and the basis
+\[
+    \gamma = \{1,\, t,\, t^2,\, t^3\}
+\]
+of $\mathcal{P}_3(\R)$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+Apply $T$ to each vector in $\beta$:
+\begin{align*}
+    T(1) &= t, \\
+    T(t+1) &= t(t+1) - 1 = t^2 + t - 1, \\
+    T(t^2+t) &= t(t^2+t) - (2t+1) = t^3 + t^2 - 2t - 1.
+\end{align*}
+Since $\gamma = \{1, t, t^2, t^3\}$ is the standard basis, their coordinate vectors are
+\[
+    [T(1)]_\gamma = \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix},
+    \qquad
+    [T(t+1)]_\gamma = \begin{pmatrix} -1 \\ 1 \\ 1 \\ 0 \end{pmatrix},
+    \qquad
+    [T(t^2+t)]_\gamma = \begin{pmatrix} -1 \\ -2 \\ 1 \\ 1 \end{pmatrix}.
+\]
+Therefore the matrix is
+\begin{result}
+\[
+    [T]_\gamma^\beta =
+    \begin{pmatrix}
+        0 & -1 & -1 \\
+        1 & 1 & -2 \\
+        0 & 1 & 1 \\
+        0 & 0 & 1
+    \end{pmatrix}.
+\]
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a finite-dimensional vector space over a field $F$, and let
+$T, S \colon V \to V$ be linear maps. Prove that if $ST = I$, then $TS = I$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+Assume $ST = I$.
+
+\medskip
+\noindent\textit{$T$ is injective.}
+Suppose $T(v) = 0$. Apply $S$ to both sides: $S(T(v)) = S(0)$.
+Since $ST = I$, we have $S(T(v)) = (ST)(v) = I(v) = v$.
+So $v = S(0) = 0$. Hence $\nullsp(T) = \{0\}$, which means $T$ is injective.
+
+\medskip
+\noindent\textit{$T$ is surjective.}
+Since $T$ is injective, $\dim \nullsp(T) = 0$. By rank--nullity,
+\[
+    \dim V = \dim \nullsp(T) + \dim \range(T) = 0 + \dim \range(T),
+\]
+so $\dim \range(T) = \dim V$. Therefore $\range(T) = V$, so $T$ is surjective.
+
+\medskip
+\noindent\textit{$TS = I$.}
+Since $T$ is bijective, $T^{-1}$ exists. From $ST = I$ and the fact that $T$ has a unique inverse,
+$S = T^{-1}$. Therefore
+\[
+    TS = T(T^{-1}) = I.
+\]
+Thus $TS = I$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 4
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a vector space and let $T \colon V \to V$ be a linear map. Prove that
+\[
+    T^2 = 0 \quad \Longleftrightarrow \quad \range(T) \subseteq \nullsp(T).
+\]
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\medskip
+\noindent\textbf{($\Rightarrow$)} Assume $T^2 = 0$. Take any $w \in \range(T)$. Then $w = T(v)$ for some $v \in V$. Hence
+\[
+    T(w) = T(T(v)) = T^2(v) = 0,
+\]
+so $w \in \nullsp(T)$. Therefore $\range(T) \subseteq \nullsp(T)$.
+
+\medskip
+\noindent\textbf{($\Leftarrow$)} Assume $\range(T) \subseteq \nullsp(T)$. For any $v \in V$, the vector $T(v)$ lies in $\range(T)$, hence also in $\nullsp(T)$. Therefore
+\[
+    T^2(v) = T(T(v)) = 0.
+\]
+Since this holds for every $v \in V$, we get $T^2 = 0$.
+
+\begin{result}
+\[
+    T^2 = 0 \quad \Longleftrightarrow \quad \range(T) \subseteq \nullsp(T).
+\]
+\end{result}
+
+\smallskip
+Note that no finite-dimensional hypothesis is needed.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 5
+%==============================================================================
+
+\begin{problem}
+Let $V$ be an $n$-dimensional vector space over $F$ with basis $(v_1, \ldots, v_n)$.
+For each $i = 1, \ldots, n$, define $\varphi_i \in V'$ by
+\[
+    \varphi_i(v_j) =
+    \begin{cases}
+        1 & \text{if } j \leq i, \\
+        0 & \text{if } j > i.
+    \end{cases}
+\]
+Prove that $(\varphi_1, \ldots, \varphi_n)$ is a basis of $V'$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+First, each $\varphi_i$ is well-defined: since values are prescribed on the basis $v_1, \ldots, v_n$, there is a unique linear functional on $V$ taking those values.
+
+\medskip
+Let $v_1^*, \ldots, v_n^*$ denote the dual basis of $(v_1, \ldots, v_n)$, i.e., $v_k^*(v_j) = \delta_{kj}$.
+By definition, $\varphi_i(v_j) = 1$ for $j \leq i$ and $0$ otherwise, so
+\[
+    \varphi_i = v_1^* + v_2^* + \cdots + v_i^*.
+\]
+Inverting this relation gives
+\[
+    v_i^* = \varphi_i - \varphi_{i-1} \quad \text{for } i = 1, \ldots, n,
+\]
+where we set $\varphi_0 = 0$. Since each dual basis vector $v_i^*$ is a linear combination of $\varphi_1, \ldots, \varphi_n$, we have
+\[
+    V' = \spn(v_1^*, \ldots, v_n^*) \subseteq \spn(\varphi_1, \ldots, \varphi_n).
+\]
+So $\varphi_1, \ldots, \varphi_n$ span $V'$. Since $\dim V' = n$ and we have exactly $n$ vectors,
+they form a basis of $V'$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 6
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a vector space over $F$ and let $U$ be a subspace of $V$.
+Define the inclusion map $T \colon U \to V$ by $T(u) = u$ for all $u \in U$.
+Prove that
+\[
+    \nullsp(T') = U^0,
+\]
+where $T' \colon V' \to U'$ is the dual map and
+\[
+    U^0 = \{\varphi \in V' : \varphi(u) = 0 \text{ for all } u \in U\}
+\]
+is the annihilator of $U$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+Recall that for $\varphi \in V'$, the dual map is defined by
+\[
+    T'(\varphi) = \varphi \circ T.
+\]
+Since $T$ is the inclusion map, for each $u \in U$ we have
+\[
+    T'(\varphi)(u) = \varphi(T(u)) = \varphi(u).
+\]
+Now prove both inclusions.
+
+\medskip
+\noindent\textit{$\nullsp(T') \subseteq U^0$.}
+If $\varphi \in \nullsp(T')$, then $T'(\varphi) = 0$. Hence for all $u \in U$,
+\[
+    0 = T'(\varphi)(u) = \varphi(u).
+\]
+Therefore $\varphi \in U^0$.
+
+\medskip
+\noindent\textit{$U^0 \subseteq \nullsp(T')$.}
+If $\varphi \in U^0$, then $\varphi(u) = 0$ for all $u \in U$. Hence for all $u \in U$,
+\[
+    T'(\varphi)(u) = \varphi(u) = 0.
+\]
+So $T'(\varphi)$ is the zero functional on $U$, which means $T'(\varphi) = 0$. Therefore $\varphi \in \nullsp(T')$.
+
+\begin{result}
+\[
+    \nullsp(T') = U^0.
+\]
+\end{result}
+
+\smallskip
+This proof also does not require the finite-dimensional hypothesis.
+
+\hfill $\square$
+\end{solutionbox}
+
+%==============================================================================
+
+\vfill
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Midterm Practice 2 Solutions}
+\end{center}
+
+\end{document}

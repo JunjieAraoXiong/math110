@@ -1,0 +1,210 @@
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 1]}
+
+\smallskip
+\noindent
+Suppose $T \in \Lin(V, W)$. Show that with respect to each choice of bases of $V$ and $W$, the matrix of $T$ has at least $\dim \range T$ nonzero entries.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 2]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are finite-dimensional and $T \in \Lin(V, W)$. Prove that $\dim \range T = 1$ if and only if there exist a basis of $V$ and a basis of $W$ such that with respect to these bases, all entries of $\Mat(T)$ equal~$1$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 3]}
+
+\smallskip
+\noindent
+Suppose $v_1, \dots, v_n$ is a basis of $V$ and $w_1, \dots, w_m$ is a basis of $W$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that if $S, T \in \Lin(V, W)$, then $\Mat(S + T) = \Mat(S) + \Mat(T)$.
+  \item Show that if $\lambda \in \F$ and $T \in \Lin(V, W)$, then $\Mat(\lambda T) = \lambda\,\Mat(T)$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+% Axler 3C, Ex. 4 SKIPPED — duplicate of Problem 22 (Review Ex. 10)
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 5]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are finite-dimensional and $T \in \Lin(V, W)$. Prove that there exist a basis of $V$ and a basis of $W$ such that with respect to these bases, all entries of $\Mat(T)$ are $0$ except that the entries in row $k$, column $k$, equal $1$ if $1 \le k \le \dim \range T$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 6]}
+
+\smallskip
+\noindent
+Suppose $v_1, \dots, v_m$ is a basis of $V$ and $W$ is finite-dimensional. Suppose $T \in \Lin(V, W)$. Prove that there exists a basis $w_1, \dots, w_n$ of $W$ such that all entries in the first column of $\Mat(T)$ (with respect to the bases $v_1, \dots, v_m$ and $w_1, \dots, w_n$) are $0$ except for possibly a $1$ in the first row, first column.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 7]}
+
+\smallskip
+\noindent
+Suppose $w_1, \dots, w_n$ is a basis of $W$ and $V$ is finite-dimensional. Suppose $T \in \Lin(V, W)$. Prove that there exists a basis $v_1, \dots, v_m$ of $V$ such that all entries in the first row of $\Mat(T)$ (with respect to the bases $v_1, \dots, v_m$ and $w_1, \dots, w_n$) are $0$ except for possibly a $1$ in the first row, first column.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 8]}
+
+\smallskip
+\noindent
+Suppose $A$ is an $m$-by-$n$ matrix and $B$ is an $n$-by-$p$ matrix. Prove that
+\[
+  (AB)_{j,\cdot} = A_{j,\cdot}\, B
+\]
+for each $1 \le j \le m$. In other words, show that row $j$ of $AB$ equals (row $j$ of $A$) times $B$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 9]}
+
+\smallskip
+\noindent
+Suppose $a = \begin{pmatrix} a_1 & \cdots & a_n \end{pmatrix}$ is a $1$-by-$n$ matrix and $B$ is an $n$-by-$p$ matrix. Prove that
+\[
+  aB = a_1 B_{1,\cdot} + \dots + a_n B_{n,\cdot}.
+\]
+In other words, show that $aB$ is a linear combination of the rows of $B$, with the scalars that multiply the rows coming from $a$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 10]}
+
+\smallskip
+\noindent
+Give an example of $2$-by-$2$ matrices $A$ and $B$ such that $AB \ne BA$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 11]}
+
+\smallskip
+\noindent
+Prove that the distributive property holds for matrix addition and matrix multiplication. In other words, suppose $A$, $B$, $C$, $D$, $E$, and $F$ are matrices whose sizes are such that $A(B + C)$ and $(D + E)F$ make sense. Explain why $AB + AC$ and $DF + EF$ both make sense and prove that
+\[
+  A(B + C) = AB + AC \quad \text{and} \quad (D + E)F = DF + EF.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 12]}
+
+\smallskip
+\noindent
+Prove that matrix multiplication is associative. In other words, suppose $A$, $B$, and $C$ are matrices whose sizes are such that $(AB)C$ makes sense. Explain why $A(BC)$ makes sense and prove that
+\[
+  (AB)C = A(BC).
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 13]}
+
+\smallskip
+\noindent
+Suppose $A$ is an $n$-by-$n$ matrix and $1 \le j, k \le n$. Show that the entry in row $j$, column $k$, of $A^3$ (which is defined to mean $AAA$) is
+\[
+  \sum_{p=1}^{n} \sum_{r=1}^{n} A_{j,p}\, A_{p,r}\, A_{r,k}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 14]}
+
+\smallskip
+\noindent
+Suppose $m$ and $n$ are positive integers. Prove that the function $A \mapsto A^\mathsf{t}$ is a linear map from $\F^{m,n}$ to $\F^{n,m}$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 15]}
+
+\smallskip
+\noindent
+Prove that if $A$ is an $m$-by-$n$ matrix and $C$ is an $n$-by-$p$ matrix, then
+\[
+  (AC)^\mathsf{t} = C^\mathsf{t} A^\mathsf{t}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 16]}
+
+\smallskip
+\noindent
+Suppose $A$ is an $m$-by-$n$ matrix with $A \ne 0$. Prove that the rank of $A$ is $1$ if and only if there exist $(c_1, \dots, c_m) \in \F^m$ and $(d_1, \dots, d_n) \in \F^n$ such that $A_{j,k} = c_j d_k$ for every $j = 1, \dots, m$ and every $k = 1, \dots, n$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3C, Ex.\ 17]}
+
+\smallskip
+\noindent
+Suppose $T \in \Lin(V)$, and $u_1, \dots, u_n$ and $v_1, \dots, v_n$ are bases of $V$. Prove that the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+  \item $T$ is injective.
+  \item The columns of $\Mat(T)$ are linearly independent in $\F^{n,1}$.
+  \item The columns of $\Mat(T)$ span $\F^{n,1}$.
+  \item The rows of $\Mat(T)$ span $\F^{1,n}$.
+  \item The rows of $\Mat(T)$ are linearly independent in $\F^{1,n}$.
+\end{enumerate}
+Here $\Mat(T)$ means $\Mat(T, (u_1, \dots, u_n), (v_1, \dots, v_n))$.
+\end{problem}
+
+\vfill
+\newpage
+

@@ -1,0 +1,311 @@
+%==============================================================================
+% PROBLEM 7
+%==============================================================================
+
+\begin{problem}
+Suppose that $V$ is a finite-dimensional vector space with
+$T \in \Lin(V)$, and fix a basis $v_1, \ldots, v_n$ of $V$.
+Prove $T$ is an isomorphism if and only if $Tv_1, \ldots, Tv_n$ are
+linearly independent.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} Show both directions by relating linear independence of $Tv_1, \ldots, Tv_n$ to injectivity and surjectivity of $T$.
+
+\medskip
+\noindent\textbf{($\Rightarrow$) Assume $T$ is an isomorphism.}
+
+\medskip
+\noindent\textit{Step 1 (Use injectivity):}
+Suppose $a_1 Tv_1 + \cdots + a_n Tv_n = 0$. By linearity,
+\[
+    T(a_1 v_1 + \cdots + a_n v_n) = 0.
+\]
+Since $T$ is an isomorphism, it is injective, so $\nullsp(T) = \{0\}$. Therefore
+\[
+    a_1 v_1 + \cdots + a_n v_n = 0.
+\]
+Since $v_1, \ldots, v_n$ is a basis (hence linearly independent), we conclude $a_1 = \cdots = a_n = 0$.
+
+\medskip
+Thus $Tv_1, \ldots, Tv_n$ are linearly independent.
+
+\hfill $\checkmark$
+
+\bigskip
+\noindent\textbf{($\Leftarrow$) Assume $Tv_1, \ldots, Tv_n$ are linearly independent.}
+
+\medskip
+\noindent\textit{Step 2 (Show injectivity):}
+Suppose $Tv = 0$ for some $v \in V$. Write $v = a_1 v_1 + \cdots + a_n v_n$. Then
+\[
+    0 = Tv = a_1 Tv_1 + \cdots + a_n Tv_n.
+\]
+Since $Tv_1, \ldots, Tv_n$ are linearly independent, $a_1 = \cdots = a_n = 0$, so $v = 0$. Therefore $\nullsp(T) = \{0\}$ and $T$ is injective.
+
+\medskip
+\noindent\textit{Step 3 (Show surjectivity):}
+We have $n$ linearly independent vectors $Tv_1, \ldots, Tv_n$ in $V$, which has $\dim V = n$. A list of $n$ linearly independent vectors in an $n$-dimensional space is a basis. Therefore $Tv_1, \ldots, Tv_n$ spans $V$, which means $\range(T) = V$. So $T$ is surjective.
+
+\medskip
+Since $T$ is both injective and surjective, $T$ is an isomorphism.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 8
+%==============================================================================
+
+\begin{problem}
+Give an example of a map $T \in \Lin(\R^2)$ with
+$\R^2 = \ker T \oplus \range\, T$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Find a linear map whose kernel and range are complementary subspaces of $\R^2$.
+
+\medskip
+\noindent\textit{Step 1 (Define the map):}
+Define $T : \R^2 \to \R^2$ by
+\[
+    T(x, y) = (x, 0).
+\]
+This is the projection onto the $x$-axis.
+
+\medskip
+\noindent\textit{Step 2 (Compute $\ker T$):}
+$T(x, y) = (0, 0)$ if and only if $x = 0$. So
+\[
+    \ker T = \{(0, y) : y \in \R\} = \spn\{(0, 1)\}.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Compute $\range T$):}
+For any $(x, y) \in \R^2$, $T(x, y) = (x, 0)$. So
+\[
+    \range T = \{(x, 0) : x \in \R\} = \spn\{(1, 0)\}.
+\]
+
+\medskip
+\noindent\textit{Step 4 (Verify the direct sum):}
+\begin{itemize}
+    \item \textbf{Intersection is $\{0\}$:} If $(a, b) \in \ker T \cap \range T$, then $a = 0$ (from $\ker T$) and $b = 0$ (from $\range T$). So $\ker T \cap \range T = \{(0, 0)\}$.
+    \item \textbf{Sum is $\R^2$:} Any $(x, y) \in \R^2$ can be written as $(x, 0) + (0, y)$ where $(x, 0) \in \range T$ and $(0, y) \in \ker T$.
+\end{itemize}
+
+\medskip
+\begin{result}
+\textbf{Answer.} $T(x, y) = (x, 0)$. Then $\ker T = \{(0, y)\}$ is the $y$-axis, $\range T = \{(x, 0)\}$ is the $x$-axis, and $\R^2 = \ker T \oplus \range T$.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 9
+%==============================================================================
+
+\begin{problem}
+Say $S, T$ are operators on $V$ with $\range\, S \subset \ker T$,
+show $(ST)^2 = 0$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} Expand $(ST)^2 = STST$ and show that $TS$ maps everything into $\ker T$, causing $T$ applied again to yield $0$.
+
+\medskip
+\noindent\textit{Step 1 (Expand $(ST)^2$):}
+\[
+    (ST)^2 = (ST)(ST) = S\,T\,S\,T.
+\]
+We need to show that $STST(v) = 0$ for all $v \in V$.
+
+\medskip
+\noindent\textit{Step 2 (Trace through the composition):}
+Let $v \in V$ be arbitrary. Then:
+\begin{itemize}
+    \item $T(v) \in V$,
+    \item $S(T(v)) \in \range(S)$,
+    \item Since $\range(S) \subset \ker(T)$, we have $S(T(v)) \in \ker(T)$,
+    \item Therefore $T(S(T(v))) = 0$.
+\end{itemize}
+
+\medskip
+\noindent\textit{Step 3 (Conclude):}
+It follows that
+\[
+    (ST)^2(v) = S\bigl(\underbrace{T(S(T(v)))}_{= 0}\bigr) = S(0) = 0.
+\]
+Since $v$ was arbitrary, $(ST)^2 = 0$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 10
+%==============================================================================
+
+\begin{problem}
+Say $D \in \Lin(\Poly_3(\R), \Poly_2(\R))$ is the differentiation map
+$D(p(x)) = p'(x)$. Find bases $\alpha, \beta$ such that
+\[
+    \Mat_{\alpha,\beta}(D) =
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 0
+    \end{pmatrix}.
+\]
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} The matrix $\Mat_{\alpha,\beta}(D)$ has columns $[D(\alpha_j)]_\beta$. We need each column to be a standard basis vector (or zero), so choose $\alpha$ and $\beta$ so that $D(\alpha_j) = \beta_j$ for $j = 1, 2, 3$ and $D(\alpha_4) = 0$.
+
+\medskip
+\noindent\textit{Step 1 (Determine $\alpha_4$):}
+The fourth column is $\begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}$, so $D(\alpha_4) = 0$. This means $\alpha_4$ is a constant polynomial. Take $\alpha_4 = 1$.
+
+\medskip
+\noindent\textit{Step 2 (Determine $\alpha_1$ and $\beta_1$):}
+The first column is $e_1$, so $D(\alpha_1) = \beta_1$. Choose $\beta_1 = 1$ and $\alpha_1 = x$, since $D(x) = 1$.
+
+\medskip
+\noindent\textit{Step 3 (Determine $\alpha_2$ and $\beta_2$):}
+The second column is $e_2$, so $D(\alpha_2) = \beta_2$. Choose $\beta_2 = x$ and $\alpha_2 = \frac{x^2}{2}$, since $D\!\left(\frac{x^2}{2}\right) = x$.
+
+\medskip
+\noindent\textit{Step 4 (Determine $\alpha_3$ and $\beta_3$):}
+The third column is $e_3$, so $D(\alpha_3) = \beta_3$. Choose $\beta_3 = x^2$ and $\alpha_3 = \frac{x^3}{3}$, since $D\!\left(\frac{x^3}{3}\right) = x^2$.
+
+\medskip
+\noindent\textit{Step 5 (Verify these are bases):}
+\begin{itemize}
+    \item $\alpha = \left\{x,\; \frac{x^2}{2},\; \frac{x^3}{3},\; 1\right\}$: These are four polynomials of degrees $1, 2, 3, 0$ respectively. Since they have distinct degrees, they are linearly independent. Since $\dim \Poly_3(\R) = 4$, this is a basis of $\Poly_3(\R)$.
+    \item $\beta = \left\{1,\; x,\; x^2\right\}$: These are three polynomials of degrees $0, 1, 2$ respectively. They are linearly independent, and $\dim \Poly_2(\R) = 3$, so this is a basis of $\Poly_2(\R)$.
+\end{itemize}
+
+\medskip
+\begin{result}
+\textbf{Answer.}
+$\alpha = \left\{x,\; \dfrac{x^2}{2},\; \dfrac{x^3}{3},\; 1\right\}$ \quad (basis of $\Poly_3(\R)$), \qquad
+$\beta = \left\{1,\; x,\; x^2\right\}$ \quad (basis of $\Poly_2(\R)$).
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 11
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a real vector space, and let $P : V \to V$ be a linear map
+satisfying $P^2 = P$. Such a linear map is called a \emph{projection}.
+Show that $V = \nullsp(P) \oplus \range(P)$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} Decompose every vector as a sum of a null-space element and a range element, then show the intersection is trivial.
+
+\medskip
+\noindent\textit{Step 1 (Show $V = \nullsp(P) + \range(P)$):}
+Let $v \in V$. Write
+\[
+    v = \underbrace{(v - Pv)}_{\in\, \nullsp(P)} + \underbrace{Pv}_{\in\, \range(P)}.
+\]
+We verify that $v - Pv \in \nullsp(P)$:
+\[
+    P(v - Pv) = Pv - P^2 v = Pv - Pv = 0.
+\]
+And $Pv \in \range(P)$ by definition. Since every $v \in V$ can be decomposed this way, $V = \nullsp(P) + \range(P)$.
+
+\medskip
+\noindent\textit{Step 2 (Show $\nullsp(P) \cap \range(P) = \{0\}$):}
+Let $w \in \nullsp(P) \cap \range(P)$. Then:
+\begin{itemize}
+    \item Since $w \in \range(P)$, there exists $u \in V$ with $w = Pu$.
+    \item Since $w \in \nullsp(P)$, we have $Pw = 0$.
+\end{itemize}
+Combining:
+\[
+    0 = Pw = P(Pu) = P^2 u = Pu = w.
+\]
+So $w = 0$, and the intersection is trivial.
+
+\medskip
+\noindent\textit{Step 3 (Conclude):}
+Since $V = \nullsp(P) + \range(P)$ and $\nullsp(P) \cap \range(P) = \{0\}$, we have
+\[
+    V = \nullsp(P) \oplus \range(P).
+\]
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 12
+%==============================================================================
+
+\begin{problem}
+\textbf{(Sp26 Practice Midterm, Q7)}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $\F$,
+let $T : V \to W$ be a linear map, and $T' : W' \to V'$ the dual map.
+Suppose that $T$ is surjective. Prove that $T'$ is injective.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} Show $\ker(T') = \{0\}$ by using the surjectivity of $T$ to force any functional in the kernel to be the zero functional.
+
+\medskip
+Recall that $T'(\varphi) = \varphi \circ T$ for $\varphi \in W'$.
+
+\medskip
+\noindent\textit{Step 1 (Take $\varphi \in \ker T'$):}
+Suppose $\varphi \in W'$ satisfies $T'(\varphi) = 0$. This means
+\[
+    \varphi \circ T = 0,
+\]
+i.e., $\varphi(T(v)) = 0$ for every $v \in V$.
+
+\medskip
+\noindent\textit{Step 2 (Use surjectivity of $T$):}
+Let $w \in W$ be arbitrary. Since $T$ is surjective, there exists $v \in V$ such that $T(v) = w$. Then
+\[
+    \varphi(w) = \varphi(T(v)) = 0.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Conclude):}
+Since $\varphi(w) = 0$ for every $w \in W$, we have $\varphi = 0$. Therefore $\ker(T') = \{0\}$, which means $T'$ is injective.
+
+\hfill $\square$
+\end{solutionbox}

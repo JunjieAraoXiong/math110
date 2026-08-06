@@ -1,0 +1,726 @@
+%==============================================================================
+% MATH 110 - Section 3B Notes: Null Spaces and Ranges
+% Linear Algebra Done Right, 4th ed. - Sheldon Axler
+%==============================================================================
+
+\documentclass[10pt, twocolumn]{article}
+\usepackage[margin=0.75in, columnsep=0.3in]{geometry}
+
+%------------------------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, cd, shapes.geometric}
+\usepackage{graphicx}
+
+% TikZ style definitions for consistent diagrams
+\tikzset{
+    vector/.style={->, >=Stealth, thick},
+    axis/.style={->, thin},
+    point/.style={fill, circle, inner sep=1.5pt}
+}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{result}{
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=3pt, parsep=1pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Section 3B}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{property}{Property}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+% Number fields
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% Matrix/space operations
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Deg}{deg}
+
+% Polynomial space
+\newcommand{\Poly}{\mathcal{P}}
+
+% Inner products and norms
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\| #1 \|}
+\newcommand{\proj}{\operatorname{proj}}
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Section 3B: Null Spaces and Ranges} \\[0.5em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+\section{Big Picture}
+%==============================================================================
+
+Two driving questions for Section 3B: (1) What vectors does a linear map ``kill'' (send to 0)? (2) What vectors can a linear map ``hit'' (produce as outputs)? These questions lead to \textbf{null space} and \textbf{range} --- two subspaces attached to every linear map that control its behavior.
+
+%==============================================================================
+\section{Notation}
+%==============================================================================
+
+Throughout this section: $T \in \mathcal{L}(V,W)$ means $T$ is a linear map from $V$ to $W$, where $V$ is the domain and $W$ is the codomain. Both $V$ and $W$ are vector spaces over $\F$.
+
+\smallskip
+Recall the subspace test (1.34): to show $U \subseteq V$ is a subspace, check (i) $0 \in U$, (ii) closed under addition, (iii) closed under scalar multiplication.
+
+%==============================================================================
+\section{Null Space}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.11 Definition: Null Space}
+
+For $T \in \mathcal{L}(V,W)$, the \textbf{null space} of $T$ is
+\[
+    \nul T = \{v \in V : Tv = 0\}.
+\]
+Some books call this the \textbf{kernel} of $T$.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.12 Examples: Null Spaces}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Zero map $0 \in \mathcal{L}(V,W)$: $\nul 0 = V$ (everything gets killed).
+
+    \medskip
+    \item $\varphi \colon \C^3 \to \C$ defined by $\varphi(z_1,z_2,z_3) = z_1 + 2z_2 + 3z_3$. Then
+    \[
+        \nul \varphi = \{(z_1,z_2,z_3) \in \C^3 : z_1 + 2z_2 + 3z_3 = 0\}.
+    \]
+    This is a plane through the origin in $\C^3$.
+
+    \medskip
+    \item Differentiation $D \colon \Poly(\R) \to \Poly(\R)$, $Dp = p'$. Then $\nul D = \{p \in \Poly(\R) : p' = 0\}$ = constant polynomials.
+
+    \medskip
+    \item Multiplication by $x^2$: $T \colon \Poly(\R) \to \Poly(\R)$, $Tp = x^2 p$. Then $\nul T = \{0\}$ (only the zero polynomial, since $x^2 p = 0 \Rightarrow p = 0$).
+
+    \medskip
+    \item Backward shift $T \colon \F^\infty \to \F^\infty$, $T(x_1,x_2,x_3,\ldots) = (x_2,x_3,\ldots)$. Then $\nul T = \{(a,0,0,\ldots) : a \in \F\}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\medskip
+\begin{result}
+The null space lives in the domain $V$. Think of it as ``the set of inputs that $T$ maps to zero.'' A bigger null space means $T$ destroys more information.
+\end{result}
+
+%==============================================================================
+\section{The Null Space Is a Subspace (3.13)}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.13 Theorem: The Null Space Is a Subspace}
+
+If $T \in \mathcal{L}(V,W)$, then $\nul T$ is a subspace of $V$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} $T(0) = 0$ (by 3.7), so $0 \in \nul T$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Closed under addition):}} If $u, v \in \nul T$, then
+\[
+    T(u+v) = Tu + Tv = 0 + 0 = 0,
+\]
+so $u+v \in \nul T$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Closed under scalar multiplication):}} If $u \in \nul T$ and $\lambda \in \F$, then
+\[
+    T(\lambda u) = \lambda\, Tu = \lambda \cdot 0 = 0,
+\]
+so $\lambda u \in \nul T$. \hfill $\square$
+
+\medskip
+\begin{result}
+This is a standard subspace-test proof. The key is that linearity of $T$ lets you ``pull apart'' $T(u+v)$ and $T(\lambda u)$.
+\end{result}
+
+%==============================================================================
+\section{Injective Maps}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.14 Definition: Injective}
+
+A function $T \colon V \to W$ is \textbf{injective} if $Tu = Tv$ implies $u = v$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Plain English:} Injective means ``different inputs always give different outputs.'' Equivalently, no two distinct vectors in $V$ share the same image in $W$.
+\end{result}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.15 Theorem: Injective $\iff$ Null Space Is $\{0\}$}
+
+Let $T \in \mathcal{L}(V,W)$. Then $T$ is injective if and only if $\nul T = \{0\}$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 ($\Rightarrow$):}} Suppose $T$ is injective. Let $v \in \nul T$, so $Tv = 0 = T(0)$. Since $T$ is injective, $v = 0$. Thus $\nul T = \{0\}$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 ($\Leftarrow$):}} Suppose $\nul T = \{0\}$. If $Tu = Tv$, then $T(u-v) = Tu - Tv = 0$, so $u - v \in \nul T = \{0\}$, hence $u - v = 0$, i.e., $u = v$. Thus $T$ is injective. \hfill $\square$
+
+\medskip
+\begin{result}
+This theorem converts a hard-to-check condition (compare all input pairs) into an easy one (solve $Tv = 0$). To test injectivity, just find the null space!
+\end{result}
+
+%==============================================================================
+\section{Range}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.16 Definition: Range}
+
+For $T \in \mathcal{L}(V,W)$, the \textbf{range} of $T$ is
+\begin{align*}
+    \range T &= \{Tv : v \in V\} \\
+    &= \{w \in W : w = Tv \text{ for some } v \in V\}.
+\end{align*}
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.17 Examples: Ranges}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Zero map $0 \in \mathcal{L}(V,W)$: $\range 0 = \{0\}$.
+
+    \medskip
+    \item $T \colon \R^2 \to \R^3$ defined by $T(x,y) = (2x, 5y, x+y)$. Then
+    \[
+        \range T = \{(2x,5y,x\!+\!y) : x,y \in \R\}.
+    \]
+    Writing this as $x(2,0,1) + y(0,5,1)$, we see
+    \[
+        \range T = \spn\bigl((2,0,1),(0,5,1)\bigr),
+    \]
+    a 2-dimensional subspace of $\R^3$.
+
+    \medskip
+    \item Differentiation $D \colon \Poly(\R) \to \Poly(\R)$, $Dp = p'$. Then $\range D = \Poly(\R)$ (every polynomial is the derivative of some polynomial).
+\end{enumerate}
+\end{tcolorbox}
+
+\medskip
+\begin{result}
+The range lives in the codomain $W$. It answers ``what outputs can $T$ produce?'' Compare: null space lives in domain $V$ and answers ``what inputs produce 0?''
+\end{result}
+
+%==============================================================================
+\section{The Range Is a Subspace (3.18)}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.18 Theorem: The Range Is a Subspace}
+
+If $T \in \mathcal{L}(V,W)$, then $\range T$ is a subspace of $W$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} $T(0) = 0$, so $0 \in \range T$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Closed under addition):}} If $w_1, w_2 \in \range T$, then $w_1 = Tv_1$ and $w_2 = Tv_2$ for some $v_1, v_2 \in V$. Then
+\[
+    w_1 + w_2 = Tv_1 + Tv_2 = T(v_1 + v_2) \in \range T.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Closed under scalar multiplication):}} If $w \in \range T$ and $\lambda \in \F$, then $w = Tv$ for some $v \in V$. Then
+\[
+    \lambda w = \lambda\, Tv = T(\lambda v) \in \range T.
+\]
+\hfill $\square$
+
+\medskip
+\begin{result}
+Same subspace-test structure as 3.13. The difference: for the null space we used ``outputs are zero''; for the range we used ``find a pre-image.''
+\end{result}
+
+%==============================================================================
+\section{Surjective Maps}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.19 Definition: Surjective}
+
+A function $T \colon V \to W$ is \textbf{surjective} if $\range T = W$, i.e., every element of $W$ is an output of $T$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Plain English:} Surjective means ``every vector in $W$ is hit by some input.'' The map covers the entire codomain.
+\end{result}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.20 Example: Surjectivity Depends on the Codomain}
+
+Whether $T$ is surjective depends on the codomain.
+\begin{itemize}
+    \item $T \colon \R^2 \to \R^2$, $T(x,y) = (2x, 5y)$ is surjective (given any $(a,b)$, take $(a/2, b/5)$).
+    \item $T \colon \R^2 \to \R^3$, $T(x,y) = (2x, 5y, 0)$ is NOT surjective (e.g., $(0,0,1)$ is not in the range).
+\end{itemize}
+\end{tcolorbox}
+
+\medskip
+\begin{result}
+Surjectivity is about whether $T$ can ``reach'' every vector in $W$. Changing the codomain can change surjectivity even if the formula is the same.
+\end{result}
+
+%==============================================================================
+\section{Fundamental Theorem of Linear Maps}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.21 Theorem: Fundamental Theorem of Linear Maps (Rank-Nullity)}
+
+Suppose $V$ is finite-dimensional and $T \in \mathcal{L}(V,W)$. Then $\range T$ is finite-dimensional and
+\[
+    \dim V = \dim \nul T + \dim \range T.
+\]
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Let $u_1, \ldots, u_m$ be a basis of $\nul T$, so $\dim \nul T = m$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} By 2.32, extend to a basis of $V$:
+\[
+    u_1, \ldots, u_m, v_1, \ldots, v_n.
+\]
+Then $\dim V = m + n$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Claim):}} $Tv_1, \ldots, Tv_n$ is a basis of $\range T$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4 (Spanning):}} Let $w \in \range T$, so $w = Tv$ for some $v \in V$. Write
+\[
+    v = a_1 u_1 + \cdots + a_m u_m + b_1 v_1 + \cdots + b_n v_n.
+\]
+Then:
+\begin{align*}
+    Tv &= a_1 Tu_1 + \cdots + a_m Tu_m \\
+    &\quad + b_1 Tv_1 + \cdots + b_n Tv_n \\
+    &= b_1 Tv_1 + \cdots + b_n Tv_n
+\end{align*}
+(since each $Tu_i = 0$). So $w \in \spn(Tv_1, \ldots, Tv_n)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5 (Independence):}} Suppose
+\[
+    c_1 Tv_1 + \cdots + c_n Tv_n = 0.
+\]
+Then $T(c_1 v_1 + \cdots + c_n v_n) = 0$, so
+\[
+    c_1 v_1 + \cdots + c_n v_n \in \nul T.
+\]
+Write it as a linear combination of the null-space basis:
+\[
+    c_1 v_1 + \cdots + c_n v_n = d_1 u_1 + \cdots + d_m u_m.
+\]
+Since $u_1,\ldots,u_m,v_1,\ldots,v_n$ is a basis of $V$ (hence independent), all coefficients are 0. In particular $c_1 = \cdots = c_n = 0$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 6 (Conclude):}} $Tv_1, \ldots, Tv_n$ is a basis of $\range T$, so $\dim \range T = n$, and
+\[
+    \dim V = m + n = \dim \nul T + \dim \range T.
+\]
+\hfill $\square$
+
+\medskip
+\begin{result}
+This is arguably the most important theorem in Chapter 3. The strategy: extend a null-space basis to a full basis, then show the ``leftover'' vectors map to a basis of the range. The $u$'s die, the $v$'s survive.
+\end{result}
+
+%==============================================================================
+\section{Bigger Domain $\Rightarrow$ Not Injective}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.22 Theorem: Bigger Domain $\Rightarrow$ Not Injective}
+
+If $V$ and $W$ are finite-dimensional and $\dim V > \dim W$, then no $T \in \mathcal{L}(V,W)$ is injective.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} By rank-nullity, $\dim \nul T = \dim V - \dim \range T$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} $\range T \subseteq W$, so $\dim \range T \le \dim W$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Thus $\dim \nul T \ge \dim V - \dim W > 0$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} Since $\dim \nul T > 0$, $\nul T \neq \{0\}$, so $T$ is not injective (by 3.15). \hfill $\square$
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.23 Example}
+
+No linear map $T \colon \R^5 \to \R^4$ is injective. (Five vectors can't be mapped one-to-one into four dimensions --- too many inputs.)
+\end{tcolorbox}
+
+\medskip
+\begin{result}
+Intuition: if the domain has more dimensions than the codomain, the map must ``squash'' some dimensions together.
+\end{result}
+
+%==============================================================================
+\section{Smaller Domain $\Rightarrow$ Not Surjective}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.24 Theorem: Smaller Domain $\Rightarrow$ Not Surjective}
+
+If $V$ and $W$ are finite-dimensional and $\dim V < \dim W$, then no $T \in \mathcal{L}(V,W)$ is surjective.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} By rank-nullity, $\dim \range T = \dim V - \dim \nul T$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} $\dim \nul T \ge 0$, so $\dim \range T \le \dim V < \dim W$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Since $\dim \range T < \dim W$, $\range T \neq W$, so $T$ is not surjective. \hfill $\square$
+
+\medskip
+\begin{result}
+Intuition: if the domain has fewer dimensions than the codomain, the map can't ``fill'' the entire codomain.
+\end{result}
+
+%==============================================================================
+\section{Application to Linear Systems}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.26 Theorem: Homogeneous Systems}
+
+A homogeneous system of $m$ linear equations in $n$ unknowns with $n > m$ has nonzero solutions.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof sketch.} The system $Ax = 0$ defines a linear map $T \colon \F^n \to \F^m$ with $Tx = Ax$. By 3.22 (since $n > m$), $T$ is not injective, so $\nul T \neq \{0\}$. \hfill $\square$
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.28 Theorem: Nonhomogeneous Systems}
+
+A nonhomogeneous system of $m$ linear equations in $n$ unknowns with $n < m$ may have no solution (i.e., the system is not guaranteed to be consistent).
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof sketch.} The system $Ax = b$ asks whether $b \in \range T$. By 3.24 (since $n < m$), $T$ is not surjective, so some $b \notin \range T$. \hfill $\square$
+
+\medskip
+\begin{result}
+Summary: More unknowns than equations $\Rightarrow$ nonzero null space. More equations than unknowns $\Rightarrow$ range doesn't fill $W$.
+\end{result}
+
+%==============================================================================
+\newpage
+\section{Idea Map: How the Concepts Connect}
+%==============================================================================
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={align=center, font=\scriptsize},
+    concept/.style={rectangle, draw, rounded corners=3pt,
+        inner sep=3pt, font=\scriptsize\bfseries,
+        minimum width=1.4cm},
+    arrow/.style={->, >=Stealth, thick},
+    label/.style={font=\tiny, midway, fill=white,
+        inner sep=1pt}
+]
+% Row 1: null T and range T
+\node[concept] (null) at (-1.2,0) {$\nul T$\\(3.11)};
+\node[concept] (range) at (1.2,0) {$\range T$\\(3.16)};
+
+% Row 2: Injective and Surjective
+\node[concept] (inj) at (-1.2,-1.4) {Injective\\(3.15)};
+\node[concept] (surj) at (1.2,-1.4) {Surjective\\(3.19)};
+
+% Row 3: Rank-Nullity
+\node[concept] (rn) at (0,-2.8) {Rank-Nullity\\(3.21)};
+
+% Row 4: dimension comparisons
+\node[concept] (big) at (-1.4,-4.2) {$\dim V > \dim W$\\$\to$ not inj.\ (3.22)};
+\node[concept] (small) at (1.4,-4.2) {$\dim V < \dim W$\\$\to$ not surj.\ (3.24)};
+
+% Row 5: Linear systems
+\node[concept] (sys) at (0,-5.4) {Linear systems\\(3.26, 3.28)};
+
+% Arrows
+\draw[arrow] (null) -- node[label, left] {$= \{0\}$} (inj);
+\draw[arrow] (range) -- node[label, right] {$= W$} (surj);
+\draw[arrow] (rn) -- (null);
+\draw[arrow] (rn) -- (range);
+\draw[arrow] (rn) -- (big);
+\draw[arrow] (rn) -- (small);
+\draw[arrow] (big) -- (sys);
+\draw[arrow] (small) -- (sys);
+\end{tikzpicture}
+\end{center}
+
+\begin{result}
+\textbf{Reading the map:} Null space and range are the two fundamental subspaces. Rank-nullity ties them together. The dimension comparisons 3.22 and 3.24 are direct consequences.
+\end{result}
+
+%==============================================================================
+\section{Quick Test Guide}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{How do I\ldots}
+
+\smallskip
+\textbf{Test injectivity?}\\
+Check if $\nul T = \{0\}$ (by 3.15). If $\dim V > \dim W$, answer is automatically ``no'' (3.22).
+
+\smallskip
+\textbf{Test surjectivity?}\\
+Check if $\range T = W$, i.e., $\dim \range T = \dim W$. If $\dim V < \dim W$, answer is automatically ``no'' (3.24).
+
+\smallskip
+\textbf{Compute the null space?}\\
+Solve $Tv = 0$ and describe the solution set.
+
+\smallskip
+\textbf{Compute the range?}\\
+Write $Tv$ in terms of basis vectors; the range is the span of those expressions.
+
+\smallskip
+\textbf{Apply rank-nullity?}\\
+If you know any two of $\dim V$, $\dim \nul T$, $\dim \range T$, solve for the third.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Common Mistakes}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=red!60!black, colback=red!3]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Confusing domain and codomain.} The null space lives in $V$ (domain), the range lives in $W$ (codomain). Don't mix them up.
+
+    \item \textbf{Forgetting $\nul T$ always contains 0.} The null space is never empty --- it always has at least $\{0\}$. Injective means $\nul T = \{0\}$, not $\nul T = \emptyset$.
+
+    \item \textbf{Thinking surjectivity is about the formula.} Surjectivity depends on the codomain. The same formula can be surjective onto one space and not onto another (3.20).
+
+    \item \textbf{Applying rank-nullity to infinite-dimensional spaces.} The theorem requires $V$ to be finite-dimensional. It does not apply to $\Poly(\R)$.
+
+    \item \textbf{Confusing ``null space $= \{0\}$'' with ``null space is trivial.''} Both mean the same thing (injective). But ``null space $= 0$'' (without braces) is wrong notation --- the null space is a set, not a number.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Memory Tricks}
+%==============================================================================
+
+\begin{tcolorbox}[colback=blue!3, colframe=blue!40!black]
+\begin{itemize}
+    \item \textbf{Null space} = ``what $T$ kills'' (maps to zero). Bigger null space $\to$ more destruction.
+    \item \textbf{Range} = ``what $T$ hits'' (produces as output). Bigger range $\to$ more coverage.
+    \item \textbf{Injective} = ``one-to-one'' = ``null space is just $\{0\}$.'' Only zero dies.
+    \item \textbf{Surjective} = ``onto'' = ``range $= W$.'' Everything gets hit.
+    \item \textbf{Rank-nullity} = ``killed $+$ surviving $=$ total.'' The $u$'s die, the $v$'s survive.
+    \item \textbf{3.22/3.24} = ``too many inputs $\to$ squashing, too few inputs $\to$ gaps.''
+\end{itemize}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Comparison Table}
+%==============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{1.1cm}p{1.1cm}p{0.9cm}p{2.2cm}@{}}
+\toprule
+\textbf{What} & \textbf{In} & \textbf{Role} & \textbf{Key result} \\
+\midrule
+$\nul T$ & $V$ & Killed & Subsp.\ (3.13) \\
+$\range T$ & $W$ & Hit & Subsp.\ (3.18) \\
+Inj.\ & $T$ & 1-to-1 & $\nul T\!=\!\{0\}$ \\
+Surj.\ & $T$ & Onto & $\range T\!=\!W$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==============================================================================
+\newpage
+\section*{Key Results Summary}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{Definitions:}
+\begin{itemize}
+    \item Null space (3.11), Injective (3.14), Range (3.16), Surjective (3.19)
+\end{itemize}
+
+\smallskip
+\textbf{Key Theorems:}
+\begin{itemize}
+    \item (3.13) $\nul T$ is a subspace of $V$
+    \item (3.15) Injective $\iff$ $\nul T = \{0\}$
+    \item (3.18) $\range T$ is a subspace of $W$
+    \item (3.21) $\dim V = \dim \nul T + \dim \range T$ (rank-nullity)
+    \item (3.22) $\dim V > \dim W \Rightarrow$ not injective
+    \item (3.24) $\dim V < \dim W \Rightarrow$ not surjective
+    \item (3.26) Homogeneous system with more unknowns than equations has nonzero solutions
+    \item (3.28) Nonhomogeneous system with more equations than unknowns may have no solution
+\end{itemize}
+
+\smallskip
+\textbf{Common Problem Types:}
+\begin{description}[style=nextline, leftmargin=1em, labelindent=0pt]
+    \item[Test injectivity]
+    Find $\nul T$ and check if $= \{0\}$.
+
+    \item[Test surjectivity]
+    Find $\range T$ and check if $= W$.
+
+    \item[Apply rank-nullity]
+    Know two of three, solve for the third.
+\end{description}
+\end{tcolorbox}
+
+\vfill
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{Key Takeaways}
+\end{center}
+\begin{enumerate}
+    \item The null space captures what $T$ kills; it is always a subspace of the domain (3.11, 3.13)
+    \item Injective means $\nul T = \{0\}$ --- the easiest way to test one-to-one (3.15)
+    \item The range captures what $T$ can produce; it is always a subspace of the codomain (3.16, 3.18)
+    \item Rank-nullity (3.21) is the master equation: $\dim V = \dim \nul T + \dim \range T$
+    \item Dimension comparisons give automatic answers: $\dim V > \dim W \Rightarrow$ not injective, $\dim V < \dim W \Rightarrow$ not surjective
+    \item Linear systems are just linear maps in disguise --- null space = solutions to $Ax = 0$, range = achievable right-hand sides
+\end{enumerate}
+
+\subsection*{Relevant Exercises}
+Practice these problems from LADR to reinforce the material:
+\begin{itemize}
+    \item Section 3B: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+\end{itemize}
+
+\end{document}

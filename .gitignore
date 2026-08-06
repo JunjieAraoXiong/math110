@@ -6,3 +6,9 @@
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+
+# local Claude settings (machine-specific)
+.claude/settings.local.json
+# LaTeX build artifacts that land next to sources (duplicates of ../notes/*.pdf)
+textbook/notes/latex/*.pdf
+*.tex.backup

@@ -1,0 +1,967 @@
+%==============================================================================
+% MIDTERM TEST BANK
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue,
+            bookmarks=true, bookmarksnumbered=true]{hyperref}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Midterm Test Bank}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Poly}{\mathcal{P}}
+\newcommand{\Lin}{\mathcal{L}}
+\newcommand{\Mat}{\mathcal{M}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Math 110 Midterm Test Bank} \\[0.5em]
+    \textit{Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+\noindent\textbf{Instructions.}
+This test bank collects all practice problems from the course
+covering Chapters 1--3F, including the midterm practice exam, review
+exercises, quizzes, SLC worksheets, and all assigned textbook (Axler)
+homework exercises.
+Problems are organized by topic and deduplicated; source tags indicate
+where each problem originally appeared.
+
+\bigskip
+\noindent\textbf{Total: 222 unique problems}
+(35 from practice/review/quizzes/SLC + 187 from Axler textbook homework).
+
+\bigskip
+\noindent\textbf{Table of Contents:}
+\begin{enumerate}[label=\Roman*., leftmargin=2em]
+    \item \hyperlink{sec1}{Vector Spaces and Subspaces} \dotfill Axler 1A, 1B, 1C
+    \item \hyperlink{sec2}{Linear Independence, Bases, and Dimension} \dotfill Axler 2A, 2B, 2C
+    \item \hyperlink{sec3}{Linear Maps} \dotfill Axler 3A, 3B
+    \item \hyperlink{sec4}{Matrices of Linear Maps and Change of Basis} \dotfill Axler 3C
+    \item \hyperlink{sec5}{Isomorphisms} \dotfill Axler 3D
+    \item \hyperlink{sec6}{Dual Spaces, Dual Maps, and Annihilators} \dotfill Axler 3F
+    \item \hyperlink{sec7}{Mixed / Multi-Topic}
+\end{enumerate}
+
+\newpage
+
+%##############################################################################
+%
+%  SECTION 1: VECTOR SPACES AND SUBSPACES
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec1}{\textbf{\Large I. Vector Spaces and Subspaces}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q8; Review Ex.\ 6]}
+
+\smallskip
+\noindent
+Suppose $U_1, U_2$ are subspaces of $V$. Prove that $U_1 \cap U_2$ is a subspace of $V$.
+What about the union $U_1 \cup U_2$?
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 1]}
+
+\smallskip
+\noindent
+Given a matrix
+\[
+    A := \begin{bmatrix}
+    a_{11} & \cdots & a_{15} \\
+    \vdots & \ddots & \vdots \\
+    a_{51} & \cdots & a_{55}
+    \end{bmatrix} \in \R^{5 \times 5},
+\]
+we say that $A$ is \emph{symmetric} if $a_{ij} = a_{ji}$ for each $i, j$,
+and \emph{skew-symmetric} if $a_{ij} = -a_{ji}$ for each $i, j$.
+\begin{enumerate}[label=(\alph*)]
+    \item Let $Y$ and $K$ be the sets of symmetric and skew-symmetric matrices
+          in $\R^{5 \times 5}$, respectively.
+          Show that $Y$ and $K$ are subspaces of $\R^{5 \times 5}$.
+    \item Compute $\dim Y$ and $\dim K$.
+    \item Show that $\R^{5 \times 5} = Y \oplus K$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 1]}
+
+\smallskip
+\noindent
+Suppose that $U$ is a subspace of a finite-dimensional vector space $V$.
+Prove that there is a subspace $W$ of $V$ such that $U \oplus W = V$.
+\end{problem}
+
+\vfill
+\newpage
+
+%------------------------------------------------------------------------------
+% TEXTBOOK EXERCISES — SECTION I
+%------------------------------------------------------------------------------
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\hypertarget{hw1}{\textbf{Textbook Exercises (Axler 1A, 1B, 1C)}}
+\end{center}
+
+\vspace{1em}
+
+\input{fragments/hw-sec1-only}
+
+%##############################################################################
+%
+%  SECTION 2: LINEAR INDEPENDENCE, BASES, AND DIMENSION
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec2}{\textbf{\Large II. Linear Independence, Bases, and Dimension}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM (moved from Section I — Axler 2.C.17 is a dimension result)
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 2 (Axler 2.C.17)]}
+
+\smallskip
+\noindent
+Fix a finite-dimensional vector space $V$ over a field $\F$, and fix
+subspaces $U_1, \ldots, U_n$ of $V$.
+\begin{enumerate}[label=(\alph*)]
+    \item Show that
+    \[
+        \dim(U_1 + \cdots + U_n) \leq \dim U_1 + \cdots + \dim U_n.
+    \]
+    \item Show that equality holds in (a) if and only if the sum
+          $U_1 + \cdots + U_n$ is direct.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 5
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q1]}
+
+\smallskip
+\noindent
+Let $V$ be the subspace of $\Poly_3(\R)$ consisting of all polynomials $p(t)$
+of degree $\leq 3$ such that $p(1) = p(2)$.
+Construct a basis of $V$ and prove it is indeed a basis.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 6
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 3]}
+
+\smallskip
+\noindent
+Let $V$ be the subspace of $\Poly_3(\R)$ of polynomials of degree less than or
+equal to $3$ such that $p'(1) = p(2)$.
+Construct a basis of $V$ and prove that it is indeed a basis.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 7
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 1, Q1]}
+
+\smallskip
+\noindent
+Let $\Poly_3(\R)$ be the vector space of real polynomials $p(z)$ in variable $z$
+of degree at most 3, and let
+\[
+    U = \{p(z) \in \Poly_3(\R) : p(2) = 0\}.
+\]
+Give a list of vectors in $U$ that spans $U$ but is \emph{not} a basis of $U$.
+Justify your answer.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 8
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 1, Q2]}
+
+\smallskip
+\noindent
+Let $v_1, \ldots, v_n$ be a list of vectors in a vector space $V$.
+Define another list $u_1, \ldots, u_n$ of vectors in $V$ by the formulas
+\[
+    u_i = v_i - v_{i+1}, \quad i = 1, 2, \ldots, n-1; \qquad u_n = v_n.
+\]
+Prove that the list $v_1, \ldots, v_n$ is linearly independent if and only if
+the list $u_1, \ldots, u_n$ is linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 9
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q9 (Axler 2B.8)]}
+
+\smallskip
+\noindent
+Suppose $v_1, \ldots, v_m$ is linearly independent in $V$ and $w \in V$. Prove that
+\[
+    \dim \spn(v_1 + w, \ldots, v_m + w) \geq m - 1.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+%------------------------------------------------------------------------------
+% TEXTBOOK EXERCISES — SECTION II
+%------------------------------------------------------------------------------
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\hypertarget{hw2}{\textbf{Textbook Exercises (Axler 2A, 2B, 2C)}}
+\end{center}
+
+\vspace{1em}
+
+\input{fragments/hw-sec2-only}
+
+%##############################################################################
+%
+%  SECTION 3: LINEAR MAPS
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec3}{\textbf{\Large III. Linear Maps}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM 10
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 5]}
+
+\smallskip
+\noindent
+Does there exist a linear map $T : \R^4 \to \R^2$ such that
+\[
+    \nullsp\, T = \{(x, x, x, x) \in \R^4 \mid x \in \R\}?
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 11
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q6]}
+
+\smallskip
+\noindent
+Let $V$ be a finite-dimensional vector space over a field $F$ and $T \colon V \to V$
+a linear map. Prove that $\range(T) \subset \nullsp(T)$ if and only if $T^2 = 0$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 12
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 9]}
+
+\smallskip
+\noindent
+Say $S, T$ are operators on $V$ with $\range\, S \subset \ker T$.
+Show that $(ST)^2 = 0$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 13
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 8]}
+
+\smallskip
+\noindent
+Give an example of a map $T \in \Lin(\R^2)$ with
+$\R^2 = \ker T \oplus \range\, T$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 14
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 3]}
+
+\smallskip
+\noindent
+Fix a linear transformation $T \colon V \to W$ of vector spaces over a field $\F$.
+For any $w \in W$, suppose there is a vector $v_0 \in V$ such that $T(v_0) = w$.
+Then show that
+\[
+    \{v \in V : T(v) = w\} = \{v + v_0 : v \in \nullsp\, T\}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 15
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 4 (Axler 3.B.28)]}
+
+\smallskip
+\noindent
+Suppose $p \in \Poly(\R)$. Prove that there exists a polynomial $q \in \Poly(\R)$
+such that
+\[
+    5q'' + 3q' = p.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 16
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 2, Q1]}
+
+\smallskip
+\noindent
+Consider $\C$ as a vector space over itself.
+Give an example of a map $T : \C \to \C$ such that
+$T(x + y) = T(x) + T(y)$ for all $x, y \in \C$
+but $T$ is \emph{not} a linear map.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 17
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 2, Q2]}
+
+\smallskip
+\noindent
+Let $V$ be a vector space over $\R$ and $T : V \to V$ a linear map.
+Suppose that $v_1, \ldots, v_n$ is a list of vectors in $V$ such that
+$T(v_1), \ldots, T(v_n)$ is a basis of $V$.
+Prove that $v_1, \ldots, v_n$ is also a basis of $V$ and $T$ is invertible.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 18
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 7; Review Ex.\ 11]}
+
+\smallskip
+\noindent
+Fix a finite-dimensional vector space $V$.
+Call a linear map $T \colon V \to V$ a \emph{projection} if $T^2 = T$.
+\begin{enumerate}[label=(\alph*)]
+    \item Give an example of a projection $T \colon \R^2 \to \R^2$ which is
+          neither the zero nor the identity operator.
+    \item For any projection $T$, show that $T$ fixes $\range\, T$
+          (i.e.\ $T(w) = w$ for all $w \in \range\, T$).
+    \item For any projection $T$, show that
+          $\range\, T \cap \nullsp\, T = \{0\}$.
+          Conclude that $V = \range\, T \oplus \nullsp\, T$.
+    \item We say that a linear operator $T \in \Lin(V)$ is \emph{diagonal}
+          if there is a basis $\{v_1, \ldots, v_n\}$ of $V$ and constants
+          $\lambda_1, \ldots, \lambda_n$ such that $Tv_i = \lambda_i v_i$
+          for each $i$.
+          Show that $T$ can be written as a linear combination of projections.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+%------------------------------------------------------------------------------
+% TEXTBOOK EXERCISES — SECTION III
+%------------------------------------------------------------------------------
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\hypertarget{hw3}{\textbf{Textbook Exercises (Axler 3A, 3B)}}
+\end{center}
+
+\vspace{1em}
+
+\input{fragments/hw-sec3-only}
+
+%##############################################################################
+%
+%  SECTION 4: MATRICES OF LINEAR MAPS AND CHANGE OF BASIS
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec4}{\textbf{\Large IV. Matrices of Linear Maps and Change of Basis}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM 19
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q3]}
+
+\smallskip
+\noindent
+Let $T \colon \Poly_3(\R) \to \Poly_2(\R)$ be defined by
+$T(p(t)) = p'(t) - 2p''(t)$.
+Find the matrix $\Mat(T)$ with respect to the basis $\{1, t, t^2, t^3\}$
+of $\Poly_3(\R)$ and the basis $\{1,\, t+1,\, t^2+1\}$ of $\Poly_2(\R)$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 20
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 2]}
+
+\smallskip
+\noindent
+Let $T : \Poly_3(\R) \to \Poly_2(\R)$ be the map
+$T(p) = \dfrac{d^2}{dx^2}\,p + \dfrac{d}{dx}\,p$.
+Compute the matrix $\Mat(T)$ with respect to the standard bases of
+$\Poly_3(\R)$ and $\Poly_2(\R)$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 21
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q4]}
+
+\smallskip
+\noindent
+Let $V$ be a two-dimensional vector space over $\R$ and $T \colon V \to V$
+a linear map. Suppose $\beta = \{x_1, x_2\}$ and $\beta' = \{y_1, y_2\}$ are
+two bases of $V$ such that $y_1 = x_1$, $y_2 = x_1 + x_2$.
+Find $\Mat(T)$ with respect to $\beta$ if $\Mat(T)$ with respect
+to $\beta'$ is
+$\begin{pmatrix} 2 & -1 \\ 3 & 1 \end{pmatrix}$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 22
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 10]}
+
+\smallskip
+\noindent
+Say $D \in \Lin(\Poly_3(\R), \Poly_2(\R))$ is the differentiation map
+$D(p(x)) = p'(x)$. Find bases $\alpha, \beta$ such that
+\[
+    \Mat_{\alpha,\beta}(D) =
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 0
+    \end{pmatrix}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 23
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 3, Q1]}
+
+\smallskip
+\noindent
+Consider $\C$ as a vector space over $\R$ and its basis $\beta = (1, i)$.
+Fix a complex number $a + bi$, and let $T \colon \C \to \C$ be the map
+$z \mapsto (a + bi) \cdot z$ sending each $z \in \C$ to its product with $a + bi$.
+Find the $2 \times 2$ matrix $\Mat(T)_\beta$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 24
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q6b]}
+
+\smallskip
+\noindent
+Let $V$ be an $n$-dimensional vector space over $F$ and $T \colon V \to V$ a linear map.
+Suppose that $W$ is a $k$-dimensional subspace of $V$, which is $T$-invariant
+(that is, $\forall\, v \in W$, we have $T(v) \in W$).
+Prove that there is a basis $\beta$ of $V$ such that each of the first $k$ columns
+of the matrix $\Mat(T)$ with respect to $\beta$ has the following property:
+its last $(n - k)$ entries are all equal to $0$.
+\end{problem}
+
+\vfill
+\newpage
+
+%------------------------------------------------------------------------------
+% TEXTBOOK EXERCISES — SECTION IV
+%------------------------------------------------------------------------------
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\hypertarget{hw4}{\textbf{Textbook Exercises (Axler 3C)}}
+\end{center}
+
+\vspace{1em}
+
+\input{fragments/hw-sec4-only}
+
+%##############################################################################
+%
+%  SECTION 5: ISOMORPHISMS
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec5}{\textbf{\Large V. Isomorphisms}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM 25
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q2; Review Ex.\ 4]}
+
+\smallskip
+\noindent
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $F$.
+Prove that if $V$ and $W$ are isomorphic, then they have the same dimension.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 26
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Additional Ex.; SLC Midterm Review, Ex.\ 4
+(Sp24 Frenkel Mock Midterm, Problem 3)]}
+
+\smallskip
+\noindent
+Prove that a vector space $V$ over a field $\F$ is isomorphic to $\F^n$
+(where $n$ is a positive integer) if and only if $\dim(V) = n$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 27
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 7]}
+
+\smallskip
+\noindent
+Suppose that $V$ is a finite-dimensional vector space with
+$T \in \Lin(V)$, and fix a basis $v_1, \ldots, v_n$ of $V$.
+Prove that $T$ is an isomorphism if and only if $Tv_1, \ldots, Tv_n$ are
+linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+%------------------------------------------------------------------------------
+% TEXTBOOK EXERCISES — SECTION V
+%------------------------------------------------------------------------------
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\hypertarget{hw5}{\textbf{Textbook Exercises (Axler 3D)}}
+\end{center}
+
+\vspace{1em}
+
+\input{fragments/hw-sec5-only}
+
+%##############################################################################
+%
+%  SECTION 6: DUAL SPACES, DUAL MAPS, AND ANNIHILATORS
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec6}{\textbf{\Large VI. Dual Spaces, Dual Maps, and Annihilators}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM 28
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q5]}
+
+\smallskip
+\noindent
+Let $f_1$ and $f_2$ be linear functionals on $\Poly_1(\R)$ defined by
+$f_1[p(t)] = p(1)$ and $f_2[p(t)] = p(2)$.
+Find the basis of $\Poly_1(\R)$ for which $\{f_1, f_2\}$ is the dual basis.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 29
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 3, Q2]}
+
+\smallskip
+\noindent
+Let $f_1$ and $f_2$ be the linear functionals on $\Poly_1(\R)$ defined by
+$f_1[p(t)] = p(-1)$ and $f_2[p(t)] = p(1)$.
+Find the basis of $\Poly_1(\R)$ for which $(f_1, f_2)$ is the dual basis.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 30
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Midterm Practice Q7; Review Ex.\ 12]}
+
+\smallskip
+\noindent
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $\F$,
+let $T \colon V \to W$ be a linear map, and $T' \colon W' \to V'$ the dual map.
+\begin{enumerate}[label=(\alph*)]
+    \item Suppose $T$ is surjective. Prove that $T'$ is injective.
+    \item Suppose $T'$ is injective. Prove that $T$ is surjective.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 31
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Quiz 4, Q1]}
+
+\smallskip
+\noindent
+Let $V$ be a finite-dimensional vector space over a field $F$ and
+$v_1, \ldots, v_m \in V$.
+Define a linear map $R \colon V' \to F^{1,m}$ by the formula
+$R(\varphi) = (\varphi(v_1), \ldots, \varphi(v_m))$.
+Prove that $R$ is injective if and only if the list $v_1, \ldots, v_m$ spans $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 32
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Ex.\ 13; SLC Vector Spaces, Ex.\ 8 (Axler 3.F.22--23)]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional and $U$ and $W$ are subspaces of $V$. Prove:
+\begin{enumerate}[label=(\alph*)]
+    \item $(U + W)^0 = U^0 \cap W^0$
+    \item $(U \cap W)^0 = U^0 + W^0$
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 33
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 5]}
+
+\smallskip
+\noindent
+Let $I$ be the linear map $I \colon \Poly_5(\R) \to \Poly_6(\R)$ defined by
+\[
+    I(f) := \int_0^x f(t)\, dt.
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Convince yourself that $I$ is a linear map.
+    \item Find bases of $\Poly_5(\R)$ and $\Poly_6(\R)$.
+    \item Use the bases found in (b) to write dual bases for
+          $\Poly_5(\R)'$ and $\Poly_6(\R)'$.
+    \item Use the dual bases found in (c) to write $I' \colon \Poly_6(\R)' \to \Poly_5(\R)'$
+          as a matrix.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+%==============================================================================
+% PROBLEM 34
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: SLC Vector Spaces, Ex.\ 6]}
+
+\smallskip
+\noindent
+Let $V$ be a 2-dimensional vector space, and let $\varphi, \psi \in V'$.
+Show that $\varphi$ and $\psi$ are linearly independent if and only if
+\[
+    \nullsp(\varphi) \cap \nullsp(\psi) = \{0\}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+%------------------------------------------------------------------------------
+% TEXTBOOK EXERCISES — SECTION VI
+%------------------------------------------------------------------------------
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\hypertarget{hw6}{\textbf{Textbook Exercises (Axler 3F)}}
+\end{center}
+
+\vspace{1em}
+
+\input{fragments/hw-sec6-only}
+
+%##############################################################################
+%
+%  SECTION 7: MIXED / MULTI-TOPIC
+%
+%##############################################################################
+
+\begin{center}
+\hypertarget{sec7}{\textbf{\Large VII. Mixed / Multi-Topic}}
+\end{center}
+
+\vspace{1em}
+
+%==============================================================================
+% PROBLEM 35
+%==============================================================================
+
+\begin{problem}
+\textit{[Source: Review Additional Ex.; SLC Midterm Review, Ex.\ 1]}
+
+\smallskip
+\noindent
+Given a finite-dimensional vector space $V$ with basis $v_1, \ldots, v_n$.
+\begin{enumerate}[label=(\alph*)]
+    \item Prove that if two linear maps $S$ and $T$ have
+          $S(v_1) = T(v_1), \ldots, S(v_n) = T(v_n)$, then $S = T$.
+    \item Prove that for a linear map $T$,
+          \[
+              T(v) = \varphi_1(v)\,T(v_1) + \cdots + \varphi_n(v)\,T(v_n)
+          \]
+          with $\varphi_1, \ldots, \varphi_n$ the dual basis of $v_1, \ldots, v_n$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+
+%==============================================================================
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Midterm Test Bank --- 222 Problems}
+\end{center}
+
+\end{document}

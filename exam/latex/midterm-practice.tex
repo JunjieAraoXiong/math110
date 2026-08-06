@@ -1,0 +1,233 @@
+%==============================================================================
+% MIDTERM PRACTICE
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Midterm Practice}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Midterm Practice} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Let $V$ be the subspace of $\mathcal{P}_3(\R)$ consisting of all polynomials $p(t)$
+of degree $\leq 3$ such that $p(1) = p(2)$.
+Construct a basis of $V$ and prove it is indeed a basis.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $F$.
+Prove that if $V$ and $W$ are isomorphic, then they have the same dimension.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+
+\begin{problem}
+Let $T \colon \mathcal{P}_3(\R) \to \mathcal{P}_2(\R)$ be defined by
+$T(p(t)) = p'(t) - 2p''(t)$.
+Find the matrix $\mathcal{M}(T)$ with respect to the basis $\{1, t, t^2, t^3\}$
+of $\mathcal{P}_3(\R)$ and the basis $\{1,\, t+1,\, t^2+1\}$ of $\mathcal{P}_2(\R)$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 4
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a two-dimensional vector space over $\R$ and $T \colon V \to V$
+a linear map. Suppose $\beta = \{x_1, x_2\}$ and $\beta' = \{y_1, y_2\}$ are
+two bases of $V$ such that $y_1 = x_1$, $y_2 = x_1 + x_2$.
+Find $\mathcal{M}(T)$ with respect to $\beta$ if $\mathcal{M}(T)$ with respect
+to $\beta'$ is
+$\begin{pmatrix} 2 & -1 \\ 3 & 1 \end{pmatrix}$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 5
+%==============================================================================
+
+\begin{problem}
+Let $f_1$ and $f_2$ be linear functionals on $\mathcal{P}_1(\R)$ defined by
+$f_1[p(t)] = p(1)$ and $f_2[p(t)] = p(2)$.
+Find the basis of $\mathcal{P}_1(\R)$ for which $\{f_1, f_2\}$ is the dual basis.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 6
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a finite-dimensional vector space over a field $F$ and $T \colon V \to V$
+a linear map. Prove that $\range(T) \subset \nullsp(T)$ if and only if $T^2 = 0$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 6b (from practice-midterm.pdf)
+%==============================================================================
+
+\begin{problem}
+Let $V$ be an $n$-dimensional vector space over $F$ and $T \colon V \to V$ a linear map.
+Suppose that $W$ is a $k$-dimensional subspace of $V$, which is $T$-invariant
+(that is, $\forall\, v \in W$, we have $T(v) \in W$).
+Prove that there is a basis $\beta$ of $V$ such that each of the first $k$ columns
+of the matrix $\mathcal{M}(T)$ with respect to $\beta$ has the following property:
+its last $(n - k)$ entries are all equal to $0$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 7
+%==============================================================================
+
+\begin{problem}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $F$,
+let $T \colon V \to W$ be a linear map, and $T' \colon W' \to V'$ the dual map.
+\begin{enumerate}[label=(\alph*)]
+    \item Suppose $T$ is surjective. Prove that $T'$ is injective.
+    \item Suppose $T'$ is injective. Prove that $T$ is surjective.
+\end{enumerate}
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 8
+%==============================================================================
+
+\begin{problem}
+Suppose $U_1, U_2$ are subspaces of $V$. Prove that $U_1 \cap U_2$ is a subspace of $V$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 9
+%==============================================================================
+
+\begin{problem}
+\textbf{(Axler 2B.8)}
+Suppose $v_1, \ldots, v_m$ is linearly independent in $V$ and $w \in V$. Prove that
+\[
+    \dim \spn(v_1 + w, \ldots, v_m + w) \geq m - 1.
+\]
+\end{problem}
+
+\vfill
+
+%==============================================================================
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Midterm Practice}
+\end{center}
+
+\end{document}

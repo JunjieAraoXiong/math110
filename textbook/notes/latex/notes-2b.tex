@@ -1,0 +1,1016 @@
+%==============================================================================
+% MATH 110 - Section 2B Notes: Bases
+% Linear Algebra Done Right, 4th ed. - Sheldon Axler
+%==============================================================================
+
+\documentclass[10pt, twocolumn]{article}
+\usepackage[margin=0.75in, columnsep=0.3in]{geometry}
+
+%------------------------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, cd, shapes.geometric}
+\usepackage{graphicx}
+
+% TikZ style definitions for consistent diagrams
+\tikzset{
+    vector/.style={->, >=Stealth, thick},
+    axis/.style={->, thin},
+    point/.style={fill, circle, inner sep=1.5pt}
+}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{result}{
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=3pt, parsep=1pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Section 2B}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{property}{Property}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+% Number fields
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% Matrix/space operations
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Deg}{deg}
+
+% Polynomial space
+\newcommand{\Poly}{\mathcal{P}}
+
+% Inner products and norms
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\| #1 \|}
+\newcommand{\proj}{\operatorname{proj}}
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Section 2B: Bases} \\[0.5em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+\section{What Is This Section Doing?}
+%==============================================================================
+
+In the previous section you learned two separate ideas:
+\begin{itemize}
+    \item \textbf{linearly independent list} --- no vector is redundant,
+    \item \textbf{spanning list} --- you can build every vector in the space.
+\end{itemize}
+Now this section combines them. The key new idea is:
+
+\begin{result}
+A \textbf{basis} is a list that has \textbf{both} properties at once.
+\end{result}
+
+So this section is really asking: \emph{what happens when a list is both independent and spanning?}  That turns out to be the ``best possible'' kind of list.
+
+%==============================================================================
+\section{2.26 Definition: Basis}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.26 Definition: Basis}
+
+A \textbf{basis} of $V$ is a list of vectors in $V$ that is
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{linearly independent}, and
+    \item \textbf{spans} $V$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection*{Newbie translation}
+
+A basis is a list of vectors that is:
+\begin{itemize}
+    \item \textbf{big enough} to make every vector in the space (spanning),
+    \item \textbf{small enough} that no vector in the list is redundant (independent).
+\end{itemize}
+A basis is the perfect balance.
+
+\subsection*{Mental picture}
+
+Think of a basis as the ``building blocks'' of the space.  Every vector in the space can be built from the basis, but none of the basis vectors can be removed without losing something.
+
+%==============================================================================
+\section{2.27 Examples: Bases}
+%==============================================================================
+
+The point of all the examples (a)--(g) is to show different situations:
+\begin{itemize}
+    \item some lists \textbf{are} bases,
+    \item some lists are \textbf{independent but not spanning},
+    \item some lists are \textbf{spanning but not independent}.
+\end{itemize}
+This helps you see exactly what a basis requires.
+
+%----------------------------------------------------------------------
+\subsection{(a) Standard basis of $\F^n$}
+%----------------------------------------------------------------------
+
+The list
+\[
+    e_1 = (1,0,\ldots,0),\; e_2 = (0,1,0,\ldots,0),\; \ldots,\; e_n = (0,\ldots,0,1)
+\]
+is a basis of $\F^n$.  This is called the \textbf{standard basis} of $\F^n$.
+
+\medskip
+\textbf{What are these vectors?}  They are the vectors with one $1$ in exactly one position and $0$ everywhere else.  For example in $\F^3$:
+\[
+    e_1 = (1,0,0),\quad e_2 = (0,1,0),\quad e_3 = (0,0,1).
+\]
+
+\medskip
+\textbf{\textcolor{blue}{Why do they span?}}  Take any vector $(x_1, \ldots, x_n) \in \F^n$.  Then
+\[
+    (x_1, \ldots, x_n) = x_1 e_1 + \cdots + x_n e_n.
+\]
+Every vector can be built from these standard vectors, so they span.
+
+\medskip
+\textbf{\textcolor{blue}{Why are they independent?}}  Suppose $a_1 e_1 + \cdots + a_n e_n = 0$.  The left side equals $(a_1, \ldots, a_n)$, so
+\[
+    (a_1, \ldots, a_n) = (0, \ldots, 0).
+\]
+Hence $a_1 = \cdots = a_n = 0$.  They are linearly independent. \checkmark
+
+\begin{result}
+They are both independent and spanning, so they form a basis.
+\end{result}
+
+%----------------------------------------------------------------------
+\subsection{(b) $(1,2),(3,5)$ is a basis of $\F^2$}
+%----------------------------------------------------------------------
+
+We need to check both requirements.
+
+\medskip
+\textbf{\textcolor{blue}{Step 1 --- check independence.}}  Suppose
+\[
+    a(1,2) + b(3,5) = (0,0).
+\]
+Then $(a + 3b,\; 2a + 5b) = (0,0)$, giving the system:
+\[
+    a + 3b = 0, \qquad 2a + 5b = 0.
+\]
+From the first equation: $a = -3b$.  Substitute into the second:
+\begin{align*}
+    2(-3b) + 5b &= 0 \\
+    -6b + 5b &= 0 \\
+    -b &= 0 \implies b = 0.
+\end{align*}
+Then $a = 0$.  The only solution is $a = b = 0$, so the list is linearly independent. \checkmark
+
+\medskip
+\textbf{\textcolor{blue}{Step 2 --- check spanning.}}  Take an arbitrary $(x,y) \in \F^2$.  We want to solve
+\[
+    a(1,2) + b(3,5) = (x,y).
+\]
+This gives $a + 3b = x$ and $2a + 5b = y$.  From the first equation, $a = x - 3b$.  Substitute:
+\begin{align*}
+    2(x - 3b) + 5b &= y \\
+    2x - 6b + 5b &= y \\
+    2x - b &= y \\
+    b &= 2x - y.
+\end{align*}
+Then $a = x - 3(2x - y) = -5x + 3y$.  We can always find $a, b$.  Hence every vector in $\F^2$ can be written as a linear combination.  They span. \checkmark
+
+\begin{result}
+The list is independent and spanning, so it is a basis of $\F^2$.
+
+\smallskip
+\textbf{Why does the book mention ``length two''?}  Because later you will prove that every basis of a finite-dimensional vector space has the same length.  Since $\F^2$ has the standard basis of length~2, every basis of $\F^2$ must also have length~2.  This foreshadows the definition of \textbf{dimension}.
+\end{result}
+
+%----------------------------------------------------------------------
+\subsection{(c) Independent but NOT a basis of $\F^3$}
+%----------------------------------------------------------------------
+
+The list $(1,2,-4),\,(7,-5,6)$ is linearly independent in $\F^3$, but it is \emph{not} a basis of $\F^3$.
+
+This example shows: \textbf{independent does not automatically mean basis.}  You also need spanning.
+
+\medskip
+\textbf{\textcolor{blue}{Step 1 --- check independence.}}  Suppose
+\[
+    a(1,2,-4) + b(7,-5,6) = (0,0,0).
+\]
+Coordinate-wise:
+\[
+    a + 7b = 0, \quad 2a - 5b = 0, \quad -4a + 6b = 0.
+\]
+From the first equation: $a = -7b$.  Plug into the second:
+\begin{align*}
+    2(-7b) - 5b &= 0 \\
+    -14b - 5b &= 0 \\
+    -19b &= 0 \implies b = 0.
+\end{align*}
+Then $a = 0$.  The list is linearly independent. \checkmark
+
+\medskip
+\textbf{\textcolor{blue}{Step 2 --- why does it not span $\F^3$?}}  Because it only has \textbf{2 vectors}.  To span all of $\F^3$, you need enough vectors to cover 3-dimensional space.  Two independent vectors in $\F^3$ span a plane, not all of $\F^3$.
+
+\begin{result}
+It is independent but not spanning.  So it is \textbf{not} a basis.
+\end{result}
+
+%----------------------------------------------------------------------
+\subsection{(d) Spans $\F^2$ but NOT a basis}
+%----------------------------------------------------------------------
+
+The list $(1,2),\,(3,5),\,(4,13)$ spans $\F^2$ but is \emph{not} a basis.
+
+This example shows the opposite failure: \textbf{spanning does not automatically mean basis.}  You also need independence.
+
+\medskip
+\textbf{\textcolor{blue}{Step 1 --- why does it span $\F^2$?}}  We already know from~(b) that $(1,2),(3,5)$ is a basis of $\F^2$, so those two vectors already span $\F^2$.  Adding another vector to a spanning list keeps it spanning.  So $(1,2),(3,5),(4,13)$ spans $\F^2$.
+
+\medskip
+\textbf{\textcolor{blue}{Step 2 --- check whether it is independent.}}  We test whether the third vector is a combination of the first two.  Suppose
+\[
+    a(1,2) + b(3,5) = (4,13).
+\]
+Then $a + 3b = 4$ and $2a + 5b = 13$.  From the first equation, $a = 4 - 3b$.  Substitute:
+\begin{align*}
+    2(4 - 3b) + 5b &= 13 \\
+    8 - 6b + 5b &= 13 \\
+    8 - b &= 13 \\
+    -b &= 5 \implies b = -5.
+\end{align*}
+Then $a = 4 - 3(-5) = 19$.  So
+\[
+    (4,13) = 19(1,2) - 5(3,5).
+\]
+The third vector is already in the span of the first two, so the list is linearly dependent.
+
+\begin{result}
+The list spans but is not independent.  So it is \textbf{not} a basis.
+\end{result}
+
+%----------------------------------------------------------------------
+\subsection{(e) Basis of $\{(x,x,y) \in \F^3\}$}
+%----------------------------------------------------------------------
+
+Let $U = \{(x,x,y) : x, y \in \F\}$.  This means all vectors in $\F^3$ whose first and second coordinates are equal.
+
+\medskip
+\textbf{Examples in $U$:} $(2,2,7)$, $(0,0,-1)$, $(5,5,0)$.
+
+\textbf{Not in $U$:} $(1,2,3)$, because the first two coordinates differ.
+
+\medskip
+Claim: $(1,1,0),\,(0,0,1)$ is a basis of $U$.
+
+\medskip
+\textbf{\textcolor{blue}{Step 1 --- check both vectors are in $U$.}}  $(1,1,0)$: first two coordinates are equal. \checkmark\; $(0,0,1)$: first two coordinates are equal. \checkmark
+
+\medskip
+\textbf{\textcolor{blue}{Step 2 --- show they span $U$.}}  Take any $(x,x,y) \in U$.  Compute:
+\[
+    x(1,1,0) + y(0,0,1) = (x,x,0) + (0,0,y) = (x,x,y).
+\]
+Every vector in $U$ is a linear combination of these two. \checkmark
+
+\medskip
+\textbf{\textcolor{blue}{Step 3 --- show independence.}}  Suppose $a(1,1,0) + b(0,0,1) = (0,0,0)$.  Then $(a,a,b) = (0,0,0)$, so $a = 0$ and $b = 0$. \checkmark
+
+\begin{result}
+They are independent and span $U$, so they form a basis of $U$.
+\end{result}
+
+%----------------------------------------------------------------------
+\subsection{(f) Basis of $\{(x,y,z) \in \F^3 : x+y+z = 0\}$}
+%----------------------------------------------------------------------
+
+Let $W = \{(x,y,z) \in \F^3 : x + y + z = 0\}$.  This is all vectors whose coordinates add up to zero.
+
+\medskip
+Claim: $(1,-1,0),\,(1,0,-1)$ is a basis of $W$.
+
+\medskip
+\textbf{\textcolor{blue}{Step 1 --- check both vectors are in $W$.}}
+
+$(1,-1,0)$: $1 + (-1) + 0 = 0$. \checkmark\quad $(1,0,-1)$: $1 + 0 + (-1) = 0$. \checkmark
+
+\medskip
+\textbf{\textcolor{blue}{Step 2 --- show they span $W$.}}  Take any $(x,y,z) \in W$.  Then $x + y + z = 0$, so $x = -y - z$.  Set $a = -y$ and $b = -z$:
+\begin{align*}
+    a(1,-1,0) + b(1,0,-1) &= (a+b,\, -a,\, -b) \\
+    &= (-y-z,\; y,\; z) \\
+    &= (x,\, y,\, z). \quad\checkmark
+\end{align*}
+
+\medskip
+\textbf{\textcolor{blue}{Step 3 --- show independence.}}  Suppose $a(1,-1,0) + b(1,0,-1) = (0,0,0)$.  Then $(a+b,\,-a,\,-b) = (0,0,0)$.  From the second coordinate: $-a = 0$, so $a = 0$.  From the third coordinate: $-b = 0$, so $b = 0$. \checkmark
+
+\begin{result}
+They are independent and span $W$, so they form a basis of $W$.
+\end{result}
+
+%----------------------------------------------------------------------
+\subsection{(g) Standard basis of $\Poly_m(\F)$}
+%----------------------------------------------------------------------
+
+The list $1, z, z^2, \ldots, z^m$ is a basis of $\Poly_m(\F)$.  This is called the \textbf{standard basis} of $\Poly_m(\F)$.
+
+\medskip
+\textbf{What is $\Poly_m(\F)$?}  It is the set of all polynomials over $\F$ of degree at most $m$.  A typical polynomial looks like $a_0 + a_1 z + a_2 z^2 + \cdots + a_m z^m$.
+
+\medskip
+\textbf{\textcolor{blue}{Step 1 --- show the list spans $\Poly_m(\F)$.}}  Take any polynomial $p(z) = a_0 + a_1 z + \cdots + a_m z^m$.  This is exactly
+\[
+    p(z) = a_0(1) + a_1(z) + a_2(z^2) + \cdots + a_m(z^m).
+\]
+Every polynomial is a linear combination of the listed polynomials. \checkmark
+
+\medskip
+\textbf{\textcolor{blue}{Step 2 --- show independence.}}  Suppose $a_0 + a_1 z + \cdots + a_m z^m = 0$ as a polynomial.  The only polynomial that is identically zero is the one with all coefficients zero.  So $a_0 = a_1 = \cdots = a_m = 0$. \checkmark
+
+\begin{result}
+The list spans and is independent, so it is a basis of $\Poly_m(\F)$.
+\end{result}
+
+%==============================================================================
+\section{What Examples (a)--(g) Are Teaching You}
+%==============================================================================
+
+These examples illustrate three situations:
+
+\medskip
+\textbf{Situation 1: independent + spanning $\to$ basis.}
+
+Examples (a), (b), (e), (f), (g).  Both conditions hold, so the list is a basis.
+
+\medskip
+\textbf{Situation 2: independent but not spanning $\to$ NOT a basis.}
+
+Example (c).  Independence alone is not enough.
+
+\medskip
+\textbf{Situation 3: spanning but not independent $\to$ NOT a basis.}
+
+Example (d).  Spanning alone is not enough.
+
+\begin{result}
+\textbf{Core lesson:} A basis is not just ``a list that spans'' or ``a list that is independent.''  It must be \textbf{both}.  That is the whole point of 2.26--2.27.
+\end{result}
+
+\medskip
+\textbf{How to answer basis questions on homework:}
+\begin{enumerate}
+    \item \textbf{Does it span?}  Can every vector in the space be written as a linear combination?
+    \item \textbf{Is it independent?}  Does $a_1 v_1 + \cdots + a_n v_n = 0$ force all coefficients to be zero?
+\end{enumerate}
+If both yes, then it is a basis.
+
+%==============================================================================
+\section{2.28 The Coordinate Criterion}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.28 Criterion for Basis}
+
+A list $v_1, \ldots, v_n$ of vectors in $V$ is a basis of $V$ if and only if every $v \in V$ can be written \textbf{uniquely} in the form
+\[
+    v = a_1 v_1 + \cdots + a_n v_n.
+\]
+\end{tcolorbox}
+
+\subsection*{Newbie translation}
+
+This theorem says: ``basis'' is the same as ``every vector has \textbf{one and only one} coordinate description.''
+\begin{itemize}
+    \item \textbf{Spanning} gives \emph{existence}: at least one way to write each $v$.
+    \item \textbf{Independence} gives \emph{uniqueness}: at most one way.
+    \item Together (basis) you get \emph{exactly one} way.
+\end{itemize}
+
+\subsection*{Why it matters}
+
+Once you have a basis, every vector in the space gets a unique ``address'' --- the list of coefficients $a_1, \ldots, a_n$.  These are the \textbf{coordinates} of $v$ with respect to the basis.  Without uniqueness, coordinates would be ambiguous and useless.
+
+\subsection*{Proof}
+
+\textbf{\textcolor{blue}{($\Rightarrow$) Basis implies unique representation.}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Existence):}}  The list spans $V$, so every $v \in V$ can be written as a linear combination.  That gives at least one representation.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Uniqueness --- the subtract trick):}}  Suppose there are \emph{two} representations:
+\[
+    v = a_1 v_1 + \cdots + a_n v_n = c_1 v_1 + \cdots + c_n v_n.
+\]
+Subtract the right side from the left side:
+\[
+    0 = (a_1 - c_1)v_1 + \cdots + (a_n - c_n)v_n.
+\]
+\emph{Why does this help?}  Because the list is linearly independent.  The only way to get $0$ from an independent list is with all coefficients equal to zero.  So $a_k - c_k = 0$ for every $k$, meaning $a_k = c_k$.  The two representations are actually the same. \checkmark
+
+\bigskip
+\textbf{\textcolor{blue}{($\Leftarrow$) Unique representation implies basis.}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Spanning):}}  Every $v \in V$ has a representation, so the list spans $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4 (Independence):}}  Consider the zero vector $0 \in V$.  It has the trivial representation $0 = 0 \cdot v_1 + \cdots + 0 \cdot v_n$.  By uniqueness, this is the \emph{only} representation of~$0$.  So if $a_1 v_1 + \cdots + a_n v_n = 0$, then $a_1 = \cdots = a_n = 0$.  That is exactly the definition of linear independence. \checkmark
+
+\smallskip
+Both directions established. \hfill $\square$
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Worked Example: Using the Coordinate Criterion}
+
+Consider the standard basis $e_1, e_2$ of $\F^2$.  Take the vector $v = (3,7)$.  We have
+\[
+    (3,7) = 3 e_1 + 7 e_2.
+\]
+Is there any other way to write $(3,7)$ as $a\, e_1 + b\, e_2$?
+
+Setting $a(1,0) + b(0,1) = (3,7)$ gives $a = 3$ and $b = 7$ with no freedom.  So the representation is unique, confirming this is a basis (which we already knew).
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Key takeaway:} ``Basis'' = ``every vector has exactly one coordinate description.''  The key proof trick is \textbf{subtracting two representations} to get a ``$= 0$'' equation, then using independence.
+\end{result}
+
+%==============================================================================
+\section{2.30 Spanning List $\to$ Basis (Deletion Algorithm)}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.30 Every Spanning List Contains a Basis}
+
+Every spanning list in $V$ can be reduced to a basis of $V$ by deleting vectors.
+\end{tcolorbox}
+
+\subsection*{Newbie translation}
+
+If you have too many vectors (spanning but dependent), you can \emph{trim} the list by removing redundant vectors one at a time until you reach a basis.  You never lose spanning along the way.
+
+\subsection*{Why it matters}
+
+This gives you a concrete \textbf{algorithm} to produce a basis.  Starting from \emph{any} spanning list --- even a messy one with redundancy --- you can always boil it down to a basis.
+
+\subsection*{Proof: the deletion algorithm}
+
+Start with $v_1, \ldots, v_n$ that spans $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}}  Look at $v_1$.  If $v_1 = 0$, delete it.  (Why? Because $0$ is always redundant --- it never contributes to spanning.)  If $v_1 \neq 0$, keep it.
+
+\smallskip
+\textbf{\textcolor{blue}{Step $k$ (for $k = 2, 3, \ldots, n$):}}  Look at $v_k$.  Ask: ``Is $v_k$ already in $\spn(v_1, \ldots, v_{k-1})$?''
+\begin{itemize}
+    \item If \textbf{yes}: delete $v_k$.  It was redundant --- you can already build it from previous vectors, so removing it does not shrink the span.
+    \item If \textbf{no}: keep $v_k$.  It contributes something new.
+\end{itemize}
+
+\smallskip
+\textbf{\textcolor{blue}{Why does the result still span?}}  Each time we delete a vector, that vector was already in the span of the ones we kept.  So the span does not shrink at any step.
+
+\smallskip
+\textbf{\textcolor{blue}{Why is the result independent?}}  In the remaining list, no vector is in the span of the previous ones.  By the Linear Dependence Lemma (2.19), the remaining list is linearly independent.
+
+\smallskip
+Hence the remaining list is both independent and spanning --- it is a basis. \hfill $\square$
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Worked Example: Reducing to a Basis in $\F^2$}
+
+Start with the spanning list
+\[
+    (1,2),\; (3,6),\; (4,7),\; (5,9).
+\]
+
+\textbf{\textcolor{blue}{Step 1:}} $(1,2) \neq 0$.  \textbf{Keep.} \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Is $(3,6) \in \spn\bigl((1,2)\bigr)$?  Check: $3 \cdot (1,2) = (3,6)$.  Yes!  \textbf{Delete.}
+
+\emph{Why?}  $(3,6)$ is just $3$ times $(1,2)$, so it adds nothing new.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Is $(4,7) \in \spn\bigl((1,2)\bigr)$?  We need $c(1,2) = (4,7)$, so $c = 4$ and $c = 3.5$.  No single $c$ works.  \textbf{Keep.} \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} Is $(5,9) \in \spn\bigl((1,2),\,(4,7)\bigr)$?  Solve $a(1,2) + b(4,7) = (5,9)$:
+\begin{align*}
+    a + 4b &= 5 \\
+    2a + 7b &= 9
+\end{align*}
+From $a = 5 - 4b$: $2(5 - 4b) + 7b = 9 \implies 10 - b = 9 \implies b = 1$, then $a = 1$.  So $(5,9) = (1,2) + (4,7)$.  \textbf{Delete.}
+
+\smallskip
+\textbf{\textcolor{blue}{Result:}} Remaining list $(1,2),\,(4,7)$ is a basis of $\F^2$. \checkmark
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Practical hint:} Checking ``$v_k \in \spn(\text{previous})$?'' means solving a linear system.  If a solution exists, delete; if not, keep.
+\end{result}
+
+%==============================================================================
+\section{2.31 Every Finite-Dimensional Space Has a Basis}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.31 Every Finite-Dimensional Vector Space Has a Basis}
+
+Every finite-dimensional vector space has a basis.
+\end{tcolorbox}
+
+\subsection*{Newbie translation}
+
+This says: if a vector space can be spanned by some finite list (that is what ``finite-dimensional'' means), then it definitely has a basis.  You never have to worry about whether a basis exists --- it always does.
+
+\subsection*{Why it matters}
+
+Without this theorem, we would not know that the concept of ``basis'' is always available.  This guarantees that every finite-dimensional space has building blocks.
+
+\subsection*{Proof}
+
+This is a very short proof --- it just chains two facts together.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}}  $V$ is finite-dimensional, so by definition some finite list spans $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}}  Apply Theorem~2.30 (the deletion algorithm) to that spanning list.  The result is a basis.
+
+\smallskip
+That is it! \hfill $\square$
+
+\begin{result}
+\textbf{Useful corollary:}
+$V$ is finite-dimensional $\iff$ $V$ has a finite basis.
+
+($\Rightarrow$ is 2.31; $\Leftarrow$ holds because a basis is a finite spanning list.)
+\end{result}
+
+%==============================================================================
+\section{2.32 Extending an Independent List to a Basis}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.32 Every Independent List Extends to a Basis}
+
+Every linearly independent list of vectors in a finite-dimensional vector space can be extended to a basis of the vector space.
+\end{tcolorbox}
+
+\subsection*{Newbie translation}
+
+If you have some independent vectors but they do not span the whole space (not enough vectors), you can always \textbf{add more vectors} until you get a basis.  You never need to throw away any of the vectors you started with.
+
+\subsection*{Why it matters}
+
+This is the companion to 2.30.  Theorem 2.30 says ``if you have too many, delete.''  Theorem 2.32 says ``if you have too few, add.''  Together they say: you can always get to a basis from either direction.
+
+\subsection*{Proof: the ``append then delete'' idea}
+
+\textbf{\textcolor{blue}{Step 1:}}  Start with an independent list $u_1, \ldots, u_m$ in $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}}  Pick any spanning list $w_1, \ldots, w_n$ of $V$.  (This exists because $V$ is finite-dimensional.)
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}}  Glue the two lists together:
+\[
+    u_1, \ldots, u_m, w_1, \ldots, w_n.
+\]
+This combined list \emph{spans} $V$ (because the $w$'s already span by themselves --- adding the $u$'s does not hurt).
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}}  Apply the deletion algorithm (2.30) to this combined list.
+
+\emph{Key observation:}  The $u$'s come first.  Because $u_1, \ldots, u_m$ are independent, \textbf{none of the $u$'s will be deleted}.  (At each step $k \leq m$, the vector $u_k$ is not in the span of $u_1, \ldots, u_{k-1}$, so the algorithm keeps it.)
+
+Some of the $w$'s will be deleted (the redundant ones), and the rest will be kept.
+
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}}  The result is a basis that contains all the original $u$'s plus some of the $w$'s. \hfill $\square$
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Worked Example: Extending to a Basis of $\F^3$}
+
+Extend the independent list $u_1 = (2,3,4)$, $u_2 = (9,6,8)$ to a basis of $\F^3$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}}  Append the standard spanning list $e_1, e_2, e_3$:
+\[
+    (2,3,4),\; (9,6,8),\; (1,0,0),\; (0,1,0),\; (0,0,1).
+\]
+
+\textbf{\textcolor{blue}{Step 2:}}  Apply 2.30.  The first two vectors ($u_1, u_2$) are independent, so they stay.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Is $e_1 \in \spn(u_1, u_2)$?  Solve $a(2,3,4) + b(9,6,8) = (1,0,0)$.  A solution exists ($a = -\tfrac{2}{5}$, $b = \tfrac{1}{5}$).  \textbf{Delete $e_1$.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} Is $e_2 \in \spn(u_1, u_2)$?  The system has no solution.  \textbf{Keep $e_2$.} \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5:}} Is $e_3 \in \spn(u_1, u_2, e_2)$?  We now have three vectors in $\F^3$.  A solution exists.  \textbf{Delete $e_3$.}
+
+\smallskip
+\textbf{\textcolor{blue}{Result:}} Basis of $\F^3$:
+\[
+    (2,3,4),\; (9,6,8),\; (0,1,0). \quad\checkmark
+\]
+Notice: both original vectors survived, and we added exactly one standard vector to fill the gap.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Key takeaway:} To extend an independent list to a basis, append a known spanning list and run the deletion algorithm.  The original independent vectors always survive.
+\end{result}
+
+%==============================================================================
+\section{2.33 Every Subspace Has a Complement}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.33 Every Subspace of a Finite-Dimensional Vector Space Has a Complement}
+
+Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$.  Then there exists a subspace $W$ of $V$ such that
+\[
+    V = U \oplus W.
+\]
+\end{tcolorbox}
+
+\subsection*{Quick reminder: what is $U \oplus W$?}
+
+$V = U \oplus W$ means two things:
+\begin{enumerate}
+    \item $V = U + W$ (every vector in $V$ can be written as $u + w$ with $u \in U$, $w \in W$),
+    \item $U \cap W = \{0\}$ (the only vector in both $U$ and $W$ is the zero vector).
+\end{enumerate}
+Together these guarantee that every $v \in V$ has a \textbf{unique} decomposition $v = u + w$.
+
+\subsection*{Newbie translation}
+
+Every subspace $U$ has a ``partner'' subspace $W$ that fills in everything $U$ misses, without any overlap.  Think of splitting the space into two complementary pieces.
+
+\subsection*{Why it matters}
+
+This theorem says you can always ``complete'' a subspace.  If $U$ describes part of the space, there is always a $W$ that describes the rest, with no redundancy.
+
+\subsection*{Proof}
+
+\textbf{\textcolor{blue}{Step 1 --- get a basis of $U$.}}  Since $V$ is finite-dimensional, so is $U$ (by Theorem 2.25).  Let $u_1, \ldots, u_m$ be a basis of $U$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 --- extend to a basis of $V$.}}  By Theorem 2.32, we can extend this to a basis of $V$:
+\[
+    u_1, \ldots, u_m, w_1, \ldots, w_n.
+\]
+The $u$'s handle $U$; the $w$'s are the ``new'' vectors we added.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 --- define $W$.}}  Let $W = \spn(w_1, \ldots, w_n)$.
+
+\emph{Now we need to show $V = U \oplus W$, which means checking two things.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4 --- show $V = U + W$.}}  Take any $v \in V$.  Since $u_1, \ldots, u_m, w_1, \ldots, w_n$ is a basis of $V$, we can write:
+\[
+    v = a_1 u_1 + \cdots + a_m u_m + b_1 w_1 + \cdots + b_n w_n.
+\]
+Set $u = a_1 u_1 + \cdots + a_m u_m \in U$ and $w = b_1 w_1 + \cdots + b_n w_n \in W$.  Then $v = u + w$.  So every vector in $V$ is a sum of something in $U$ and something in $W$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5 --- show $U \cap W = \{0\}$.}}  Suppose $v \in U \cap W$.
+
+Since $v \in U$ (and $u_1, \ldots, u_m$ is a basis of $U$):
+\[
+    v = a_1 u_1 + \cdots + a_m u_m.
+\]
+Since $v \in W$ (and $W = \spn(w_1, \ldots, w_n)$):
+\[
+    v = b_1 w_1 + \cdots + b_n w_n.
+\]
+Set these equal and rearrange:
+\[
+    a_1 u_1 + \cdots + a_m u_m - b_1 w_1 - \cdots - b_n w_n = 0.
+\]
+\emph{Why does this finish the proof?}  Because $u_1, \ldots, u_m, w_1, \ldots, w_n$ is a \textbf{basis} of $V$, hence linearly independent.  The only way to get $0$ from an independent list is with all coefficients equal to zero.  So all $a_i = 0$ and all $b_j = 0$, which means $v = 0$.
+
+\smallskip
+Therefore $U \cap W = \{0\}$, so $V = U \oplus W$. \hfill $\square$
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Worked Example: Finding a Complement}
+
+Let $V = \F^3$ and $U = \{(x,x,0) : x \in \F\}$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} A basis of $U$ is $(1,1,0)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Extend to a basis of $\F^3$.  Append $e_1, e_2, e_3$ and apply the deletion algorithm.
+
+The extended list is $(1,1,0),\, (1,0,0),\, (0,1,0),\, (0,0,1)$.
+
+Is $(1,0,0) \in \spn\bigl((1,1,0)\bigr)$?  We need $c(1,1,0) = (1,0,0)$, so $c = 1$ and $c = 0$.  No solution.  \textbf{Keep.}
+
+Is $(0,1,0) \in \spn\bigl((1,1,0),\,(1,0,0)\bigr)$?  Yes: $(0,1,0) = (1,1,0) - (1,0,0)$.  \textbf{Delete.}
+
+Is $(0,0,1) \in \spn\bigl((1,1,0),\,(1,0,0)\bigr)$?  No solution.  \textbf{Keep.}
+
+Basis of $\F^3$: $(1,1,0),\, (1,0,0),\, (0,0,1)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} $W = \spn\bigl((1,0,0),\,(0,0,1)\bigr)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Check:}} $\F^3 = U \oplus W$.  Every $(a,b,c) = b(1,1,0) + (a-b)(1,0,0) + c(0,0,1)$, and $U \cap W = \{0\}$. \checkmark
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Key takeaway:} To find a complement of $U$: take a basis of $U$, extend to a basis of $V$, and let $W = \spn(\text{new vectors})$.
+\end{result}
+
+%==============================================================================
+\section{Idea Map: How the Concepts Connect}
+%==============================================================================
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.9cm and 0.6cm,
+    every node/.style={align=center, font=\small},
+    concept/.style={rectangle, draw, rounded corners=3pt,
+        minimum width=2.0cm, minimum height=0.6cm,
+        inner sep=2pt, font=\small\bfseries},
+    arrow/.style={->, >=Stealth, thick},
+    label/.style={font=\scriptsize, midway, fill=white,
+        inner sep=1pt}
+]
+\node[concept] (basis) {Basis\\(2.26)};
+\node[concept, above left=0.6cm and 0.3cm of basis] (ind) {Independent};
+\node[concept, above right=0.6cm and 0.3cm of basis] (spans) {Spans};
+\node[concept, below left=0.8cm and 0.1cm of basis] (reduce) {Reduce\\(2.30)};
+\node[concept, below right=0.8cm and 0.1cm of basis] (extend) {Extend\\(2.32)};
+\node[concept, below=1.8cm of basis] (complement) {Complement\\(2.33)};
+
+\draw[arrow] (ind) -- (basis);
+\draw[arrow] (spans) -- (basis);
+\draw[arrow] (spans) -- node[label, left] {delete} (reduce);
+\draw[arrow] (reduce) -- (basis);
+\draw[arrow] (ind) -- node[label, right] {add} (extend);
+\draw[arrow] (extend) -- (basis);
+\draw[arrow] (extend) -- (complement);
+\end{tikzpicture}
+\end{center}
+
+\begin{result}
+\textbf{Reading the map:} Independent + Spans $=$ Basis.  Too many vectors?  Delete (2.30).  Too few?  Extend (2.32).  Complement (2.33) uses extend as its engine.
+\end{result}
+
+%==============================================================================
+\section{Quick Test Guide}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{How do I\ldots}
+
+\smallskip
+\textbf{Show a list is a basis?}\\
+Verify both: (1) linearly independent and (2) spans $V$.
+
+\smallskip
+\textbf{Reduce a spanning list to a basis?}\\
+Run the deletion algorithm (2.30): at step $k$, delete $v_k$ if it is in the span of the previous vectors.
+
+\smallskip
+\textbf{Extend an independent list to a basis?}\\
+Append a spanning list, then run 2.30. The original independent vectors survive.
+
+\smallskip
+\textbf{Find a complement of $U$ in $V$?}\\
+Find a basis of $U$, extend to a basis of $V$, and let $W = \spn(\text{new vectors})$.
+
+\smallskip
+\textbf{Use the coordinate criterion (2.28)?}\\
+Show every $v \in V$ has exactly one representation $v = a_1 v_1 + \cdots + a_n v_n$.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Common Mistakes}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=red!60!black, colback=red!3]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Checking only one condition.} A basis must be \emph{both} independent and spanning. Independence alone is not enough (could be too few vectors); spanning alone is not enough (could have redundancy).
+
+    \item \textbf{Confusing basis with span.} The span is a \emph{set of vectors} (a subspace); the basis is a \emph{list of vectors}. Many different bases give the same span.
+
+    \item \textbf{Thinking a basis is unique.} A vector space has \emph{many} bases. The standard basis is just the most common one.
+
+    \item \textbf{Forgetting order matters.} A basis is a \emph{list}, not a set. $(e_1, e_2)$ and $(e_2, e_1)$ are different bases (they give different coordinates).
+
+    \item \textbf{Applying 2.30 out of order.} The deletion algorithm processes vectors left to right. Skipping ahead can produce wrong results.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Memory Tricks}
+%==============================================================================
+
+\begin{tcolorbox}[colback=blue!3, colframe=blue!40!black]
+\begin{itemize}
+    \item \textbf{Basis} = ``Goldilocks list'' --- not too big, not too small, just right.
+    \item \textbf{2.28} = ``one address per vector'' (unique coordinates).
+    \item \textbf{2.30} = ``trim the fat'' (delete redundant vectors from a spanning list).
+    \item \textbf{2.32} = ``bulk up'' (add vectors to an independent list until it spans).
+    \item \textbf{2.33} = ``every subspace has a partner'' ($V = U \oplus W$).
+    \item \textbf{The subtract trick:} two representations $\to$ subtract $\to$ get $0$ $\to$ use independence.
+\end{itemize}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Comparison Table}
+%==============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{1.9cm}p{2.3cm}p{2.6cm}@{}}
+\toprule
+\textbf{Idea} & \textbf{What it gives} & \textbf{How to verify} \\
+\midrule
+Indep.\ only & no redundancy & $\sum a_k v_k = 0 \Rightarrow$ all $a_k = 0$ \\
+Spanning only & reaches all $v$ & solve $\sum a_k v_k = v$ \\
+Basis & both at once & unique representation \\
+Reduce (2.30) & spanning $\to$ basis & delete if in span of previous \\
+Extend (2.32) & indep.\ $\to$ basis & append spanning list + delete \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==============================================================================
+\newpage
+\section*{Key Results Summary}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{Definitions:}
+\begin{itemize}
+    \item \textbf{Basis} (2.26): a linearly independent list that spans $V$
+\end{itemize}
+
+\smallskip
+\textbf{Key Theorems:}
+\begin{itemize}
+    \item (2.28) $v_1, \ldots, v_n$ is a basis iff every $v \in V$ has a \emph{unique} representation $v = a_1 v_1 + \cdots + a_n v_n$
+    \item (2.30) Every spanning list contains a basis (deletion algorithm)
+    \item (2.31) Every finite-dimensional vector space has a basis
+    \item (2.32) Every independent list extends to a basis
+    \item (2.33) Every subspace of a finite-dim.\ space has a direct-sum complement
+\end{itemize}
+
+\smallskip
+\textbf{Key Algorithms:}
+\begin{itemize}
+    \item \textbf{Reduce} (2.30): process $v_1, \ldots, v_n$ left to right; delete $v_k$ if $v_k \in \spn(v_1, \ldots, v_{k-1})$
+    \item \textbf{Extend} (2.32): append a spanning list to independent list, then run 2.30
+    \item \textbf{Complement} (2.33): basis of $U$ $\to$ extend to basis of $V$ $\to$ $W = \spn(\text{new vectors})$
+\end{itemize}
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}
+\textbf{Common Problem Types:}
+
+\begin{description}[style=nextline, leftmargin=1em, labelindent=0pt]
+    \item[Show a list is a basis]
+    Verify independence (set $= 0$, show all scalars $= 0$) and spanning (solve for arbitrary $v$).
+
+    \item[Reduce a spanning list to a basis]
+    Run the deletion algorithm (2.30) step by step.
+
+    \item[Extend an independent list to a basis]
+    Append a known spanning list (e.g.\ standard vectors), then run 2.30.
+
+    \item[Find a complement $W$ of $U$ in $V$]
+    Basis of $U$ $\to$ extend to basis of $V$ $\to$ $W = \spn(\text{new vectors})$.
+
+    \item[Use 2.28 to prove something is a basis]
+    Show existence and uniqueness of representations.
+\end{description}
+\end{tcolorbox}
+
+\vfill
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{Key Takeaways}
+\end{center}
+\begin{enumerate}
+    \item \textbf{Basis = independent + spans:} the ``just right'' list of vectors
+    \item \textbf{Unique coordinates (2.28):} a basis gives every vector exactly one address
+    \item \textbf{Reduce (2.30):} any spanning list can be trimmed to a basis by deleting redundant vectors
+    \item \textbf{Extend (2.32):} any independent list can be grown to a basis by adding vectors
+    \item \textbf{Complement (2.33):} every subspace $U$ has a partner $W$ with $V = U \oplus W$
+    \item \textbf{The subtract trick:} the engine behind uniqueness proofs --- subtract two representations, use independence
+\end{enumerate}
+
+\subsection*{Relevant Exercises}
+Practice these problems from LADR to reinforce the material:
+\begin{itemize}
+    \item Section 2B: 1, 2, 3, 4, 5, 6, 7, 8
+\end{itemize}
+
+\end{document}

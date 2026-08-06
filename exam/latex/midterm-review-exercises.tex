@@ -1,0 +1,386 @@
+%==============================================================================
+% MIDTERM REVIEW EXERCISES
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Midterm Review}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Poly}{\mathcal{P}}
+\newcommand{\Lin}{\mathcal{L}}
+\newcommand{\Mat}{\mathcal{M}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Math 110 Midterm Exam Review} \\[0.5em]
+    \textit{Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+% SECTION I: DEFINITIONS, THEOREMS, AND REFERENCE
+%==============================================================================
+
+\begin{center}
+\textbf{Basic Definitions, Theorems, and Reference}
+\end{center}
+
+\noindent\textbf{Remark.} In Math 110, a field will always refer to either $\R$ or $\C$.
+
+\begin{defn}[Linear Map]
+Let $V, W$ be vector spaces over a field $\F$. A linear map $T : V \to W$ is a map that satisfies the following properties:
+\begin{itemize}
+    \item For all $v, w \in V$, $T(v) + T(w) = T(v + w)$, and
+    \item for all $\lambda \in \F$, $\lambda T(v) = T(\lambda v)$.
+\end{itemize}
+\end{defn}
+
+\begin{defn}[Conditions for a subspace]
+A subset $U$ of $V$ is a subspace of $V$ if and only if $U$ satisfies the following three conditions.
+\begin{itemize}
+    \item Additive Identity ($0 \in U$)
+    \item Closed Under Addition ($u, w \in U \implies u + w \in U$)
+    \item Closed Under Scalar Multiplication ($a \in \F, u \in U \implies au \in U$)
+\end{itemize}
+\end{defn}
+
+\begin{defn}[Linear Independence]
+A list of vectors $v_1, v_2, \ldots, v_m$ in $V$ is called \emph{linearly independent} if the only choice of scalars $a_1, a_2, \ldots, a_m \in \F$ that makes
+\[
+    a_1 v_1 + a_2 v_2 + \cdots + a_m v_m = 0
+\]
+is $a_1 = a_2 = \cdots = a_m = 0$. The empty list $()$ is also declared to be linearly independent.
+\end{defn}
+
+\begin{defn}[Basis and Dimension]
+Let $V$ be a vector space. A basis of $V$ is a linearly independent list of vectors $\{v_1, \ldots, v_n\}$ that spans the space, i.e.\ any vector in $V$ can be written as a unique linear combination of the $v_i$'s. The dimension of the space is defined to be the length of any basis, e.g.\ $\dim(V) = n$.
+\end{defn}
+
+\begin{defn}[Change-of-Basis Formula]
+Suppose $T \in \Lin(V)$, and that $u_1, \ldots, u_n$ and $v_1, \ldots, v_n$ are bases of $V$. Let $A = \Mat(T, (u_1, \ldots, u_n))$ and $B = \Mat(T, (v_1, \ldots, v_n))$ and $C = \Mat(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n))$. Then $A = C^{-1}BC$.
+\end{defn}
+
+\begin{defn}[Sum, Direct Sum]
+For subspaces $U, W$ of $V$, their sum $U + W = \{u + w : u \in U, w \in W\}$ is also a subspace of $V$. Note $\dim U + \dim W \geq \dim(U + W)$ except when $U \cap W = 0$ in which case $U \oplus W = U + W$ is a direct sum.
+\end{defn}
+
+\begin{defn}[Null Space and Range]
+Let $T : V \to W$ be a linear map. The null space (also known as the kernel) of $T$ is the set of vectors $\nullsp(T) = \{v \in V : T(v) = 0\}$ and is a subspace of $V$. The range of $T$ is the set of vectors $\range(T) = \{w \in W : \text{there exists } v \in V \text{ such that } T(v) = w\}$ and is a subspace of $W$.
+\end{defn}
+
+\begin{thm}[Fundamental Theorem of Linear Maps]
+Suppose $V$ is finite dimensional and $T : V \to W$ is a linear map. Then $\dim(V) = \dim(\nullsp(T)) + \dim(\range(T))$.
+\end{thm}
+
+\begin{defn}[Isomorphism Between Vector Spaces]
+An isomorphism between two vector spaces is an invertible linear map. Moreover, two finite-dimensional vector spaces over $\F$ are isomorphic if and only if they have the same dimension.
+\end{defn}
+
+\begin{thm}
+A linear map is invertible if and only if it is injective and surjective.
+\end{thm}
+
+\begin{thm}
+Suppose $V$ and $W$ are finite-dimensional. Then $\Lin(V, W)$ is finite-dimensional and $\dim \Lin(V, W) = (\dim V)(\dim W)$.
+\end{thm}
+
+\begin{defn}[Linear Functional]
+A linear functional on $V$ is a linear map from $V$ to $\F$.
+\end{defn}
+
+\begin{defn}[Dual Space]
+The dual space of $V$, otherwise known as $V' = \Lin(\F, V)$, is the vector space of all linear functionals on $V$.
+\end{defn}
+
+\begin{defn}[Dual Basis]
+If $v_1, \ldots, v_n$ is a basis of $V$, then the dual basis of $v_1, \ldots, v_n$ is a list of linear functionals $\varphi_j \in V'$ such that
+\[
+    \varphi_j(v_k) = \begin{cases} 1 & \text{if } k = j, \\ 0 & \text{if } k \neq j. \end{cases}
+\]
+\end{defn}
+
+\begin{defn}[Dual Map]
+Suppose $T : V \to W$ is a linear map between finite dimensional spaces over a field $\F$. We can define a map $T' : W' \to V'$ between their respective dual spaces via $T'(\varphi) = \varphi \circ T$. Note that $\varphi \circ T$ is indeed a linear map from $V$ to $\F$ and therefore belongs to $V'$.
+\end{defn}
+
+\noindent\textbf{Remark.} If $V$ is finite-dimensional, $V'$ has the same dimension so they are isomorphic, but not `canonically' so, i.e.\ different isomorphisms arise from picking different bases. However, $\Phi : V \to V''$ given by $\Phi(v)(\varphi) = \varphi(v)$ \emph{is} canonical; note we never have to choose a basis.
+
+\begin{defn}[Annihilator]
+For a subspace $U$ of $V$, the annihilator of $U$, $U^0 = \{\varphi \in V' : \varphi(u) = 0 \;\forall u \in U\}$, is the set of functionals that send every $u \in U$ to $0$.
+\end{defn}
+
+\begin{thm}
+The following properties are instrumental to many proofs relating $V$ and $V'$:
+\[
+    \nullsp\, T' = (\range\, T)^0 \qquad \range\, T' = (\nullsp\, T)^0
+\]
+\end{thm}
+
+\newpage
+
+%==============================================================================
+% SECTION II: EXERCISES
+%==============================================================================
+
+\begin{center}
+\textbf{Section II: Exercises}
+\end{center}
+
+\begin{problem}
+Suppose that $U$ is a subspace of a finite-dimensional vector space $V$.
+Prove that there is a subspace $W$ of $V$ such that $U \oplus W = V$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Let $T : \Poly_3(\R) \to \Poly_2(\R)$ be the map
+$T(p) = \dfrac{d^2}{dx^2}\,p + \dfrac{d}{dx}\,p$.
+For example $T(x^3 + 2) = 6x + 3x^2$.
+Compute the matrix $\Mat(T)$ with respect to the standard basis of
+$\Poly_3(\R)$ and $\Poly_2(\R)$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Let $V$ be the subspace of $\Poly_2$ of polynomials of degree less than or
+equal to $3$ such that $p'(1) = p(2)$. Construct a basis of $V$ and prove that
+it is indeed a basis.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $\F$.
+Prove that if $V$ and $W$ are isomorphic, then they have the same dimension.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Does there exist a linear map $T : \R^4 \to \R^2$ such that
+\[
+    \nullsp\, T = \{(x, x, x, x) \in \R^4 \mid x \in \R\}?
+\]
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Prove that the intersection of subspaces is a subspace. What about union?
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Suppose that $V$ is a finite-dimensional vector space with
+$T \in \Lin(V)$, and fix a basis $v_1, \ldots, v_n$ of $V$.
+Prove $T$ is an isomorphism if and only if $Tv_1, \ldots, Tv_n$ are
+linearly independent.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Give an example of a map $T \in \Lin(\R^2)$ with
+$\R^2 = \ker T \oplus \range\, T$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Say $S, T$ are operators on $V$ with $\range\, S \subset \ker T$,
+show $(ST)^2 = 0$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Say $D \in \Lin(\Poly_3(\R), \Poly_2(\R))$ is the differentiation map
+$D(p(x)) = p'(x)$. Find bases $\alpha, \beta$ such that
+\[
+    \Mat_{\alpha,\beta}(D) =
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 0
+    \end{pmatrix}.
+\]
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Let $V$ be a real vector space, and let $P : V \to V$ be a linear map
+satisfying $P^2 = P$. Such a linear map is called a \emph{projection}.
+Show that $V = \nullsp(P) \oplus \range(P)$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+\textbf{(Sp26 Practice Midterm, Q7)}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $\F$,
+let $T : V \to W$ be a linear map, and $T' : W' \to V'$ the dual map.
+Suppose that $T$ is surjective. Prove that $T'$ is injective.
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+\textbf{(Axler 3F.22)}
+Suppose $V$ is finite-dimensional and $U$ and $W$ are subspaces of $V$. Prove
+\begin{enumerate}[label=(\alph*)]
+    \item $(U + W)^0 = U^0 \cap W^0$
+    \item $(U \cap W)^0 = U^0 + W^0$
+\end{enumerate}
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% ADDITIONAL EXERCISES (from SLC Midterm Review Packet)
+%==============================================================================
+
+\begin{center}
+\textbf{Additional Exercises (SLC Midterm Review Packet)}
+\end{center}
+
+\begin{problem}
+Given a finite-dimensional vector space $V$ with basis $v_1, \ldots, v_n$.
+\begin{enumerate}[label=(\alph*)]
+    \item Prove that if two linear maps $S$ and $T$ have $S(v_1) = T(v_1), \ldots, S(v_n) = T(v_n)$ then $S = T$.
+    \item Prove that for a linear map $T$, that $T(v) = \varphi_1(v)\,T(v_1) + \cdots + \varphi_n(v)\,T(v_n)$ with $\varphi_1, \ldots, \varphi_n$ the dual basis of $v_1, \ldots, v_n$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+Let $V$ denote the $\R$-vector space spanned by the functions $\{1, \sin x, \cos x, \sin 2x, \cos 2x\}$, and let $d \colon V \to V$ denote the differentiation operator. What are the eigenvalues of $d$? Is $d$ diagonalizable?
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+\begin{enumerate}[label=(\alph*)]
+    \item Define the linear map $T \colon \C^2 \to \C^2$ by $T(x, y) := (y, -x)$. What are the eigenvalues of $T$? Find a basis of $\C^2$ such that the matrix associated to $T$ is upper-triangular.
+    \item Define the linear map $T \colon \R^2 \to \R^2$ by $T(x, y) := (y, -x)$. Show that there is no basis of $\R^2$ such that the matrix associated to $T$ is upper-triangular.
+\end{enumerate}
+\end{problem}
+
+\vfill
+
+\newpage
+
+\begin{problem}
+\textbf{(Spring 2024 Frenkel Mock Midterm, Problem 3)}
+Prove that a vector space $V$ over a field $\F$ is isomorphic to $\F^n$ (where $n$ is a positive integer) if and only if $\dim(V) = n$.
+\end{problem}
+
+\vfill
+
+%==============================================================================
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Midterm Review}
+\end{center}
+
+\end{document}

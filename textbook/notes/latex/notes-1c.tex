@@ -148,7 +148,7 @@ A subset $U$ of $V$ is called a \textbf{subspace} of $V$ if $U$ is also a vector
 \end{tcolorbox}
 
 \medskip
-\textbf{Key point:} A subspace uses the \textit{same} operations as the parent space. We don't invent new addition or scalar multiplication---we just restrict to a subset.
+\textbf{\textcolor{blue}{Key point:}} A subspace uses the \textit{same} operations as the parent space. We don't invent new addition or scalar multiplication; we just restrict to a subset.
 
 \smallskip
 \begin{center}
@@ -167,7 +167,7 @@ A subset $U$ of $V$ is called a \textbf{subspace} of $V$ if $U$ is also a vector
 \end{center}
 \smallskip
 
-\textbf{Note:} The additive identity of a subspace must be the same as the additive identity of the larger space. If $0_U$ is the additive identity of $U$ and $0$ is the additive identity of $V$, then for any $v \in U$:
+\textbf{\textcolor{blue}{Note:}} The additive identity of a subspace must be the same as the additive identity of the larger space. If $0_U$ is the additive identity of $U$ and $0$ is the additive identity of $V$, then for any $v \in U$:
 \[
     0_U = 0_U + 0 = 0 + 0_U = 0
 \]
@@ -241,11 +241,11 @@ All vector space axioms hold in $U$, so $U$ is a subspace of $V$. \hfill $\squar
 
 \medskip
 \begin{result}
-\textbf{Big picture:} This proof explains why the Subspace Test works. It reduces checking ${\sim}8$ vector space axioms down to just 3 simple checks: zero, closed under $+$, closed under scalar $\times$. That is the test you will use constantly in Math 110.
+\textbf{Big picture:} This proof explains why the Subspace Test works. It reduces checking $8$ vector space axioms down to just 3 simple checks: zero, closed under $+$, closed under scalar $\times$. That is the test you will use constantly in Math 110.
 
-\textbf{Why not reduce further?} The ${\sim}5$ axioms we skip (commutativity, associativity, distributivity, etc.) are \textbf{equations about elements}. If $u, w \in U \subseteq V$, then $u + w = w + u$ is already true because it is true in $V$. You cannot ``break'' commutativity by restricting to a subset. These are \emph{element properties}, and they are inherited automatically.
+\textbf{Why not reduce further?} The $5$ axioms we skip (commutativity, associativity, distributivity, etc.) are \textbf{equations about elements}. If $u, w \in U \subseteq V$, then $u + w = w + u$ is already true because it is true in $V$. You cannot ``break'' commutativity by restricting to a subset. These are \emph{element properties}, and they are inherited automatically.
 
-The 3 checks we keep are different --- they ask whether the \textbf{output} of an operation lands back in $U$. That is a property of the \emph{set}, and $V$ cannot guarantee it for you:
+The 3 checks we keep are different: they ask whether the \textbf{output} of an operation lands back in $U$. That is a property of the \emph{set}, and $V$ cannot guarantee it for you:
 \begin{itemize}
     \item \textbf{Zero vector:} Without $0 \in U$, the set could be empty (and the empty set is not a vector space). This is the existence check.
     \item \textbf{Closed under $+$:} $V$ guarantees $u + w$ exists \emph{somewhere} in $V$, but not that it stays in $U$. For example, $U = \{(1,0),\, (0,1)\} \subset \R^2$ has $(1,0) + (0,1) = (1,1) \notin U$.
@@ -266,6 +266,29 @@ If $U \neq \emptyset$, pick any $u \in U$. By closure under scalar multiplicatio
 So ``$U$ is nonempty'' $\Leftrightarrow$ ``$0 \in U$'' when the other conditions hold.
 \end{result}
 
+\begin{result}
+\textbf{Linear-Combination Test (Two-Condition Shortcut)}
+
+$U \subseteq V$ is a subspace if and only if
+\begin{enumerate}
+    \item $U \neq \varnothing$, and
+    \item $au + bw \in U$ for all $u, w \in U$ and all $a, b \in \F$.
+\end{enumerate}
+\textbf{Why it works:} Condition (2) with $a = b = 1$ gives closure under addition; with $b = 0$ it gives closure under scalar multiplication; with $a = b = 0$ it gives $0 \in U$ (provided $U \neq \varnothing$). So conditions (1) and (2) together imply all three conditions of 1.34.
+\end{result}
+
+\begin{result}
+\textbf{Warning: The Field Matters}
+
+If $V$ is a \textbf{complex} vector space, closure under scalar multiplication must hold for \emph{all} $a \in \C$, not just real scalars.
+
+\textbf{Example:} Consider $U = \{(x, \overline{x}) : x \in \C\} \subset \C^2$. This set is closed under addition and under multiplication by real scalars, but
+\[
+    i \cdot (1, 1) = (i, i) \neq (i, \overline{i}) = (i, -i),
+\]
+so $(i, i) \notin U$. (For $(i, i)$ to belong to $U$, we would need the second component to equal $\overline{i} = -i$, but the second component is $i \neq -i$.) Thus $U$ is \emph{not} a subspace of $\C^2$.
+\end{result}
+
 \begin{tcolorbox}[colframe=black!50]
 \textbf{Worked Example: Is $U = \{(x, 2x) : x \in \R\}$ a subspace of $\R^2$?}
 
@@ -277,13 +300,16 @@ So ``$U$ is nonempty'' $\Leftrightarrow$ ``$0 \in U$'' when the other conditions
 \begin{enumerate}
     \item \textbf{\textcolor{blue}{Zero vector:}} Setting $x = 0$ gives $(0, 0) \in U$. \checkmark
     \item \textbf{\textcolor{blue}{Closed under addition:}} Take $(a, 2a), (b, 2b) \in U$. Then
-    \[
-        (a, 2a) + (b, 2b) = (a + b,\; 2a + 2b) = \underbrace{(a + b,\; 2(a + b))}_{\text{has the form } (x,\, 2x)} \in U. \quad \checkmark
-    \]
+    \begin{align*}
+        &(a, 2a) + (b, 2b) \\
+        &\quad = (a + b,\; 2a + 2b) \\
+        &\quad = \underbrace{(a + b,\; 2(a + b))}_{\text{form } (x,\, 2x)} \in U. \;\checkmark
+    \end{align*}
     \item \textbf{\textcolor{blue}{Closed under scalar multiplication:}} Take $\lambda \in \R$ and $(a, 2a) \in U$. Then
-    \[
-        \lambda (a, 2a) = (\lambda a,\; 2\lambda a) = \underbrace{(\lambda a,\; 2(\lambda a))}_{\text{has the form } (x,\, 2x)} \in U. \quad \checkmark
-    \]
+    \begin{align*}
+        &\lambda (a, 2a) = (\lambda a,\; 2\lambda a) \\
+        &\quad = \underbrace{(\lambda a,\; 2(\lambda a))}_{\text{form } (x,\, 2x)} \in U. \;\checkmark
+    \end{align*}
 \end{enumerate}
 
 \textbf{\textcolor{blue}{Conclusion:}} $U$ is a subspace of $\R^2$.
@@ -356,9 +382,9 @@ The third component of $au$ is $ax_3 = a(5x_4) = 5(ax_4)$, which equals $5$ time
 
 Let $V = \R^{[0,1]}$ be the vector space of all real-valued functions on $[0,1]$, and let
 \[
-    U = C([0,1]) = \{\text{continuous real-valued functions on } [0,1]\}.
+    U = C([0,1])
 \]
-We will show that $U$ is a subspace of $V$.
+be the set of continuous real-valued functions on $[0,1]$. We will show that $U$ is a subspace of $V$.
 
 \smallskip
 \textbf{\textcolor{blue}{Step 0:}} Every continuous function $f \colon [0,1] \to \R$ is certainly a function $[0,1] \to \R$, so $U \subseteq V$. By the subspace test, it suffices to verify three conditions.
@@ -442,9 +468,10 @@ where $C^0$ = continuous functions, $C^1$ = once-differentiable, \ldots, $C^\inf
 \textbf{1.35(d) Example: $\{f \in \R^{(0,3)} : f \text{ differentiable and } f'(2) = b\}$}
 
 Let $b \in \R$ and define
-\[
-    U_b = \{f \in \R^{(0,3)} : f \text{ is differentiable on } (0,3) \text{ and } f'(2) = b\}.
-\]
+\begin{align*}
+    U_b = \{f \in \R^{(0,3)} : &\; f \text{ is differentiable} \\[-2pt]
+    &\; \text{on } (0,3),\; f'(2) = b\}.
+\end{align*}
 Let $V = \R^{(0,3)}$ be the vector space of all functions $(0,3) \to \R$. We will show that $U_b$ is a subspace of $V$ if and only if $b = 0$.
 
 \smallskip
@@ -491,7 +518,7 @@ So $af$ is differentiable on $(0,3)$ with $(af)'(2) = 0$, hence $af \in U_0$. \c
 \textbf{Proof tricks used:}
 \begin{itemize}[leftmargin=*, itemsep=2pt]
     \item \textbf{``For which $b$?'' $\Rightarrow$ iff proof.} When the problem asks ``for which values of a parameter is this a subspace?'', structure the proof as two directions: one showing failure, the other showing all three conditions hold.
-    \item \textbf{Zero vector test kills $b \neq 0$ immediately.} Before checking closure properties, always test whether the zero vector belongs to the set. If it doesn't, you're done --- the set is not a subspace. This is the fastest way to rule out non-subspaces.
+    \item \textbf{Zero vector test kills $b \neq 0$ immediately.} Before checking closure properties, always test whether the zero vector belongs to the set. If it doesn't, you're done; the set is not a subspace. This is the fastest way to rule out non-subspaces.
     \item \textbf{Derivative rules do the heavy lifting.} The \emph{sum rule} $(f+g)' = f' + g'$ gives closure under addition; the \emph{constant multiple rule} $(af)' = a \cdot f'$ gives closure under scalar multiplication. In function-space subspace proofs, calculus rules translate directly into subspace conditions.
     \item \textbf{Evaluating at a point preserves linearity.} The key computation $f'(2) + g'(2) = 0 + 0 = 0$ works because differentiation is linear \emph{and} evaluation at a point is linear. The condition ``$f'(2) = 0$'' composes two linear operations: differentiate, then evaluate at $2$.
     \item \textbf{Homogeneous vs.\ non-homogeneous.} A condition of the form $L(f) = 0$ (where $L$ is a linear operation) always gives a subspace. A condition $L(f) = b$ with $b \neq 0$ never does, because $L(f_0) = L(0) = 0 \neq b$. This pattern appears whenever a parameter $b$ shifts the constraint away from zero.
@@ -502,7 +529,7 @@ So $af$ is differentiable on $(0,3)$ with $(af)'(2) = 0$, hence $af \in U_0$. \c
 \begin{tcolorbox}[colframe=black!50]
 \textbf{1.35(e) Example: Sequences Converging to 0}
 
-Let $V = \C^\infty$ be the vector space of all complex sequences
+Let $V = \C^\infty$ be the vector space of all infinite complex sequences (the space of all sequences in $\C$; not to be confused with $C^\infty$ smooth functions from Example~1.35(c))
 \[
     (a_1, a_2, a_3, \ldots), \quad a_n \in \C
 \]
@@ -549,7 +576,7 @@ So $(c \, a_n) \in U$. \checkmark
 \[
     \lim(c \, a_n + d \, b_n) = c \lim a_n + d \lim b_n.
 \]
-Compare: the set of sequences with limit $1$ is \emph{not} a subspace --- the zero sequence has limit $0 \neq 1$.
+Compare: the set of sequences with limit $1$ is \emph{not} a subspace: the zero sequence has limit $0 \neq 1$.
 \end{result}
 
 \begin{result}
@@ -567,13 +594,31 @@ Compare: the set of sequences with limit $1$ is \emph{not} a subspace --- the ze
 \textbf{Why the empty set is not a subspace:} $\emptyset$ fails the condition $0 \in U$. Every subspace must contain the zero vector.
 \end{result}
 
+Now that we can identify subspaces, a natural question is: can we build new subspaces from existing ones? Two operations preserve subspace structure: intersection and sum.
+
+\begin{tcolorbox}
+\textbf{Intersection of Subspaces}
+
+If $U$ and $W$ are subspaces of $V$, then $U \cap W$ is a subspace of $V$.
+
+\textbf{Proof sketch:} (1) $0 \in U$ and $0 \in W$, so $0 \in U \cap W$.
+(2) If $u_1, u_2 \in U \cap W$, then $u_1 + u_2 \in U$ (since $U$ is a subspace) and $u_1 + u_2 \in W$ (since $W$ is a subspace), so $u_1 + u_2 \in U \cap W$.
+(3) If $a \in \F$ and $u \in U \cap W$, then $au \in U$ and $au \in W$, so $au \in U \cap W$. \hfill $\square$
+
+More generally, the intersection of any collection of subspaces of $V$ is a subspace of $V$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{When is a union a subspace?} $U \cup W$ is a subspace of $V$ if and only if $U \subseteq W$ or $W \subseteq U$. In other words, the only way a union of two subspaces can be a subspace is if one contains the other.
+\end{result}
+
 %==============================================================================
 \section{Sums of Subspaces}
 %==============================================================================
 
-Given subspaces $U_1, \ldots, U_m$ of $V$, we want to build new subspaces from them. The natural candidate---the union---usually fails.
+Given subspaces $U_1, \ldots, U_m$ of $V$, we want to build new subspaces from them. The natural candidate (the union) usually fails.
 
-\textbf{Why not unions?} If $U$ and $W$ are subspaces of $V$, then $U \cup W$ is \textit{usually not} a subspace. For example, in $\R^2$:
+\textbf{\textcolor{blue}{Why not unions?}} If $U$ and $W$ are subspaces of $V$, then $U \cup W$ is \textit{usually not} a subspace. For example, in $\R^2$:
 \begin{itemize}
     \item Let $U = \{(x, 0) : x \in \R\}$ (the $x$-axis)
     \item Let $W = \{(0, y) : y \in \R\}$ (the $y$-axis)
@@ -629,7 +674,7 @@ The set of all vectors of the form $u_1 + \cdots + u_m$ \textbf{such that} each 
 \smallskip
 In general, $\{\text{expression} \mid \text{condition}\}$ means ``all expressions where the condition holds.'' For example,
 \[
-    \{x \in \R \mid x > 0\} \quad = \quad \text{all real numbers such that } x > 0.
+    \{x \in \R \mid x > 0\} = \text{all positive reals.}
 \]
 
 So in the sum-of-subspaces definition:
@@ -642,7 +687,7 @@ So in the sum-of-subspaces definition:
 \end{enumerate}
 
 \smallskip
-\textit{Remark:} You will also see a colon in place of the bar: $\{x \in V : \text{something about } x\}$. Both ``$\mid$'' and ``$:$'' mean the same thing --- ``such that.''
+\textit{Remark:} You will also see a colon in place of the bar: $\{x \in V : \text{something about } x\}$. Both ``$\mid$'' and ``$:$'' mean the same thing: ``such that.''
 \end{result}
 
 \medskip
@@ -658,48 +703,105 @@ So in the sum-of-subspaces definition:
 \begin{tcolorbox}[colframe=black!50]
 \textbf{1.37 Example: Sum of Subspaces of $\F^3$}
 
-Let $U = \{(x, 0, 0) \in \F^3 : x \in \F\}$ (the $x$-axis).
+This is the first concrete example of a sum of subspaces. We go through it slowly and clearly.
 
-Let $W = \{(0, y, 0) \in \F^3 : y \in \F\}$ (the $y$-axis).
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Understand the two subspaces. We are in $\F^3$.
 
-Then:
+\smallskip
+\textbf{Subspace $U$:}
 \[
-    U + W = \{(x, y, 0) \in \F^3 : x, y \in \F\}
+    U = \{(x, 0, 0) : x \in \F\}.
+\]
+All vectors where only the first coordinate can vary. Geometrically: the \textbf{$x$-axis}.
+
+\smallskip
+\textbf{Subspace $W$:}
+\[
+    W = \{(0, y, 0) : y \in \F\}.
+\]
+All vectors where only the second coordinate can vary. Geometrically: the \textbf{$y$-axis}.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Compute the sum $U + W$. By definition:
+\[
+    U + W = \{u + w \mid u \in U,\ w \in W\}.
+\]
+Take $u = (x, 0, 0) \in U$ and $w = (0, y, 0) \in W$. Add them:
+\[
+    u + w = (x, 0, 0) + (0, y, 0) = (x, y, 0).
+\]
+Since $x, y$ can be anything in $\F$, we get:
+\[
+    U + W = \{(x, y, 0) : x, y \in \F\}.
 \]
 
-This is the $xy$-plane! A general element of $U + W$ is:
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} What is that geometrically? The set of all vectors whose third coordinate is $0$: the entire \textbf{$xy$-plane} in $\F^3$. So:
 \[
-    (x, 0, 0) + (0, y, 0) = (x, y, 0)
+    U + W = \operatorname{span}\{(1,0,0),\,(0,1,0)\}
 \]
+(here $\operatorname{span}$ denotes the set of all linear combinations; we formalize this notion in Chapter~2).
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} Why is this different from the union? If we took $U \cup W$ instead, we would only get the $x$-axis and the $y$-axis. We would \emph{not} get vectors like $(1, 1, 0)$. But in the sum we do.
+\[
+    \text{Union} = \text{just two lines}, \qquad \text{Sum} = \text{entire plane}.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5:}} Big structural insight. The sum fills in all linear combinations:
+\[
+    U + W = \operatorname{span}(U \cup W).
+\]
+Since $(x, y, 0) = x(1,0,0) + y(0,1,0)$, we are forming all linear combinations of the two axes.
+
+\smallskip
+\textbf{\textcolor{blue}{Dimensional insight:}} $U$ is 1-dimensional (one free parameter) and $W$ is 1-dimensional; their sum $U + W$ is 2-dimensional (two free parameters), which matches the plane. (We will prove a precise dimension formula for sums in Section 2C.)
 \end{tcolorbox}
 
 \medskip
 \begin{tcolorbox}[colframe=black!50]
 \textbf{1.38 Example: Sum of Subspaces of $\F^4$}
 
-Let $U = \{(x, x, y, y) \in \F^4 : x, y \in \F\}$.
-
-Let $W = \{(x, x, x, y) \in \F^4 : x, y \in \F\}$.
+Let
+\begin{align*}
+    U &= \{(x, x, y, y) \in \F^4 : x, y \in \F\}, \\
+    W &= \{(x, x, x, y) \in \F^4 : x, y \in \F\}.
+\end{align*}
 
 \textbf{\textcolor{blue}{Claim:}} $U + W = \{(x, x, y, z) \in \F^4 : x, y, z \in \F\}$.
 
-\textbf{\textcolor{blue}{Proof of $\subseteq$:}} Take $u \in U$ and $w \in W$:
+\smallskip
+\textbf{\textcolor{blue}{Step 0:}} Identify the typical elements. If $u \in U$, then $u = (a, a, b, b)$ for some $a, b \in \F$. If $w \in W$, then $w = (c, c, c, d)$ for some $c, d \in \F$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1: Proof of $U + W \subseteq \{(x, x, y, z)\}$.}} Let $u + w \in U + W$. Then
 \begin{align*}
-    u &= (a, a, b, b) \quad \text{for some } a, b \in \F \\
-    w &= (c, c, c, d) \quad \text{for some } c, d \in \F \\
-    u + w &= (a+c, a+c, b+c, b+d)
+    u + w &= (a, a, b, b) + (c, c, c, d) \\
+    &= (a{+}c,\; a{+}c,\; b{+}c,\; b{+}d).
 \end{align*}
-Notice that the first two coordinates are equal. So $u + w$ has the form $(x, x, y, z)$.
+The first two coordinates are both $a + c$, so they are equal. Hence $u + w$ has the form $(x, x, y, z)$, which means $u + w \in \{(x, x, y, z) \in \F^4 : x, y, z \in \F\}$. \checkmark
 
-\textbf{\textcolor{blue}{Proof of $\supseteq$:}} \textbf{(1.39)} Given $(x, x, y, z) \in \F^4$, we want to write it as $u + w$ with $u \in U$ and $w \in W$.
+\smallskip
+\textbf{\textcolor{blue}{Step 2: Proof of $\{(x, x, y, z)\} \subseteq U + W$.}} \textbf{(1.39)} Let $(x, x, y, z) \in \F^4$ be arbitrary. We must exhibit $u \in U$ and $w \in W$ such that $u + w = (x, x, y, z)$.
 
-Choose:
-\begin{align*}
-    u &= (x, x, y, y) \in U \\
-    w &= (0, 0, 0, z-y) \in W \quad \text{(since } (0, 0, 0, z-y) \text{ has form } (t, t, t, s) \text{ with } t=0)
-\end{align*}
+\smallskip
+Choose $u = (x, x, y, y)$ and $w = (0, 0, 0, z - y)$. Then:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+    \item $u = (x, x, y, y)$ has the form $(a, a, b, b)$ with $a = x$, $b = y$, so $u \in U$. \checkmark
+    \item $w = (0, 0, 0, z-y)$ has the form $(c, c, c, d)$ with $c = 0$, $d = z-y$, so $w \in W$. \checkmark
+    \item $u + w = (x, x, y, y) + (0, 0, 0, z-y) = (x, x, y, z)$. \checkmark
+\end{itemize}
 
-Then $u + w = (x, x, y, y) + (0, 0, 0, z-y) = (x, x, y, z)$. \checkmark
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}} Both inclusions hold, so
+\[
+    U + W = \{(x, x, y, z) \in \F^4 : x, y, z \in \F\}.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Intuition:}} $U$ forces ``1st = 2nd'' and ``3rd = 4th.'' $W$ forces ``1st = 2nd = 3rd.'' When you add them, the only constraint that always survives is \textbf{``1st = 2nd.''} The sum ``relaxes'' the extra constraints because each subspace can compensate for what the other one restricts.
 \end{tcolorbox}
 
 %==============================================================================
@@ -709,36 +811,54 @@ Then $u + w = (x, x, y, y) + (0, 0, 0, z-y) = (x, x, y, z)$. \checkmark
 \begin{tcolorbox}
 \textbf{1.40 Sum of Subspaces is the Smallest Containing Subspace}
 
-Suppose $U_1, \ldots, U_m$ are subspaces of $V$. Then $U_1 + \cdots + U_m$ is the smallest subspace of $V$ containing $U_1, \ldots, U_m$.
+Suppose $V_1, \ldots, V_m$ are subspaces of $V$. Then $V_1 + \cdots + V_m$ is the smallest subspace of $V$ containing $V_1, \ldots, V_m$.
 \end{tcolorbox}
 
-\textbf{What ``smallest'' means:} A subspace $W$ is the smallest subspace containing $U_1, \ldots, U_m$ if:
-\begin{enumerate}
-    \item $U_j \subseteq W$ for all $j = 1, \ldots, m$
-    \item If $S$ is any subspace containing all $U_j$, then $W \subseteq S$
+\textbf{\textcolor{blue}{What ``smallest'' means:}} A subspace $W$ is the smallest subspace containing $V_1, \ldots, V_m$ if:
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+    \item $V_j \subseteq W$ for every $j = 1, \ldots, m$ \quad ($W$ contains each subspace).
+    \item If $S$ is any subspace of $V$ containing all the $V_j$'s, then $W \subseteq S$ \quad ($W$ is minimal).
 \end{enumerate}
 
 \smallskip
-\textbf{Proof:}
+\textbf{Proof.} We verify three things: the sum is a subspace, it contains each $V_j$, and it is contained in every other subspace that does.
 
-First, we show that each $U_j \subseteq U_1 + \cdots + U_m$:
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} $V_1 + \cdots + V_m$ is a subspace of $V$.
 
-For any $u \in U_j$, we can write:
+We already verified this above: $0 = 0 + \cdots + 0 \in V_1 + \cdots + V_m$, and the sum is closed under addition and scalar multiplication.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} The sum contains each $V_j$.
+
+Let $v \in V_j$ be arbitrary. We can write
 \[
-    u = 0 + \cdots + 0 + u + 0 + \cdots + 0
+    v = \underbrace{0}_{\in\, V_1} + \cdots + \underbrace{0}_{\in\, V_{j-1}} + \underbrace{v}_{\in\, V_j} + \underbrace{0}_{\in\, V_{j+1}} + \cdots + \underbrace{0}_{\in\, V_m}
 \]
-where $u$ is in the $j$-th position. Since $0 \in U_k$ for all $k \neq j$, this shows $u \in U_1 + \cdots + U_m$.
+where $v$ is in the $j$-th position and all other terms are zero vectors (which belong to their respective subspaces). This is a valid element of $V_1 + \cdots + V_m$, so $v \in V_1 + \cdots + V_m$. Since $v$ was arbitrary, $V_j \subseteq V_1 + \cdots + V_m$. \checkmark
 
-Second, we show that $U_1 + \cdots + U_m$ is contained in any subspace $S$ that contains all $U_j$:
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} The sum is the \emph{smallest} such subspace (minimality).
 
-Suppose $S$ is a subspace of $V$ containing each $U_j$. Take any element $u_1 + \cdots + u_m \in U_1 + \cdots + U_m$.
+Suppose $S$ is any subspace of $V$ that contains every $V_j$. We must show $V_1 + \cdots + V_m \subseteq S$.
 
-Since $u_j \in U_j \subseteq S$ for each $j$, and $S$ is closed under addition, we have:
+Take any element $v_1 + \cdots + v_m \in V_1 + \cdots + V_m$, where each $v_j \in V_j$. Since $V_j \subseteq S$, every $v_j \in S$. Because $S$ is a subspace, it is closed under addition, so
 \[
-    u_1 + \cdots + u_m \in S
+    v_1 + \cdots + v_m \in S.
 \]
+Since this holds for every element of the sum, $V_1 + \cdots + V_m \subseteq S$. \checkmark
 
-Therefore $U_1 + \cdots + U_m \subseteq S$. \hfill $\square$
+\smallskip
+Steps 1--3 together prove that $V_1 + \cdots + V_m$ is the smallest subspace of $V$ containing $V_1, \ldots, V_m$. \hfill $\square$
+
+\begin{result}
+\textbf{Big picture:} This theorem says the sum is the ``linear closure'' of the subspaces:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+    \item In set theory, the smallest set containing $A$ and $B$ is $A \cup B$.
+    \item In linear algebra, the smallest \textbf{subspace} containing $V_1$ and $V_2$ is $V_1 + V_2$.
+\end{itemize}
+Because subspaces must be closed under linear combinations, the union is not enough; we need the sum. In one equation: $V_1 + V_2 = \operatorname{span}(V_1 \cup V_2)$.
+\end{result}
 
 \smallskip
 
@@ -746,7 +866,11 @@ Therefore $U_1 + \cdots + U_m \subseteq S$. \hfill $\square$
 \section{Direct Sums}
 %==============================================================================
 
-Given a sum $U_1 + \cdots + U_m$, we know every element can be written as $u_1 + \cdots + u_m$ with $u_j \in U_j$. But can an element be written in \textit{multiple} ways? When the representation is always \textbf{unique}, the sum is called a \textbf{direct sum}.
+\textbf{\textcolor{blue}{Motivation:}} Given subspaces $V_1, \ldots, V_m$ of $V$, we know from the sum definition that every element of $V_1 + \cdots + V_m$ can be written as $v_1 + \cdots + v_m$ with $v_k \in V_k$. But that representation might \textbf{not be unique}: the same vector $x \in V_1 + \cdots + V_m$ could be written as
+\[
+    x = v_1 + \cdots + v_m = w_1 + \cdots + w_m
+\]
+with $v_k, w_k \in V_k$ but $(v_1, \ldots, v_m) \neq (w_1, \ldots, w_m)$. You can ``shift pieces around'' between subspaces and still get the same total. A \textbf{direct sum} rules this out.
 
 \begin{tcolorbox}
 \textbf{1.41 Definition: Direct Sum}
@@ -759,7 +883,7 @@ Suppose $U_1, \ldots, U_m$ are subspaces of $V$.
 \end{tcolorbox}
 
 \medskip
-\textbf{Notation:} The symbol $\oplus$ (``direct sum'') signals that every element has a \textit{unique} decomposition into summands from each subspace.
+\textbf{\textcolor{blue}{What $\oplus$ means:}} The symbol $\oplus$ does \emph{not} mean a different set; it means the \emph{same set} as $+$, but with the extra information: ``and the representation is unique.'' So $U_1 \oplus \cdots \oplus U_m$ means $U_1 + \cdots + U_m$ and it's direct.
 
 \smallskip
 \begin{center}
@@ -787,108 +911,183 @@ Suppose $U_1, \ldots, U_m$ are subspaces of $V$.
 \begin{tcolorbox}[colframe=black!50]
 \textbf{1.42 Example: $\F^3$ as a Direct Sum}
 
-Let $U = \{(x, y, 0) \in \F^3 : x, y \in \F\}$ (the $xy$-plane).
+Let $U = \{(x, y, 0) \in \F^3 : x, y \in \F\}$ (the $xy$-plane) and $W = \{(0, 0, z) \in \F^3 : z \in \F\}$ (the $z$-axis).
 
-Let $W = \{(0, 0, z) \in \F^3 : z \in \F\}$ (the $z$-axis).
-
+\smallskip
 \textbf{\textcolor{blue}{Claim:}} $\F^3 = U \oplus W$.
 
-\textbf{\textcolor{blue}{Proof:}} Take any $(x, y, z) \in \F^3$. We can write:
+This means two things: (1) $U + W = \F^3$, and (2) $U \cap W = \{0\}$ (we will prove in 1.46 below that this is equivalent to directness for two subspaces).
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Show $U + W = \F^3$. Take an arbitrary $(a, b, c) \in \F^3$. Choose
 \[
-    (x, y, z) = (x, y, 0) + (0, 0, z)
+    u = (a, b, 0) \in U, \qquad w = (0, 0, c) \in W.
 \]
-where $(x, y, 0) \in U$ and $(0, 0, z) \in W$. This shows $\F^3 = U + W$.
+Then $u + w = (a, b, 0) + (0, 0, c) = (a, b, c)$. Since every $(a, b, c)$ can be written this way, $U + W = \F^3$. \checkmark
 
-Is this decomposition unique? Suppose $(x, y, z) = (a, b, 0) + (0, 0, c)$ for some $a, b, c \in \F$.
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Show $U \cap W = \{0\}$. Let $v \in U \cap W$. Then $v$ is in both $U$ and $W$:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+    \item $v \in U$ means $v = (x, y, 0)$ for some $x, y \in \F$.
+    \item $v \in W$ means $v = (0, 0, z)$ for some $z \in \F$.
+\end{itemize}
+So $v$ must satisfy both forms: $(x, y, 0) = (0, 0, z)$. Comparing coordinates: $x = 0$, $y = 0$, $z = 0$. Thus $v = (0, 0, 0)$, so $U \cap W = \{0\}$. \checkmark
 
-Then $(x, y, z) = (a, b, c)$, which forces $a = x$, $b = y$, $c = z$.
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}} Since $U + W = \F^3$ and $U \cap W = \{0\}$, the sum is direct: $\F^3 = U \oplus W$.
 
-So the decomposition is unique, and $\F^3 = U \oplus W$. \checkmark
+\smallskip
+\textbf{\textcolor{blue}{Unique decomposition:}} Every $(a, b, c)$ has exactly one decomposition:
+\[
+    (a, b, c) = \underbrace{(a, b, 0)}_{\in\, U} + \underbrace{(0, 0, c)}_{\in\, W}
+\]
+and there is no other way to split the ``plane part'' and ``$z$-axis part.''
 \end{tcolorbox}
 
 \medskip
 \begin{tcolorbox}[colframe=black!50]
 \textbf{1.43 Example: $\F^n$ as Direct Sum of Coordinate Axes}
 
-For $j = 1, \ldots, n$, define:
+For each $k = 1, \ldots, n$, define $V_k$ to be the $k$-th coordinate axis:
 \[
-    U_j = \{(0, \ldots, 0, x, 0, \ldots, 0) \in \F^n : x \in \F\}
-\]
-where $x$ is in the $j$-th coordinate (all other coordinates are $0$).
-
-Then:
-\[
-    \F^n = U_1 \oplus U_2 \oplus \cdots \oplus U_n
+    V_k = \{(0, \ldots, 0, \underbrace{x}_{k\text{-th}}, 0, \ldots, 0) \in \F^n : x \in \F\}.
 \]
 
-\textbf{\textcolor{blue}{Why?}} Any $(x_1, \ldots, x_n) \in \F^n$ can be written uniquely as:
-\[
-    (x_1, 0, \ldots, 0) + (0, x_2, 0, \ldots, 0) + \cdots + (0, \ldots, 0, x_n)
-\]
+\textbf{\textcolor{blue}{Claim:}} $\F^n = V_1 \oplus V_2 \oplus \cdots \oplus V_n$.
 
-The coordinates completely determine each summand, so the decomposition is unique.
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Show $V_1 + \cdots + V_n = \F^n$. Take an arbitrary $v = (a_1, a_2, \ldots, a_n) \in \F^n$. Build $v_k \in V_k$ by putting $a_k$ in the $k$-th slot:
+\begin{align*}
+    v_1 &= (a_1, 0, \ldots, 0), \\
+    v_2 &= (0, a_2, 0, \ldots, 0), \\
+    &\;\;\vdots \\
+    v_n &= (0, \ldots, 0, a_n).
+\end{align*}
+Then $v_1 + \cdots + v_n = (a_1, a_2, \ldots, a_n) = v$. So $\F^n \subseteq V_1 + \cdots + V_n$. The reverse inclusion is automatic (sums of vectors in $\F^n$ stay in $\F^n$), so $V_1 + \cdots + V_n = \F^n$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Show the sum is direct (uniqueness). Suppose $v_1 + \cdots + v_n = 0$ with each $v_k \in V_k$. Then $v_k = (0, \ldots, 0, x_k, 0, \ldots, 0)$, so
+\[
+    v_1 + \cdots + v_n = (x_1, x_2, \ldots, x_n) = (0, 0, \ldots, 0).
+\]
+Comparing coordinates: $x_1 = 0, x_2 = 0, \ldots, x_n = 0$. So every $v_k = 0$. By 1.45 (stated below), the sum is direct. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}} $\F^n = V_1 \oplus \cdots \oplus V_n$.
+
+\smallskip
+\textbf{\textcolor{blue}{Intuition:}} Each $V_k$ is the ``$k$-th axis.'' Any vector splits uniquely into its coordinate pieces. This is exactly the algebraic way of saying $(a_1, \ldots, a_n) = a_1 e_1 + \cdots + a_n e_n$, where $e_k$ is the standard basis vector.
 \end{tcolorbox}
+
+\begin{result}
+\textbf{Counterexample: A sum that is NOT direct (two subspaces).}
+
+In $\F^3$, let $U = \{(x, y, 0)\}$ (the $xy$-plane) and $W = \{(x, 0, z)\}$ (the $xz$-plane). Then $U + W = \F^3$, but $U \cap W = \{(x, 0, 0)\}$ (the $x$-axis) $\neq \{0\}$. So the sum is \textbf{not direct}.
+
+\smallskip
+Concretely, $(3, 5, 7)$ has multiple decompositions:
+\begin{align*}
+    (3, 5, 7) &= \underbrace{(3, 5, 0)}_{\in\, U} + \underbrace{(0, 0, 7)}_{\in\, W} \\
+    (3, 5, 7) &= \underbrace{(2, 5, 0)}_{\in\, U} + \underbrace{(1, 0, 7)}_{\in\, W} \\
+    (3, 5, 7) &= \underbrace{(0, 5, 0)}_{\in\, U} + \underbrace{(3, 0, 7)}_{\in\, W}
+\end{align*}
+The shared $x$-axis is the ``wiggle room'' that lets you shift between decompositions. Compare with Example~1.42, where $U \cap W = \{0\}$ forces a unique split.
+\end{result}
 
 %==============================================================================
 \section{Testing for Direct Sums}
 %==============================================================================
 
-How can we tell if a sum is direct? The following result gives a simple test.
+How can we tell if a sum is direct? We first see an example of a non-direct sum, then state the general test.
 
 \begin{tcolorbox}[colframe=black!50]
 \textbf{1.44 Example: A Sum That is NOT Direct}
 
 Consider $\F^3$ and define:
 \begin{align*}
-    U_1 &= \{(x, y, 0) \in \F^3 : x, y \in \F\} \quad \text{(the $xy$-plane)} \\
-    U_2 &= \{(0, y, z) \in \F^3 : y, z \in \F\} \quad \text{(the $yz$-plane)} \\
-    U_3 &= \{(0, 0, z) \in \F^3 : z \in \F\} \quad \text{(the $z$-axis)}
+    V_1 &= \{(x, y, 0) \in \F^3 : x, y \in \F\} \quad \text{(the $xy$-plane)} \\
+    V_2 &= \{(0, 0, z) \in \F^3 : z \in \F\} \quad \text{(the $z$-axis)} \\
+    V_3 &= \{(0, y, y) \in \F^3 : y \in \F\} \quad \text{(line along $(0,1,1)$)}
 \end{align*}
 
-Then $U_1 + U_2 + U_3 = \F^3$, but this sum is \textbf{not direct}.
+\textbf{\textcolor{blue}{Claim:}} $\F^3 = V_1 + V_2 + V_3$, but $\F^3 \neq V_1 \oplus V_2 \oplus V_3$.
 
-\textbf{\textcolor{blue}{Why not?}} The zero vector $0 \in \F^3$ can be written as a sum of elements from $U_1, U_2, U_3$ in \textit{multiple} ways:
-\begin{align*}
-    0 &= 0 + 0 + 0 \quad \text{(the obvious way)} \\
-    0 &= (0, 1, 0) + (0, -1, 0) + 0 \quad \text{(another way!)}
-\end{align*}
+\bigskip
+\textbf{\textcolor{blue}{Part A: Show $\F^3 = V_1 + V_2 + V_3$.}}
 
-Since $(0, 1, 0) \in U_1$, $(0, -1, 0) \in U_2$, and $0 \in U_3$, the second decomposition is valid. The representation of $0$ is not unique, so this is not a direct sum.
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Take an arbitrary $(x, y, z) \in \F^3$. Write it as:
+\[
+    (x, y, z) = \underbrace{(x, y, 0)}_{\in\, V_1} + \underbrace{(0, 0, z)}_{\in\, V_2} + \underbrace{(0, 0, 0)}_{\in\, V_3}.
+\]
+Check: $(x, y, 0) \in V_1$ \checkmark, $(0, 0, z) \in V_2$ \checkmark, $(0, 0, 0) \in V_3$ \checkmark. So $\F^3 \subseteq V_1 + V_2 + V_3$. The reverse inclusion is automatic, so $\F^3 = V_1 + V_2 + V_3$. \checkmark
+
+\bigskip
+\textbf{\textcolor{blue}{Part B: Show it is NOT a direct sum.}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} By 1.45 (stated below), it suffices to find a \emph{nontrivial} decomposition of $0$. The trivial one is $0 = 0 + 0 + 0$. Here is another:
+\[
+    0 = \underbrace{(0, 1, 0)}_{\in\, V_1} + \underbrace{(0, 0, 1)}_{\in\, V_2} + \underbrace{(0, -1, -1)}_{\in\, V_3}.
+\]
+Check membership:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+    \item $(0, 1, 0)$ has form $(x, y, 0)$, so $(0, 1, 0) \in V_1$. \checkmark
+    \item $(0, 0, 1)$ has form $(0, 0, z)$, so $(0, 0, 1) \in V_2$. \checkmark
+    \item $(0, -1, -1)$ has form $(0, y, y)$ with $y = -1$, so $(0, -1, -1) \in V_3$. \checkmark
+\end{itemize}
+And $(0,1,0) + (0,0,1) + (0,-1,-1) = (0,0,0)$ \checkmark. Since not all summands are zero, $0$ has a nontrivial decomposition. By 1.45 (stated below), the sum is \textbf{not direct}. $\boldsymbol{\times}$
+
+\smallskip
+\textbf{\textcolor{blue}{The underlying reason:}} $V_3$ overlaps with $V_1 + V_2$ nontrivially. Observe that $(0, 1, 1) \in V_3$ and also $(0, 1, 1) = (0, 1, 0) + (0, 0, 1) \in V_1 + V_2$. This overlap is exactly what creates non-uniqueness.
 \end{tcolorbox}
 
 \medskip
-The previous example suggests a key insight: to check if a sum is direct, we only need to check if $0$ has a unique representation.
+The previous example illustrates a key insight: to check if a sum is direct, we only need to check if $0$ has a unique representation. If the zero vector has a nontrivial decomposition, then \emph{every} vector has non-unique decompositions (just add the nontrivial zero decomposition to any existing one).
 
 \begin{tcolorbox}
 \textbf{1.45 Condition for a Direct Sum}
 
-Suppose $U_1, \ldots, U_m$ are subspaces of $V$. Then $U_1 + \cdots + U_m$ is a direct sum if and only if the only way to write $0$ as a sum $u_1 + \cdots + u_m$, where each $u_j \in U_j$, is by taking each $u_j = 0$.
+Suppose $V_1, \ldots, V_m$ are subspaces of $V$. Then $V_1 + \cdots + V_m$ is a direct sum if and only if the only way to write $0$ as a sum $v_1 + \cdots + v_m$, where each $v_k \in V_k$, is by taking each $v_k = 0$.
 \end{tcolorbox}
 
 \smallskip
-\textbf{Proof:}
+\textbf{Proof.}
 
-$(\Rightarrow)$ If the sum is direct, then every element has a unique representation. Since $0 = 0 + \cdots + 0$ is one representation of $0$, it must be the only one.
+\smallskip
+\textbf{\textcolor{blue}{($\Rightarrow$) Direct sum $\implies$ only trivial zero decomposition.}}
 
-$(\Leftarrow)$ Suppose the only way to write $0$ is $0 + \cdots + 0$. We show the representation of any element is unique.
+If the sum is direct, then every element has a unique representation. We know $0 = 0 + \cdots + 0$ (with each $0 \in V_k$) is one representation of $0$. By uniqueness, it must be the only one.
 
-Take $v \in U_1 + \cdots + U_m$ and suppose:
+\smallskip
+\textbf{\textcolor{blue}{($\Leftarrow$) Only trivial zero decomposition $\implies$ direct sum.}}
+
+Suppose the only way to write $0$ is $0 + \cdots + 0$. We show the representation of \emph{any} element is unique.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Assume two representations exist. Take $x \in V_1 + \cdots + V_m$ and suppose
 \[
-    v = u_1 + \cdots + u_m = w_1 + \cdots + w_m
+    x = v_1 + \cdots + v_m = w_1 + \cdots + w_m
 \]
-where $u_j, w_j \in U_j$ for each $j$.
+where $v_k, w_k \in V_k$ for each $k$.
 
-Subtracting:
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Subtract to get a zero decomposition.
 \[
-    0 = (u_1 - w_1) + \cdots + (u_m - w_m)
+    0 = (v_1 - w_1) + \cdots + (v_m - w_m).
 \]
+Each $v_k - w_k \in V_k$ because $V_k$ is a subspace (closed under subtraction).
 
-Since $u_j - w_j \in U_j$ (each $U_j$ is a subspace), and the only way to write $0$ is with all summands equal to $0$:
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Apply the hypothesis. The only way to write $0$ is with all summands equal to $0$, so
 \[
-    u_j - w_j = 0 \quad \text{for all } j
+    v_k - w_k = 0 \quad \text{for all } k, \qquad \text{i.e.,} \quad v_k = w_k \text{ for all } k.
 \]
+The two representations were the same. This proves uniqueness. \hfill $\square$
 
-Therefore $u_j = w_j$ for all $j$, proving uniqueness. \hfill $\square$
+\begin{result}
+\textbf{What to remember from 1.45:} Uniqueness for all vectors is equivalent to uniqueness for $0$, because: if $v$ has two decompositions, subtract them and you get a nontrivial decomposition of $0$. That ``subtract to get $0$'' trick is the whole idea.
+\end{result}
 
 \smallskip
 For the case of \textit{two} subspaces, there's an even simpler criterion:
@@ -900,39 +1099,70 @@ Suppose $U$ and $W$ are subspaces of $V$. Then $U + W$ is a direct sum if and on
 \end{tcolorbox}
 
 \smallskip
-\textbf{Proof:}
-
-$(\Rightarrow)$ Suppose $U + W$ is a direct sum. Take any $v \in U \cap W$.
-
-Then $v \in U$ and $v \in W$. Also $-v \in W$ (since $W$ is a subspace).
-
-We can write:
-\[
-    0 = v + (-v)
-\]
-where $v \in U$ and $-v \in W$. By 1.45, the only way to write $0$ is $0 + 0$, so $v = 0$.
-
-Therefore $U \cap W = \{0\}$.
-
-$(\Leftarrow)$ Suppose $U \cap W = \{0\}$. We show the only way to write $0 = u + w$ with $u \in U$, $w \in W$ is $u = w = 0$.
-
-If $0 = u + w$, then $u = -w$. Since $u \in U$ and $-w \in W$ (and $u = -w$), we have $u \in U \cap W = \{0\}$.
-
-So $u = 0$, which means $w = -u = 0$. By 1.45, the sum is direct. \hfill $\square$
+\textbf{Proof.}
 
 \smallskip
+\textbf{\textcolor{blue}{($\Rightarrow$) Direct sum $\implies$ $U \cap W = \{0\}$.}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Take any $v \in U \cap W$. Then $v \in U$ and $v \in W$, so $-v \in W$ (since $W$ is a subspace).
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Write $0 = v + (-v)$, where $v \in U$ and $-v \in W$. By 1.45, the only way to write $0$ is $0 + 0$, so $v = 0$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Since $v$ was arbitrary, $U \cap W = \{0\}$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{($\Leftarrow$) $U \cap W = \{0\}$ $\implies$ direct sum.}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Suppose $0 = u + w$ with $u \in U$, $w \in W$. Then $u = -w$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} The left side $u$ is in $U$. The right side $-w$ is in $W$ (since $W$ is a subspace). So $u \in U \cap W = \{0\}$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Therefore $u = 0$ and $w = -u = 0$. The only way to write $0$ is $0 + 0$. By 1.45, the sum is direct. \checkmark \hfill $\square$
+
+\begin{result}
+\textbf{\textcolor{blue}{Why $U \cap W = \{0\}$ captures uniqueness:}} Suppose $x = u + w$ and also $x = u' + w'$. Subtract:
+\[
+    0 = (u - u') + (w - w'), \quad \text{so} \quad u - u' = -(w - w').
+\]
+The left side is in $U$, the right side is in $W$, so this vector lies in $U \cap W$. If $U \cap W = \{0\}$, then $u - u' = 0$ and $w - w' = 0$, so the decomposition was unique. For $m > 2$, the correct condition is 1.45: ``no nontrivial way to sum to $0$ with $v_k \in V_k$.''
+\end{result}
+
+\begin{result}
+\textbf{What to remember from 1.46:} For two subspaces, ``overlap only at the origin'' $\Leftrightarrow$ ``components can't leak into each other'' $\Leftrightarrow$ unique decomposition. The intersection test $U \cap W = \{0\}$ is the simplest direct-sum criterion, but it only works for \textbf{two} subspaces.
+\end{result}
+
+\begin{result}
+\textbf{Connection to Example 1.37:} In $\F^3$, let $U = \{(x, 0, 0)\}$ and $W = \{(0, y, 0)\}$. Their intersection is only $(0, 0, 0)$, so $U + W = U \oplus W$. Every $(x, y, 0)$ has a \textbf{unique} decomposition: $(x, y, 0) = (x, 0, 0) + (0, y, 0)$.
+\end{result}
 
 \begin{result}
 \textbf{Warning: Pairwise Intersection is Not Enough}
 
-For three or more subspaces, having $U_i \cap U_j = \{0\}$ for all pairs $i \neq j$ does \textbf{NOT} guarantee a direct sum.
+For three or more subspaces, having $V_i \cap V_j = \{0\}$ for all pairs $i \neq j$ does \textbf{NOT} guarantee a direct sum.
 
-\textbf{Example:} In 1.44, notice that:
-\begin{itemize}
-    \item $U_1 \cap U_2 = \{(0, y, 0) : y \in \F\}$ (the $y$-axis) $\neq \{0\}$
+\textbf{Example:} In 1.44, check the pairwise intersections:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+    \item $V_1 \cap V_2 = \{(x,y,0)\} \cap \{(0,0,z)\} = \{(0,0,0)\}$ \checkmark
+    \item $V_1 \cap V_3 = \{(x,y,0)\} \cap \{(0,y,y)\} = \{(0,0,0)\}$ \checkmark
+    \item $V_2 \cap V_3 = \{(0,0,z)\} \cap \{(0,y,y)\} = \{(0,0,0)\}$ \checkmark
 \end{itemize}
+All pairwise intersections are $\{0\}$, yet the sum is \textbf{not direct} (we found a nontrivial zero decomposition in 1.44). The condition in 1.45 (uniqueness of the zero decomposition) is the correct test for $m \geq 3$ subspaces.
+\end{result}
 
-But even if we modify the example to have pairwise intersections equal to $\{0\}$, the sum might still not be direct. The condition in 1.45 (uniqueness of the zero decomposition) is the correct test for $m \geq 3$ subspaces.
+\begin{result}
+\textbf{Usable Directness Test for $m \geq 3$}
+
+$V_1 + \cdots + V_m$ is a direct sum if and only if for every $k \in \{1, \ldots, m\}$:
+\[
+    V_k \cap (V_1 + \cdots + V_{k-1} + V_{k+1} + \cdots + V_m) = \{0\}.
+\]
+That is, each summand intersects the sum of all the \emph{other} summands only at $0$. This is strictly stronger than pairwise $V_i \cap V_j = \{0\}$ (as the example above shows), and it is equivalent to the unique-zero-decomposition condition of 1.45.
 \end{result}
 
 %==============================================================================
@@ -1007,7 +1237,7 @@ $U$ is a subspace of $V$ $\Leftrightarrow$
 \smallskip
 \textbf{Direct Sum Tests:}
 \begin{itemize}
-    \item (1.45) $U_1 + \cdots + U_m$ is direct $\Leftrightarrow$ the only way to write $0 = u_1 + \cdots + u_m$ is with all $u_j = 0$
+    \item (1.45) $V_1 + \cdots + V_m$ is direct $\Leftrightarrow$ the only way to write $0 = v_1 + \cdots + v_m$ is with all $v_k = 0$
     \item (1.46) For two subspaces: $U + W$ is direct $\Leftrightarrow$ $U \cap W = \{0\}$
 \end{itemize}
 
@@ -1042,10 +1272,10 @@ $U$ is a subspace of $V$ $\Leftrightarrow$
 
     \item[Prove a sum is direct]
     For two subspaces: show $U \cap W = \{0\}$.\\
-    For multiple subspaces: show $u_1 + \cdots + u_m = 0$ implies all $u_j = 0$.
+    For multiple subspaces: show $v_1 + \cdots + v_m = 0$ implies all $v_k = 0$.
 
     \item[Show a sum is NOT direct]
-    Find a nonzero way to write $0 = u_1 + \cdots + u_m$ with $u_j \in U_j$.
+    Find a nonzero way to write $0 = v_1 + \cdots + v_m$ with $v_k \in V_k$.
 \end{description}
 \end{tcolorbox}
 
@@ -1067,5 +1297,65 @@ Practice these problems from LADR to reinforce the material:
 \begin{itemize}
     \item Section 1C: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
 \end{itemize}
+
+%==============================================================================
+\newpage
+\section*{Chapter 1 Cheat Sheet}
+%==============================================================================
+
+\begin{tcolorbox}[title=\textbf{Complex Numbers (1A)}]
+\textbf{Convention:} $\F$ denotes $\R$ or $\C$ throughout this course.
+
+\textbf{Conjugate:} $\overline{a+bi} = a - bi$
+
+\textbf{Modulus squared:} $(a+bi)\overline{(a+bi)} = a^2 + b^2$
+
+\textbf{Inverse:} $\displaystyle\frac{1}{a+bi} = \frac{a-bi}{a^2+b^2}$
+
+\textbf{Division recipe:} $\displaystyle\frac{\alpha}{\beta} = \frac{\alpha\overline{\beta}}{\beta\overline{\beta}}$ \quad (multiply top and bottom by $\overline{\beta}$)
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=\textbf{Vector Space Axioms (1B)}]
+A vector space $(V, +, \cdot)$ over $\F$ satisfies \textbf{8 axioms}:
+\begin{enumerate}[itemsep=1pt]
+    \item Commutativity: $u + v = v + u$
+    \item Associativity of $+$: $(u+v)+w = u+(v+w)$
+    \item Associativity of scalar mult: $(ab)v = a(bv)$
+    \item Additive identity: $\exists\, 0 \in V$ with $v + 0 = v$
+    \item Additive inverse: $\forall\, v$, $\exists\, w$ with $v + w = 0$
+    \item Multiplicative identity: $1v = v$
+    \item Distributive: $a(u+v) = au + av$
+    \item Distributive: $(a+b)v = av + bv$
+\end{enumerate}
+
+\textbf{3 derived identities:} $0v = 0$, \quad $a0 = 0$, \quad $(-1)v = -v$
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=\textbf{Subspaces (1C)}]
+\textbf{Key facts:} Intersection of subspaces is a subspace. Sum $=$ smallest subspace containing all summands (1.40).
+
+\textbf{3-condition test:} $U \subseteq V$ is a subspace iff
+\begin{enumerate}[itemsep=1pt]
+    \item $0 \in U$
+    \item $u + w \in U$ for all $u, w \in U$
+    \item $au \in U$ for all $a \in \F$, $u \in U$
+\end{enumerate}
+
+\textbf{Linear-combination test:} $U \neq \varnothing$ and $au + bw \in U$ for all $u, w \in U$, $a, b \in \F$
+
+\textbf{Quick non-subspace killers:}
+\begin{itemize}[itemsep=1pt]
+    \item $0 \notin U$ $\Rightarrow$ not a subspace
+    \item Non-homogeneous constraint (``$= b$'' with $b \neq 0$) $\Rightarrow$ not a subspace
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=\textbf{Direct Sums (1C)}]
+$U_1 + \cdots + U_m$ is \textbf{direct} ($U_1 \oplus \cdots \oplus U_m$) iff every element has a \textbf{unique} decomposition, equivalently: $v_1 + \cdots + v_m = 0$ with $v_k \in U_k$ implies all $v_k = 0$.
+
+\textbf{Two-subspace criterion:} $U + W$ is direct $\iff$ $U \cap W = \{0\}$
+
+\textbf{General criterion:} Direct $\iff$ for every $k$, $U_k \cap (U_1 + \cdots + U_{k-1} + U_{k+1} + \cdots + U_m) = \{0\}$
+\end{tcolorbox}
 
 \end{document}

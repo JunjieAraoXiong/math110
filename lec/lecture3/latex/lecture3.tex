@@ -1,0 +1,826 @@
+%==============================================================================
+% MATH 110 - Lecture 3: Span and Linear Independence
+% Linear Algebra Done Right, 4th ed. - Sheldon Axler
+%==============================================================================
+
+\documentclass[10pt, twocolumn]{article}
+\usepackage[margin=0.75in, columnsep=0.3in]{geometry}
+
+%------------------------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, cd, shapes.geometric}
+\usepackage{graphicx}
+
+% TikZ style definitions for consistent diagrams (matching notes-1a, notes-1b, notes-1c)
+\tikzset{
+    vector/.style={->, >=Stealth, thick},
+    axis/.style={->, thin},
+    point/.style={fill, circle, inner sep=1.5pt}
+}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{result}{
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=3pt, parsep=1pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Lecture 3}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{property}{Property}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+% Number fields
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% Matrix/space operations
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\im}{im}
+
+% Inner products and norms
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\| #1 \|}
+\newcommand{\proj}{\operatorname{proj}}
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Lecture 3: Span and Linear Independence} \\[0.5em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+\section{Motivation: Representing Vectors}
+%==============================================================================
+
+Consider a plane in $\R^3$. If we pick two non-parallel vectors $v_1$ and $v_2$ that lie in this plane, we can reach \textit{any} point in the plane by combining $v_1$ and $v_2$ with scalar multiples:
+\[
+    v = a_1 v_1 + a_2 v_2
+\]
+
+\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Coordinate axes
+    \draw[axis] (0,0) -- (3.5,0) node[right] {\small$v_1$};
+    \draw[axis] (0,0) -- (0.8,2.2) node[above] {\small$v_2$};
+
+    % Parallelogram
+    \draw[dashed, gray] (2.5,0) -- (3.3,2.2);
+    \draw[dashed, gray] (0.8,2.2) -- (3.3,2.2);
+
+    % Vectors
+    \draw[vector, blue] (0,0) -- (2.5,0) node[below, pos=0.5] {\small$a_1 v_1$};
+    \draw[vector, red] (0,0) -- (0.8,2.2) node[left, pos=0.5] {\small$a_2 v_2$};
+    \draw[vector, thick, purple] (0,0) -- (3.3,2.2) node[above right] {\small$v$};
+
+    % Origin
+    \fill (0,0) circle (2pt) node[below left] {\small$0$};
+\end{tikzpicture}
+
+\small\textit{Any vector $v$ in the plane is $a_1 v_1 + a_2 v_2$.}
+\end{center}
+\smallskip
+
+\textbf{Key observation:} When $v_1$ and $v_2$ are not parallel (not collinear), the coefficients $a_1$ and $a_2$ are \textit{unique}. This uniqueness is what makes coordinates useful.
+
+\begin{result}
+\textbf{Connection to coordinates:} In $\F^2$, the standard basis vectors are:
+\[
+    e_1 = (1, 0), \quad e_2 = (0, 1)
+\]
+
+Any vector $(x, y) \in \F^2$ can be written as:
+\[
+    (x, y) = x \cdot e_1 + y \cdot e_2
+\]
+
+The scalars $x$ and $y$ are the \textbf{coordinates} of the vector with respect to the ordered basis $(e_1, e_2)$.
+\end{result}
+
+\textbf{Why ordered lists, not sets?} The order matters for coordinates. If we write $v = 3e_1 + 2e_2$, this means the coefficient of $e_1$ is 3 and the coefficient of $e_2$ is 2. Swapping the order of the basis would swap the coordinates.
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Order Matters for Coordinates}
+
+Consider the vector $v = (3, 2)$ in $\R^2$.
+\begin{itemize}
+    \item With respect to $(e_1, e_2)$: $v = 3e_1 + 2e_2$, so coordinates are $(3, 2)$
+    \item With respect to $(e_2, e_1)$: $v = 2e_2 + 3e_1$, so coordinates are $(2, 3)$
+\end{itemize}
+
+The vector is the same, but the coordinate representation depends on the order of the basis.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Linear Combinations}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.1 Definition: Linear Combination}
+
+A \textbf{linear combination} of a list $(v_1, \ldots, v_m)$ of vectors in $V$ is a vector of the form
+\[
+    a_1 v_1 + a_2 v_2 + \cdots + a_m v_m = \sum_{i=1}^{m} a_i v_i
+\]
+where $a_1, \ldots, a_m \in \F$.
+\end{tcolorbox}
+
+\textbf{What this definition unpacks:}
+\begin{itemize}
+    \item $V$ is a vector space over $\F$
+    \item $(v_1, \ldots, v_m)$ is an \textit{ordered list} of vectors in $V$ (not a set)
+    \item The coefficients $a_1, \ldots, a_m$ are scalars from the field $\F$
+    \item The result is a single vector in $V$
+\end{itemize}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Linear Combinations in $\R^3$}
+
+Let $v_1 = (1, 0, 0)$, $v_2 = (0, 1, 0)$, $v_3 = (0, 0, 1)$.
+
+The vector $(7, -3, 5) \in \R^3$ is a linear combination of $v_1, v_2, v_3$:
+\[
+    (7, -3, 5) = 7v_1 + (-3)v_2 + 5v_3
+\]
+
+More generally, every vector $(x, y, z) \in \R^3$ is a linear combination:
+\[
+    (x, y, z) = xv_1 + yv_2 + zv_3
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Linear Combinations in $\mathcal{P}_2(\R)$}
+
+In the space of polynomials of degree at most 2, let $p_1 = 1$, $p_2 = x$, $p_3 = x^2$.
+
+The polynomial $3 - 2x + 5x^2$ is a linear combination:
+\[
+    3 - 2x + 5x^2 = 3 \cdot p_1 + (-2) \cdot p_2 + 5 \cdot p_3
+\]
+\end{tcolorbox}
+
+%==============================================================================
+\section{Span}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.2 Definition: Span}
+
+The set of all linear combinations of a list $(v_1, \ldots, v_m)$ of vectors in $V$ is called the \textbf{span} of $(v_1, \ldots, v_m)$, denoted $\spn(v_1, \ldots, v_m)$:
+\[
+    \spn(v_1, \ldots, v_m) = \left\{ \sum_{i=1}^{m} a_i v_i : a_1, \ldots, a_m \in \F \right\}
+\]
+
+The span of the empty list $()$ is defined to be $\{0\}$.
+\end{tcolorbox}
+
+\textbf{Understanding the definition:}
+\begin{itemize}
+    \item The span is a \textit{set} of vectors (a subset of $V$)
+    \item It contains all possible linear combinations
+    \item Different choices of scalars give different vectors in the span
+    \item The span always contains $0$ (take all $a_i = 0$)
+\end{itemize}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Span of One Vector}
+
+Let $v = (1, 2) \in \R^2$. Then:
+\[
+    \spn(v) = \{av : a \in \R\} = \{(a, 2a) : a \in \R\}
+\]
+
+This is the line through the origin with slope 2.
+\end{tcolorbox}
+
+\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    % Axes
+    \draw[axis] (-2.5,0) -- (2.5,0);
+    \draw[axis] (0,-1.5) -- (0,3);
+
+    % Line (span of v)
+    \draw[thick, blue] (-1.2,-2.4) -- (1.5,3);
+
+    % Vector v
+    \draw[vector, red] (0,0) -- (1,2) node[right] {\small$v$};
+
+    % Origin
+    \fill (0,0) circle (2pt);
+
+    % Label
+    \node at (2,-1) {\small$\spn(v)$};
+\end{tikzpicture}
+
+\small\textit{Span of one nonzero vector is a line through 0.}
+\end{center}
+\smallskip
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Span of Two Vectors}
+
+Let $v_1 = (1, 0, 0)$ and $v_2 = (0, 1, 0)$ in $\R^3$. Then:
+\[
+    \spn(v_1, v_2) = \{(a, b, 0) : a, b \in \R\}
+\]
+
+This is the $xy$-plane in $\R^3$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Geometric intuition:}
+\begin{itemize}
+    \item Span of one nonzero vector = line through origin
+    \item Span of two non-parallel vectors = plane through origin
+    \item Span of three non-coplanar vectors in $\R^3$ = all of $\R^3$
+\end{itemize}
+
+The span ``fills out'' the smallest subspace containing the given vectors.
+\end{result}
+
+%==============================================================================
+\section{Span is a Subspace}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.3 Theorem: Span is the Smallest Containing Subspace}
+
+The span of a list of vectors in $V$ is the smallest subspace of $V$ containing all the vectors in the list.
+\end{tcolorbox}
+
+This theorem has two parts:
+\begin{enumerate}
+    \item The span is a subspace
+    \item The span is the \textit{smallest} such subspace
+\end{enumerate}
+
+\textbf{Proof that span is a subspace:}
+
+Let $(v_1, \ldots, v_m)$ be a list of vectors in $V$. We verify the three conditions from 1.34.
+
+\textbf{1. Contains zero:}
+\[
+    0 = 0 \cdot v_1 + 0 \cdot v_2 + \cdots + 0 \cdot v_m \in \spn(v_1, \ldots, v_m)
+\]
+
+\textbf{2. Closed under addition:}
+
+Take any two vectors in the span:
+\begin{align*}
+    u &= a_1 v_1 + \cdots + a_m v_m \\
+    w &= b_1 v_1 + \cdots + b_m v_m
+\end{align*}
+
+Their sum is:
+\begin{align*}
+    u + w &= (a_1 v_1 + \cdots + a_m v_m) + (b_1 v_1 + \cdots + b_m v_m) \\
+    &= (a_1 + b_1)v_1 + \cdots + (a_m + b_m)v_m
+\end{align*}
+
+This is a linear combination of $v_1, \ldots, v_m$, so $u + w \in \spn(v_1, \ldots, v_m)$.
+
+\textbf{3. Closed under scalar multiplication:}
+
+Take $u = a_1 v_1 + \cdots + a_m v_m$ and $c \in \F$. Then:
+\begin{align*}
+    cu &= c(a_1 v_1 + \cdots + a_m v_m) \\
+    &= (ca_1)v_1 + \cdots + (ca_m)v_m
+\end{align*}
+
+This is a linear combination, so $cu \in \spn(v_1, \ldots, v_m)$. \hfill $\square$
+
+%==============================================================================
+\section{Span is the Smallest Subspace}
+%==============================================================================
+
+\textbf{Proof that span is the smallest:}
+
+We need to show: if $U$ is any subspace of $V$ containing $v_1, \ldots, v_m$, then $\spn(v_1, \ldots, v_m) \subseteq U$.
+
+Suppose $U$ is a subspace with $v_i \in U$ for all $i = 1, \ldots, m$.
+
+Take any vector in the span: $a_1 v_1 + \cdots + a_m v_m$.
+
+Since $v_i \in U$ and $U$ is closed under scalar multiplication:
+\[
+    a_i v_i \in U \quad \text{for each } i
+\]
+
+Since $U$ is closed under addition:
+\[
+    a_1 v_1 + a_2 v_2 \in U
+\]
+\[
+    (a_1 v_1 + a_2 v_2) + a_3 v_3 \in U
+\]
+
+Continuing this way:
+\[
+    a_1 v_1 + \cdots + a_m v_m \in U
+\]
+
+Therefore every element of $\spn(v_1, \ldots, v_m)$ is in $U$, so $\spn(v_1, \ldots, v_m) \subseteq U$. \hfill $\square$
+
+\begin{result}
+\textbf{Intuition:} The span is the ``most efficient'' subspace containing the vectors. Any subspace containing $v_1, \ldots, v_m$ must contain all their linear combinations (by closure), so it must contain the span. But the span is exactly these linear combinations and nothing more.
+\end{result}
+
+%==============================================================================
+\section{Spanning Sets and Dimension}
+%==============================================================================
+
+Now that we understand span as a subspace, we formalize when a list generates an entire vector space.
+
+\begin{tcolorbox}
+\textbf{2.4 Definition: Spans}
+
+If $\spn(v_1, \ldots, v_m)$ equals $V$, we say that $(v_1, \ldots, v_m)$ \textbf{spans} $V$.
+\end{tcolorbox}
+
+When a list spans $V$, every vector in $V$ can be written as a linear combination of the vectors in the list.
+
+\begin{tcolorbox}
+\textbf{2.5 Definition: Finite-Dimensional Vector Space}
+
+A vector space is called \textbf{finite-dimensional} if some list of vectors in it spans the space.
+\end{tcolorbox}
+
+\begin{tcolorbox}
+\textbf{2.6 Definition: Infinite-Dimensional Vector Space}
+
+A vector space is called \textbf{infinite-dimensional} if it is not finite-dimensional.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: $\F^n$ is Finite-Dimensional}
+
+The standard basis vectors span $\F^n$:
+\begin{align*}
+    e_1 &= (1, 0, 0, \ldots, 0) \\
+    e_2 &= (0, 1, 0, \ldots, 0) \\
+    &\vdots \\
+    e_n &= (0, 0, 0, \ldots, 1)
+\end{align*}
+
+Any $(x_1, \ldots, x_n) \in \F^n$ equals $x_1 e_1 + \cdots + x_n e_n$.
+
+Therefore $\F^n = \spn(e_1, \ldots, e_n)$, so $\F^n$ is finite-dimensional.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: $\mathcal{P}(\F)$ is Infinite-Dimensional}
+
+The space $\mathcal{P}(\F)$ of all polynomials with coefficients in $\F$ is infinite-dimensional.
+
+\textbf{Why?} Any finite list $(p_1, \ldots, p_m)$ of polynomials has a maximum degree $N$. But $x^{N+1}$ cannot be written as a linear combination of polynomials of degree $\leq N$.
+
+So no finite list spans $\mathcal{P}(\F)$.
+\end{tcolorbox}
+
+%==============================================================================
+\newpage
+\section{Linear Independence}
+%==============================================================================
+
+Having defined when a list spans $V$, we now ask: is every vector in the spanning list necessary? If $(v_1, v_2, v_3)$ spans $V$ but $v_3 = v_1 + v_2$, then $v_3$ is ``redundant''---we could remove it and still span $V$. This leads to a key question: when is the representation of a vector as a linear combination \textit{unique}?
+
+\begin{tcolorbox}
+\textbf{2.9 Definition: Linearly Independent}
+
+A list $(v_1, \ldots, v_m)$ of vectors in $V$ is called \textbf{linearly independent} if the only choice of $a_1, \ldots, a_m \in \F$ that makes
+\[
+    a_1 v_1 + \cdots + a_m v_m = 0
+\]
+is $a_1 = \cdots = a_m = 0$.
+\end{tcolorbox}
+
+\textbf{What this means:} The only way to combine the vectors to get $0$ is the ``trivial'' way: all coefficients equal to zero.
+
+\begin{result}
+\textbf{Intuition:} Think of linear independence as ``no vector is redundant.'' Each vector points in a genuinely new direction that cannot be reached by combining the others. The equation $a_1 v_1 + \cdots + a_m v_m = 0$ asks: ``Is there a nontrivial way to balance these vectors so they cancel out?'' If the only balance is the trivial one (all weights zero), the vectors are independent.
+\end{result}
+
+\begin{result}
+\textbf{Equivalent formulation:} A list $(v_1, \ldots, v_m)$ is linearly independent if and only if no vector in the list is in the span of the other vectors.
+
+\textbf{Proof:}
+
+$(\Leftarrow)$ If $v_j \in \spn(\text{others})$, say $v_j = \sum_{i \neq j} a_i v_i$, then:
+\[
+    a_1 v_1 + \cdots + (-1)v_j + \cdots + a_m v_m = 0
+\]
+This is a nontrivial combination (coefficient of $v_j$ is $-1 \neq 0$), so the list is dependent.
+
+$(\Rightarrow)$ If the list is dependent, then $\sum a_i v_i = 0$ with some $a_j \neq 0$. Solving for $v_j$:
+\[
+    v_j = -\frac{a_1}{a_j}v_1 - \cdots - \frac{a_{j-1}}{a_j}v_{j-1} - \frac{a_{j+1}}{a_j}v_{j+1} - \cdots - \frac{a_m}{a_j}v_m
+\]
+So $v_j$ is in the span of the other vectors.
+\end{result}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Standard Basis is Linearly Independent}
+
+The standard basis $(e_1, \ldots, e_n)$ of $\F^n$ is linearly independent.
+
+\textbf{Proof:} Suppose $a_1 e_1 + \cdots + a_n e_n = 0$. Then:
+\[
+    (a_1, a_2, \ldots, a_n) = (0, 0, \ldots, 0)
+\]
+
+Comparing coordinates: $a_1 = a_2 = \cdots = a_n = 0$. \checkmark
+\end{tcolorbox}
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Example: Testing Linear Independence}
+
+Is $(v_1, v_2, v_3)$ linearly independent where $v_1 = (1, 0, 0)$, $v_2 = (0, 1, 0)$, $v_3 = (1, 1, 0)$?
+
+\textbf{Answer:} No. Observe that $v_3 = v_1 + v_2$, so:
+\[
+    1 \cdot v_1 + 1 \cdot v_2 + (-1) \cdot v_3 = 0
+\]
+
+We found scalars, not all zero, such that the linear combination equals $0$.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Linear Dependence}
+%==============================================================================
+
+The negation of linear independence is equally important and has useful characterizations.
+
+\begin{tcolorbox}
+\textbf{2.12 Definition: Linearly Dependent}
+
+A list of vectors in $V$ is called \textbf{linearly dependent} if it is not linearly independent.
+\end{tcolorbox}
+
+\textbf{Characterization:} $(v_1, \ldots, v_m)$ is linearly dependent if and only if there exist scalars $a_1, \ldots, a_m \in \F$, \textbf{not all zero}, such that:
+\[
+    a_1 v_1 + \cdots + a_m v_m = 0
+\]
+
+\begin{result}
+\textbf{Equivalent conditions for linear dependence:}
+\begin{enumerate}
+    \item There exist $a_1, \ldots, a_m$, not all zero, with $\sum a_i v_i = 0$
+    \item Some $v_j$ is a linear combination of the other vectors
+\end{enumerate}
+
+\textbf{Note:} The Linear Dependence Lemma (2.14) gives a stronger result: if $v_1 \neq 0$, then some $v_j$ is in the span of the \textit{preceding} vectors $v_1, \ldots, v_{j-1}$.
+\end{result}
+
+\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % Left: independent
+    \begin{scope}[shift={(-3,0)}]
+        \draw[vector, blue] (0,0) -- (1.5,0) node[below] {\small$v_1$};
+        \draw[vector, red] (0,0) -- (0.5,1.5) node[left] {\small$v_2$};
+        \fill (0,0) circle (2pt);
+        \node at (0.75,-1.2) {\small Independent};
+    \end{scope}
+
+    % Right: dependent
+    \begin{scope}[shift={(3,0)}]
+        \draw[vector, blue] (0,0) -- (1.5,0) node[below] {\small$v_1$};
+        \draw[vector, red] (0,0) -- (0.75,0) node[above] {\small$v_2$};
+        \fill (0,0) circle (2pt);
+        \node at (0.75,-1.2) {\small Dependent};
+        \node at (0.75,-1.8) {\tiny($v_2 = \frac{1}{2}v_1$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\smallskip
+
+\begin{result}
+\textbf{Geometric intuition:}
+\begin{itemize}
+    \item Two vectors are dependent $\Leftrightarrow$ they are collinear (one is a scalar multiple of the other)
+    \item Three vectors in $\R^3$ are dependent $\Leftrightarrow$ they are coplanar (lie in a plane through $0$)
+\end{itemize}
+\end{result}
+
+%==============================================================================
+\section{Properties of Linear Independence}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.11 Linear Dependence of Lists Containing Zero}
+
+If some vector in a list equals $0$, then the list is linearly dependent.
+\end{tcolorbox}
+
+\textbf{Proof:} Suppose $v_j = 0$ for some $j$. Then:
+\[
+    0v_1 + \cdots + 0v_{j-1} + 1 \cdot v_j + 0v_{j+1} + \cdots + 0v_m = 0
+\]
+
+The coefficient of $v_j$ is $1 \neq 0$, so this is a nontrivial linear combination equaling $0$. \hfill $\square$
+
+\begin{result}
+\textbf{Two vectors:} $(v_1, v_2)$ is linearly dependent if and only if one is a scalar multiple of the other.
+
+\textbf{Proof:} $(\Rightarrow)$ If $a_1 v_1 + a_2 v_2 = 0$ with, say, $a_1 \neq 0$, then $v_1 = -\frac{a_2}{a_1} v_2$.
+
+$(\Leftarrow)$ If $v_1 = cv_2$, then $1 \cdot v_1 + (-c) \cdot v_2 = 0$.
+\end{result}
+
+\begin{result}
+\textbf{Intuition:} The Linear Dependence Lemma says that in a dependent list, redundancy appears ``progressively.'' If $v_1 \neq 0$, then the first redundant vector $v_j$ is expressible in terms of the \emph{earlier} vectors. This is crucial for algorithms that build bases: process vectors in order, keeping only those that add new directions.
+\end{result}
+
+\begin{tcolorbox}
+\textbf{2.14 Linear Dependence Lemma}
+
+Suppose $(v_1, \ldots, v_m)$ is a linearly dependent list in $V$, and $v_1 \neq 0$. Then there exists $j \in \{2, \ldots, m\}$ such that:
+\begin{enumerate}
+    \item $v_j \in \spn(v_1, \ldots, v_{j-1})$
+    \item If the $j$th term is removed from $(v_1, \ldots, v_m)$, the span of the remaining list equals $\spn(v_1, \ldots, v_m)$
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Proof:}
+
+Since the list is linearly dependent, there exist scalars $a_1, \ldots, a_m$, not all zero, such that:
+\[
+    a_1 v_1 + \cdots + a_m v_m = 0
+\]
+
+Let $j$ be the largest index such that $a_j \neq 0$. (Such a $j$ exists since not all $a_i$ are zero.)
+
+\textbf{Claim:} $j \geq 2$.
+
+\textbf{Why?} If $j = 1$, then $a_1 v_1 = 0$ with $a_1 \neq 0$, which means $v_1 = 0$. But we assumed $v_1 \neq 0$. Contradiction.
+
+\textbf{Part 1:} We have:
+\[
+    a_1 v_1 + \cdots + a_j v_j = 0 \quad \text{(since } a_{j+1} = \cdots = a_m = 0\text{)}
+\]
+
+Isolating the $v_j$ term:
+\[
+    a_j v_j = -a_1 v_1 - a_2 v_2 - \cdots - a_{j-1} v_{j-1}
+\]
+
+Since $a_j \neq 0$, we can divide by $a_j$:
+\[
+    v_j = -\frac{a_1}{a_j} v_1 - \frac{a_2}{a_j} v_2 - \cdots - \frac{a_{j-1}}{a_j} v_{j-1}
+\]
+
+This expresses $v_j$ as a linear combination of $v_1, \ldots, v_{j-1}$, so $v_j \in \spn(v_1, \ldots, v_{j-1})$.
+
+\textbf{Part 2:} We show $\spn(v_1, \ldots, v_m) = \spn(v_1, \ldots, v_{j-1}, v_{j+1}, \ldots, v_m)$.
+
+The inclusion $\supseteq$ is clear (fewer vectors, smaller span is contained in larger).
+
+For $\subseteq$: take any $u = b_1 v_1 + \cdots + b_m v_m$. Using Part 1, replace $v_j$ with its expression in terms of $v_1, \ldots, v_{j-1}$:
+\[
+    u = b_1 v_1 + \cdots + b_j\left(-\frac{a_1}{a_j}v_1 - \cdots - \frac{a_{j-1}}{a_j}v_{j-1}\right) + \cdots + b_m v_m
+\]
+
+Collecting terms, $u$ is a linear combination of $v_1, \ldots, v_{j-1}, v_{j+1}, \ldots, v_m$. \hfill $\square$
+
+\begin{tcolorbox}
+\textbf{2.15 Span-Preserving Removal}
+
+Every spanning list of a finite-dimensional vector space can be reduced to a basis by removing some vectors.
+\end{tcolorbox}
+
+\textbf{Proof:}
+
+Let $(v_1, \ldots, v_m)$ be a spanning list for the finite-dimensional vector space $V$.
+
+If the list is linearly independent, we are done (it is already a basis).
+
+If the list is linearly dependent:
+\begin{itemize}
+    \item If $v_1 = 0$, remove $v_1$. The remaining list still spans $V$ (since $0$ contributes nothing to linear combinations).
+    \item If $v_1 \neq 0$, apply the Linear Dependence Lemma (2.14): there exists $j \geq 2$ such that $v_j \in \spn(v_1, \ldots, v_{j-1})$ and removing $v_j$ does not change the span.
+\end{itemize}
+
+After removal, we have a shorter spanning list. Repeat this process.
+
+Since we start with a finite list and remove at least one vector each iteration, this process terminates. When it terminates, the remaining list is linearly independent and still spans $V$, hence is a basis. \hfill $\square$
+
+\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Before removal
+    \begin{scope}[shift={(-2.5,0)}]
+        \draw[vector, blue] (0,0) -- (1.2,0.3) node[right] {\small$v_1$};
+        \draw[vector, red] (0,0) -- (0.4,1) node[above] {\small$v_2$};
+        \draw[vector, purple, dashed] (0,0) -- (1.6,1.3) node[right] {\small$v_3$};
+        \fill (0,0) circle (1.5pt);
+        \node at (0.8,-0.8) {\small Dependent};
+        \node at (0.8,-1.3) {\tiny $v_3 = v_1 + v_2$};
+    \end{scope}
+
+    % Arrow
+    \draw[->, thick] (0.5,0) -- (1.5,0) node[midway, above] {\small remove};
+
+    % After removal
+    \begin{scope}[shift={(4,0)}]
+        \draw[vector, blue] (0,0) -- (1.2,0.3) node[right] {\small$v_1$};
+        \draw[vector, red] (0,0) -- (0.4,1) node[above] {\small$v_2$};
+        \fill (0,0) circle (1.5pt);
+        \node at (0.6,-0.8) {\small Same span!};
+    \end{scope}
+\end{tikzpicture}
+
+\small\textit{Removing a redundant vector preserves the span.}
+\end{center}
+\smallskip
+
+%==============================================================================
+\section*{Common Mistakes to Avoid}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=red!50!black, colback=red!5]
+\textbf{Common Mistakes:}
+
+\begin{enumerate}
+    \item \textbf{Confusing ``spans'' with ``span'':}
+    \begin{itemize}
+        \item ``The list \textit{spans} $V$'' means $\spn(v_1, \ldots, v_m) = V$
+        \item ``The \textit{span} of the list'' is the set $\spn(v_1, \ldots, v_m)$
+    \end{itemize}
+
+    \item \textbf{Testing independence incorrectly:}
+    \begin{itemize}
+        \item \textbf{Wrong:} ``The vectors are independent because they look different''
+        \item \textbf{Right:} Set up $a_1 v_1 + \cdots + a_m v_m = 0$ and show only trivial solution
+    \end{itemize}
+
+    \item \textbf{Forgetting span always contains $0$:}
+    The span of \textit{any} list contains $0$ (take all $a_i = 0$). So $\spn(v_1, \ldots, v_m) \neq \emptyset$ always.
+
+    \item \textbf{Confusing ``some $a_i \neq 0$'' with ``all $a_i \neq 0$'':}
+    For dependence, we need \textit{at least one} $a_i \neq 0$. Example: $1 \cdot v_1 + 0 \cdot v_2 + (-1) \cdot v_1 = 0$ shows dependence even though the middle coefficient is zero.
+
+    \item \textbf{Order matters for lists, not for span:}
+    $(v_1, v_2)$ and $(v_2, v_1)$ are different lists but $\spn(v_1, v_2) = \spn(v_2, v_1)$.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\newpage
+\section*{Key Results Summary}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{Definitions:}
+\begin{itemize}
+    \item \textbf{Linear combination} (2.1): $a_1 v_1 + \cdots + a_m v_m$ with $a_i \in \F$
+    \item \textbf{Span} (2.2): $\spn(v_1, \ldots, v_m) = \{\sum a_i v_i : a_i \in \F\}$
+    \item \textbf{Spans} (2.4): $(v_1, \ldots, v_m)$ spans $V$ if $\spn(v_1, \ldots, v_m) = V$
+    \item \textbf{Finite-dimensional} (2.5): spanned by some finite list
+    \item \textbf{Linearly independent} (2.9): $\sum a_i v_i = 0 \Rightarrow$ all $a_i = 0$
+    \item \textbf{Linearly dependent} (2.12): not linearly independent
+\end{itemize}
+
+\textbf{Key Theorems:}
+\begin{itemize}
+    \item (2.3) Span is the smallest subspace containing the vectors
+    \item (2.11) Any list containing $0$ is linearly dependent
+    \item (2.14) \textbf{Linear Dependence Lemma:} In a dependent list with $v_1 \neq 0$, some $v_j$ is in the span of preceding vectors, and can be removed without changing the span
+\end{itemize}
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Quick Tests:}
+
+\textbf{For linear independence:}
+\begin{itemize}
+    \item Check if $\sum a_i v_i = 0$ forces all $a_i = 0$
+    \item In $\F^n$: set up homogeneous system, check if only solution is trivial
+    \item If list contains $0$: automatically dependent
+\end{itemize}
+
+\textbf{For span:}
+\begin{itemize}
+    \item Show every vector in $V$ is a linear combination
+    \item In $\F^n$: row reduce and check for consistency
+\end{itemize}
+\end{result}
+
+\begin{tcolorbox}
+\textbf{Common Problem Types:}
+
+\begin{description}[style=nextline, leftmargin=1em, labelindent=0pt]
+    \item[Determine if a list is linearly independent]
+    Set up $a_1 v_1 + \cdots + a_m v_m = 0$ and solve. If only solution is $a_1 = \cdots = a_m = 0$, independent. Otherwise, dependent.
+
+    \item[Determine if a list spans $V$]
+    Show every vector in $V$ can be written as a linear combination. In $\F^n$, this often means the corresponding matrix has rank $n$.
+
+    \item[Express a vector as a linear combination]
+    Set up $v = a_1 v_1 + \cdots + a_m v_m$ and solve for the coefficients.
+
+    \item[Find a vector not in a span]
+    Find a vector that cannot be written as a linear combination. Often done by inspection or by showing the system is inconsistent.
+
+    \item[Reduce a spanning list]
+    Use the Linear Dependence Lemma: find a vector in the span of preceding vectors and remove it.
+\end{description}
+\end{tcolorbox}
+
+\subsection*{Relevant Exercises}
+Practice these problems from LADR to reinforce the material:
+\begin{itemize}
+    \item \textbf{Foundational:} 1, 2, 3, 5, 6 (direct application of definitions)
+    \item \textbf{Intermediate:} 4, 7, 8, 9, 10 (requires combining concepts)
+    \item \textbf{Challenging:} 11, 12, 13, 14, 15, 16, 17 (proof-based, deeper insight)
+\end{itemize}
+
+\end{document}

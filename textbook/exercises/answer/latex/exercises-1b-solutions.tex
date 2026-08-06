@@ -978,19 +978,52 @@ Hence $f + (-f) = \mathbf{0}$, so $(-f)$ is the additive inverse of $f$.
 \medskip
 \textbf{Part 2: Scalar Multiplication Axioms}
 
-\textit{The remaining axioms follow the same pointwise pattern. We show the key step for each:}
+\medskip
+\textbf{Step 5: Multiplicative identity.}
+
+Let $f \in V^S$ and $x \in S$ be arbitrary.
+\begin{align*}
+    (1 \cdot f)(x) &= 1 \cdot f(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= f(x) && \text{(multiplicative identity in } V\text{)}
+\end{align*}
+Since this holds for all $x \in S$, we have $1 \cdot f = f$.
 
 \medskip
-\textbf{Step 5 (Multiplicative identity):} $(1 \cdot f)(x) = 1 \cdot f(x) = f(x)$, so $1 \cdot f = f$.
+\textbf{Step 6: Associativity of scalar multiplication.}
+
+Let $\alpha, \beta \in \F$, $f \in V^S$, and $x \in S$.
+\begin{align*}
+    ((\alpha\beta) \cdot f)(x) &= (\alpha\beta) \cdot f(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= \alpha \cdot (\beta \cdot f(x)) && \text{(associativity of scalar multiplication in } V\text{)} \\
+    &= \alpha \cdot (\beta f)(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= (\alpha \cdot (\beta f))(x) && \text{(definition of scalar multiplication in } V^S\text{)}
+\end{align*}
+Hence $(\alpha\beta) \cdot f = \alpha \cdot (\beta f)$.
 
 \medskip
-\textbf{Step 6 (Associativity):} $((\alpha\beta)f)(x) = (\alpha\beta)f(x) = \alpha(\beta f(x)) = (\alpha(\beta f))(x)$.
+\textbf{Step 7: Distributivity over vector addition.}
+
+Let $\lambda \in \F$, $f, g \in V^S$, and $x \in S$.
+\begin{align*}
+    (\lambda(f + g))(x) &= \lambda \cdot (f + g)(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= \lambda \cdot (f(x) + g(x)) && \text{(definition of addition in } V^S\text{)} \\
+    &= \lambda \cdot f(x) + \lambda \cdot g(x) && \text{(distributivity in } V\text{)} \\
+    &= (\lambda f)(x) + (\lambda g)(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= (\lambda f + \lambda g)(x) && \text{(definition of addition in } V^S\text{)}
+\end{align*}
+Hence $\lambda(f + g) = \lambda f + \lambda g$.
 
 \medskip
-\textbf{Step 7 (Dist.\ over vectors):} $(\lambda(f+g))(x) = \lambda(f(x)+g(x)) = \lambda f(x) + \lambda g(x) = (\lambda f + \lambda g)(x)$.
+\textbf{Step 8: Distributivity over scalar addition.}
 
-\medskip
-\textbf{Step 8 (Dist.\ over scalars):} $((\alpha+\beta)f)(x) = (\alpha+\beta)f(x) = \alpha f(x) + \beta f(x) = (\alpha f + \beta f)(x)$.
+Let $\alpha, \beta \in \F$, $f \in V^S$, and $x \in S$.
+\begin{align*}
+    ((\alpha + \beta)f)(x) &= (\alpha + \beta) \cdot f(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= \alpha \cdot f(x) + \beta \cdot f(x) && \text{(distributivity in } V\text{)} \\
+    &= (\alpha f)(x) + (\beta f)(x) && \text{(definition of scalar multiplication in } V^S\text{)} \\
+    &= (\alpha f + \beta f)(x) && \text{(definition of addition in } V^S\text{)}
+\end{align*}
+Hence $(\alpha + \beta)f = \alpha f + \beta f$.
 
 \medskip
 \textbf{Conclusion:}
@@ -1045,7 +1078,7 @@ Compare to $(a+bi)(c+di) = (ac-bd) + (ad+bc)i$ in $\C$.
 
 \textit{Q1: What is $V_\C$ for a concrete $V$?} If $V = \R^n$, then $V_\C \cong \C^n$. An element $(x_1, \ldots, x_n) + i(y_1, \ldots, y_n)$ corresponds to $(x_1 + iy_1, \ldots, x_n + iy_n) \in \C^n$.
 
-\textit{Q2: Why do we need complexification?} Real vector spaces may lack eigenvalues. For example, the rotation matrix $\begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix}$ has no real eigenvalues, but has complex eigenvalues $\pm i$. Complexification gives us access to all eigenvalues.
+\textit{Q2: Why do we need complexification?} Real vector spaces may lack eigenvalues. For example, the 90-degree rotation matrix (with entries $0, -1$ in the first row and $1, 0$ in the second row) has no real eigenvalues, but has complex eigenvalues $\pm i$. Complexification gives us access to all eigenvalues.
 
 \textit{Q3: Why does the scalar multiplication formula work?} Expanding $(a+bi)(u+iv)$ formally and using $i^2 = -1$:
 \[
@@ -1070,14 +1103,57 @@ Compare to $(a+bi)(c+di) = (ac-bd) + (ad+bc)i$ in $\C$.
 \textbf{Proof Strategy:} The addition axioms follow directly from component-wise operations in $V$. The scalar multiplication axioms require expanding the definition and using properties of $V$. The trickiest is associativity of scalar multiplication, which requires tracking real and imaginary parts carefully.
 
 \medskip
-\textbf{Part 1: Addition Axioms} (component-wise, inherited from $V$)
+\textbf{Part 1: Addition Axioms}
 
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item \textbf{Commutativity:} $(u_1+iv_1) + (u_2+iv_2) = (u_1+u_2) + i(v_1+v_2) = (u_2+u_1) + i(v_2+v_1)$ by commutativity in $V$.
-    \item \textbf{Associativity:} Follows from associativity of $+$ in each component.
-    \item \textbf{Identity:} $0_{V_\C} = 0_V + i \cdot 0_V$ satisfies $(u+iv) + 0_{V_\C} = u + iv$.
-    \item \textbf{Inverse:} $-(u+iv) = (-u) + i(-v)$ satisfies $(u+iv) + (-(u+iv)) = 0_{V_\C}$.
-\end{itemize}
+\medskip
+\textbf{Step 1: Commutativity of addition.}
+
+Let $u_1 + iv_1, u_2 + iv_2 \in V_\C$ be arbitrary.
+\begin{align*}
+    (u_1 + iv_1) + (u_2 + iv_2) &= (u_1 + u_2) + i(v_1 + v_2) && \text{(definition of addition in } V_\C\text{)} \\
+    &= (u_2 + u_1) + i(v_2 + v_1) && \text{(commutativity of addition in } V\text{)} \\
+    &= (u_2 + iv_2) + (u_1 + iv_1) && \text{(definition of addition in } V_\C\text{)}
+\end{align*}
+
+\medskip
+\textbf{Step 2: Associativity of addition.}
+
+Let $u_1 + iv_1, u_2 + iv_2, u_3 + iv_3 \in V_\C$ be arbitrary.
+\begin{align*}
+    &\bigl((u_1 + iv_1) + (u_2 + iv_2)\bigr) + (u_3 + iv_3) \\
+    &\quad= \bigl((u_1 + u_2) + i(v_1 + v_2)\bigr) + (u_3 + iv_3) && \text{(definition of addition)} \\
+    &\quad= \bigl((u_1 + u_2) + u_3\bigr) + i\bigl((v_1 + v_2) + v_3\bigr) && \text{(definition of addition)} \\
+    &\quad= \bigl(u_1 + (u_2 + u_3)\bigr) + i\bigl(v_1 + (v_2 + v_3)\bigr) && \text{(associativity in } V\text{)} \\
+    &\quad= (u_1 + iv_1) + \bigl((u_2 + u_3) + i(v_2 + v_3)\bigr) && \text{(definition of addition)} \\
+    &\quad= (u_1 + iv_1) + \bigl((u_2 + iv_2) + (u_3 + iv_3)\bigr) && \text{(definition of addition)}
+\end{align*}
+
+\medskip
+\textbf{Step 3: Additive identity.}
+
+Define $0_{V_\C} = 0_V + i \cdot 0_V$ (where $0_V$ is the zero vector in $V$).
+
+Let $u + iv \in V_\C$ be arbitrary.
+\begin{align*}
+    (u + iv) + 0_{V_\C} &= (u + iv) + (0_V + i \cdot 0_V) && \text{(definition of } 0_{V_\C}\text{)} \\
+    &= (u + 0_V) + i(v + 0_V) && \text{(definition of addition in } V_\C\text{)} \\
+    &= u + iv && \text{(additive identity in } V\text{)}
+\end{align*}
+Hence $0_{V_\C}$ is the additive identity in $V_\C$.
+
+\medskip
+\textbf{Step 4: Additive inverse.}
+
+Given $u + iv \in V_\C$, define $-(u + iv) = (-u) + i(-v)$.
+
+We verify this is indeed the additive inverse:
+\begin{align*}
+    (u + iv) + (-(u + iv)) &= (u + iv) + ((-u) + i(-v)) && \text{(definition of additive inverse)} \\
+    &= (u + (-u)) + i(v + (-v)) && \text{(definition of addition in } V_\C\text{)} \\
+    &= 0_V + i \cdot 0_V && \text{(additive inverse in } V\text{)} \\
+    &= 0_{V_\C} && \text{(definition of } 0_{V_\C}\text{)}
+\end{align*}
+Hence $(-u) + i(-v)$ is the additive inverse of $u + iv$.
 
 \medskip
 \textbf{Part 2: Scalar Multiplication Axioms}
@@ -1164,15 +1240,60 @@ Since both components match, $(\alpha\beta)(u + iv) = \alpha(\beta(u + iv))$. $\
 \medskip
 \textbf{Step 7: Distributivity over vector addition.}
 
-Expanding $\lambda((u_1+iv_1) + (u_2+iv_2))$ and regrouping by components:
-\[
-    = ((au_1-bv_1) + (au_2-bv_2)) + i((av_1+bu_1) + (av_2+bu_2)) = \lambda(u_1+iv_1) + \lambda(u_2+iv_2). \; \checkmark
-\]
+Let $\lambda = a + bi \in \C$ and $u_1 + iv_1, u_2 + iv_2 \in V_\C$ be arbitrary.
+
+\textit{Compute LHS: $\lambda((u_1 + iv_1) + (u_2 + iv_2))$.}
+\begin{align*}
+    &\lambda\bigl((u_1 + iv_1) + (u_2 + iv_2)\bigr) \\
+    &\quad= \lambda\bigl((u_1 + u_2) + i(v_1 + v_2)\bigr) && \text{(definition of addition in } V_\C\text{)} \\
+    &\quad= (a + bi)\bigl((u_1 + u_2) + i(v_1 + v_2)\bigr) && \text{(substituting } \lambda = a + bi\text{)} \\
+    &\quad= \bigl(a(u_1 + u_2) - b(v_1 + v_2)\bigr) + i\bigl(a(v_1 + v_2) + b(u_1 + u_2)\bigr) && \text{(definition of scalar mult.)}
+\end{align*}
+
+\textit{Compute RHS: $\lambda(u_1 + iv_1) + \lambda(u_2 + iv_2)$.}
+\begin{align*}
+    \lambda(u_1 + iv_1) &= (a + bi)(u_1 + iv_1) = (au_1 - bv_1) + i(av_1 + bu_1) && \text{(definition)} \\
+    \lambda(u_2 + iv_2) &= (a + bi)(u_2 + iv_2) = (au_2 - bv_2) + i(av_2 + bu_2) && \text{(definition)}
+\end{align*}
+
+Adding these:
+\begin{align*}
+    &\lambda(u_1 + iv_1) + \lambda(u_2 + iv_2) \\
+    &\quad= \bigl((au_1 - bv_1) + (au_2 - bv_2)\bigr) + i\bigl((av_1 + bu_1) + (av_2 + bu_2)\bigr) && \text{(addition in } V_\C\text{)} \\
+    &\quad= \bigl((au_1 + au_2) - (bv_1 + bv_2)\bigr) + i\bigl((av_1 + av_2) + (bu_1 + bu_2)\bigr) && \text{(rearranging in } V\text{)} \\
+    &\quad= \bigl(a(u_1 + u_2) - b(v_1 + v_2)\bigr) + i\bigl(a(v_1 + v_2) + b(u_1 + u_2)\bigr) && \text{(distributivity in } V\text{)}
+\end{align*}
+
+\textit{Compare:} LHS $=$ RHS. Hence $\lambda((u_1 + iv_1) + (u_2 + iv_2)) = \lambda(u_1 + iv_1) + \lambda(u_2 + iv_2)$. $\checkmark$
 
 \medskip
 \textbf{Step 8: Distributivity over scalar addition.}
 
-Similarly, $(\alpha+\beta)(u+iv) = ((a+c)u - (b+d)v) + i((a+c)v + (b+d)u)$ regroups to $\alpha(u+iv) + \beta(u+iv)$. $\checkmark$
+Let $\alpha = a + bi, \beta = c + di \in \C$ and $u + iv \in V_\C$ be arbitrary.
+
+Note that $\alpha + \beta = (a + c) + (b + d)i$.
+
+\textit{Compute LHS: $(\alpha + \beta)(u + iv)$.}
+\begin{align*}
+    (\alpha + \beta)(u + iv) &= \bigl((a + c) + (b + d)i\bigr)(u + iv) && \text{(scalar addition in } \C\text{)} \\
+    &= \bigl((a + c)u - (b + d)v\bigr) + i\bigl((a + c)v + (b + d)u\bigr) && \text{(definition of scalar mult.)}
+\end{align*}
+
+\textit{Compute RHS: $\alpha(u + iv) + \beta(u + iv)$.}
+\begin{align*}
+    \alpha(u + iv) &= (a + bi)(u + iv) = (au - bv) + i(av + bu) && \text{(definition)} \\
+    \beta(u + iv) &= (c + di)(u + iv) = (cu - dv) + i(cv + du) && \text{(definition)}
+\end{align*}
+
+Adding these:
+\begin{align*}
+    &\alpha(u + iv) + \beta(u + iv) \\
+    &\quad= \bigl((au - bv) + (cu - dv)\bigr) + i\bigl((av + bu) + (cv + du)\bigr) && \text{(addition in } V_\C\text{)} \\
+    &\quad= \bigl((au + cu) - (bv + dv)\bigr) + i\bigl((av + cv) + (bu + du)\bigr) && \text{(rearranging in } V\text{)} \\
+    &\quad= \bigl((a + c)u - (b + d)v\bigr) + i\bigl((a + c)v + (b + d)u\bigr) && \text{(distributivity in } V\text{)}
+\end{align*}
+
+\textit{Compare:} LHS $=$ RHS. Hence $(\alpha + \beta)(u + iv) = \alpha(u + iv) + \beta(u + iv)$. $\checkmark$
 
 \medskip
 \textbf{Conclusion:}

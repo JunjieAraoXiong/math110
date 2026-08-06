@@ -1,0 +1,727 @@
+%==============================================================================
+% MATH 110 - Section 2C Notes: Dimension
+% Linear Algebra Done Right, 4th ed. - Sheldon Axler
+%==============================================================================
+
+\documentclass[10pt, twocolumn]{article}
+\usepackage[margin=0.75in, columnsep=0.3in]{geometry}
+
+%------------------------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, cd, shapes.geometric}
+\usepackage{graphicx}
+
+% TikZ style definitions for consistent diagrams
+\tikzset{
+    vector/.style={->, >=Stealth, thick},
+    axis/.style={->, thin},
+    point/.style={fill, circle, inner sep=1.5pt}
+}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{result}{
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=3pt, parsep=1pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Section 2C}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{property}{Property}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+% Number fields
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% Matrix/space operations
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Deg}{deg}
+
+% Polynomial space
+\newcommand{\Poly}{\mathcal{P}}
+
+% Inner products and norms
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\| #1 \|}
+\newcommand{\proj}{\operatorname{proj}}
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Section 2C: Dimension} \\[0.5em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+\section{Big Picture}
+%==============================================================================
+
+Every finite-dimensional vector space has a basis (2.31), and every basis is a list of vectors. A natural question: \textbf{how many vectors are in a basis?} The answer turns out to be the same no matter which basis you pick. That common number is the \textbf{dimension} of the space --- the single number that measures ``how big'' a vector space is.
+
+%==============================================================================
+\section{Basis Length Is Invariant}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.34 Theorem: Basis Length Does Not Depend on Choice of Basis}
+
+Any two bases of a finite-dimensional vector space have the same length.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Let $B_1$ and $B_2$ be two bases of $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} $B_1$ is linearly independent and $B_2$ spans $V$. By Theorem 2.22 (length of independent list $\le$ length of spanning list):
+\[
+    \text{length}(B_1) \le \text{length}(B_2).
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Now swap roles: $B_2$ is linearly independent and $B_1$ spans $V$. By 2.22 again:
+\[
+    \text{length}(B_2) \le \text{length}(B_1).
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} Combining the two inequalities:
+\[
+    \text{length}(B_1) = \text{length}(B_2).
+\]
+\hfill $\square$
+
+\medskip
+\begin{result}
+\textbf{Newbie takeaway:} The proof uses 2.22 \emph{twice} --- once in each direction. Each basis is simultaneously independent \emph{and} spanning, so each one bounds the other's length.
+\end{result}
+
+%==============================================================================
+\section{Definition of Dimension}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.35 Definition: Dimension}
+
+The \textbf{dimension} of a finite-dimensional vector space $V$ is the length of any basis of $V$.
+
+Notation: $\dim V$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Plain-English meaning:} Dimension counts the number of ``independent directions'' in the space. It is well-defined because of 2.34 --- every basis gives the same count.
+\end{result}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{2.36 Examples: Dimensions}
+
+\begin{enumerate}[label=(\alph*)]
+    \item $\dim \F^n = n$.
+
+    \smallskip
+    \textbf{\textcolor{blue}{Why:}} The standard basis $e_1, \ldots, e_n$ has $n$ vectors.
+
+    \medskip
+    \item $\dim \Poly_m(\F) = m + 1$.
+
+    \smallskip
+    \textbf{\textcolor{blue}{Why:}} The standard basis $1, z, z^2, \ldots, z^m$ has $m + 1$ vectors.
+
+    \medskip
+    \item If $U = \{(x,x,y,y) \in \F^4 : x,y \in \F\}$, then $\dim U = 2$.
+
+    \smallskip
+    \textbf{\textcolor{blue}{Why:}} $(x,x,y,y) = x(1,1,0,0) + y(0,0,1,1)$. The list $(1,1,0,0),\,(0,0,1,1)$ is a basis of $U$ (independent and spans), so $\dim U = 2$.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Dimension of a Subspace}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.37 Theorem: Dimension of a Subspace}
+
+If $V$ is finite-dimensional and $U$ is a subspace of $V$, then
+\[
+    \dim U \le \dim V.
+\]
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} By 2.25, $U$ is finite-dimensional, so $U$ has a basis. Call it $u_1, \ldots, u_m$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} This basis is a linearly independent list in $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} Any basis of $V$ is a spanning list of $V$, with length $\dim V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} By 2.22, the length of the independent list $\le$ the length of the spanning list:
+\[
+    m \le \dim V.
+\]
+Since $m = \dim U$, we get $\dim U \le \dim V$. \hfill $\square$
+
+\medskip
+\begin{result}
+\textbf{Newbie takeaway:} A subspace cannot be ``bigger'' than the ambient space. A 2-dimensional subspace can live inside $\F^3$, but a 4-dimensional subspace cannot.
+\end{result}
+
+%==============================================================================
+\section{Independent List of Right Length Is a Basis}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.38 Theorem: Linearly Independent List of Length $\dim V$ Is a Basis}
+
+Suppose $V$ is finite-dimensional. Then every linearly independent list of vectors in $V$ with length $\dim V$ is a basis of $V$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Let $v_1, \ldots, v_n$ be linearly independent in $V$ with $n = \dim V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} By 2.32, this list can be extended to a basis of $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} That basis has length $\dim V = n$ (by 2.34).
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} But the list already has length $n$, so no vectors were added. The original list is already a basis. \hfill $\square$
+
+\medskip
+\begin{result}
+\textbf{Newbie takeaway:} If you have an independent list and its length equals $\dim V$, you can skip checking spanning --- it automatically spans!
+\end{result}
+
+\medskip
+\begin{tcolorbox}
+\textbf{2.39 Corollary: Subspace of Full Dimension Equals the Whole Space}
+
+Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$ with $\dim U = \dim V$. Then $U = V$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Let $u_1, \ldots, u_n$ be a basis of $U$, so $n = \dim U = \dim V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} This list is linearly independent in $V$ and has length $\dim V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} By 2.38, it is a basis of $V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} So $V = \spn(u_1, \ldots, u_n) = U$. \hfill $\square$
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{2.40 Example: Showing a Subspace Equals $\Poly_2(\R)$}
+
+Let $U = \spn(1 + z, z + z^2, 1 + z^2)$. Claim: $U = \Poly_2(\R)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} $U$ is a subspace of $\Poly_2(\R)$, and $\dim \Poly_2(\R) = 3$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} By 2.39, it suffices to show $\dim U = 3$, i.e., $1 + z,\; z + z^2,\; 1 + z^2$ is linearly independent.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Check independence):}} Suppose
+\[
+    a(1 + z) + b(z + z^2) + c(1 + z^2) = 0.
+\]
+Expanding:
+\begin{align*}
+    (a + c) + (a + b)z + (b + c)z^2 &= 0.
+\end{align*}
+So $a + c = 0$, $a + b = 0$, and $b + c = 0$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} From $a + c = 0$: $c = -a$. From $a + b = 0$: $b = -a$. Substitute into $b + c = 0$: $-a + (-a) = -2a = 0$, so $a = 0$. Then $b = c = 0$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}} The list is independent with length $3 = \dim \Poly_2(\R)$, so by 2.38 it is a basis. Hence $U = \Poly_2(\R)$.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Spanning List of Right Length Is a Basis}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.42 Theorem: Spanning List of Length $\dim V$ Is a Basis}
+
+Suppose $V$ is finite-dimensional. Then every spanning list of vectors in $V$ with length $\dim V$ is a basis of $V$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Let $v_1, \ldots, v_n$ span $V$ with $n = \dim V$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} By 2.30, this spanning list can be reduced to a basis of $V$ by deleting vectors.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} That basis has length $\dim V = n$ (by 2.34).
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} But the original list has length $n$, so no vectors were deleted. The original list is already a basis. \hfill $\square$
+
+\medskip
+\begin{result}
+\textbf{The right-length shortcut:} When the list has length $= \dim V$, all three properties become equivalent:
+
+\smallskip
+\centerline{linearly independent $\iff$ spans $V$ $\iff$ basis of $V$.}
+
+\smallskip
+So you only need to check \emph{one} of the two basis conditions!
+\end{result}
+
+%==============================================================================
+\section{Polynomial Subspace Example}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{2.41 Example: A Subspace of $\Poly_4(\F)$}
+
+Let $U = \{p \in \Poly_4(\F) : p(6) = 0\}$.
+
+Claim: $\dim U = 4$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Understand the subspace):}} $U$ consists of all polynomials of degree $\le 4$ that vanish at $z = 6$. By the factor theorem, $p(6) = 0$ iff $(z - 6)$ divides $p$. So
+\[
+    p(z) = (z - 6)\,q(z)
+\]
+where $q \in \Poly_3(\F)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Find a spanning list):}} Every $p \in U$ can be written as
+\[
+    p(z) = (z - 6)(a_0 + a_1 z + a_2 z^2 + a_3 z^3).
+\]
+So $U = \spn\bigl((z-6),\, z(z-6),\, z^2(z-6),\, z^3(z-6)\bigr)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Check independence):}} Suppose
+\[
+    a_0(z-6) + a_1 z(z-6) + a_2 z^2(z-6) + a_3 z^3(z-6) = 0.
+\]
+Factor out $(z - 6)$:
+\[
+    (z - 6)(a_0 + a_1 z + a_2 z^2 + a_3 z^3) = 0.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4:}} Since $(z - 6)$ is not the zero polynomial, the other factor must be zero (as a polynomial). So $a_0 = a_1 = a_2 = a_3 = 0$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5 (Conclude):}} We have an independent spanning list of length 4. This is a basis, so $\dim U = 4$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Pattern:} One linear constraint (like $p(6) = 0$) on $\Poly_m(\F)$ typically drops the dimension by exactly 1: $\dim U = m + 1 - 1 = m$.
+\end{result}
+
+%==============================================================================
+\section{Dimension of a Sum}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{2.43 Theorem: Dimension of a Sum}
+
+If $V_1$ and $V_2$ are subspaces of a finite-dimensional vector space, then
+\[
+    \dim(V_1 + V_2) = \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2).
+\]
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Set up bases):}} Let $u_1, \ldots, u_p$ be a basis of $V_1 \cap V_2$, so $p = \dim(V_1 \cap V_2)$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Extend to $V_1$):}} Since $V_1 \cap V_2 \subseteq V_1$, extend this basis to a basis of $V_1$:
+\[
+    u_1, \ldots, u_p, v_1, \ldots, v_m.
+\]
+So $\dim V_1 = p + m$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Extend to $V_2$):}} Similarly, extend the basis of $V_1 \cap V_2$ to a basis of $V_2$:
+\[
+    u_1, \ldots, u_p, w_1, \ldots, w_k.
+\]
+So $\dim V_2 = p + k$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4 (Claim):}} The list
+\[
+    u_1, \ldots, u_p, v_1, \ldots, v_m, w_1, \ldots, w_k
+\]
+is a basis of $V_1 + V_2$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5 (Spanning):}} Any vector in $V_1 + V_2$ is $x + y$ with $x \in V_1$, $y \in V_2$. Write $x$ using the $V_1$-basis and $y$ using the $V_2$-basis:
+\begin{align*}
+    x &= a_1 u_1 + \cdots + a_p u_p + b_1 v_1 + \cdots + b_m v_m, \\
+    y &= c_1 u_1 + \cdots + c_p u_p + d_1 w_1 + \cdots + d_k w_k.
+\end{align*}
+Adding gives $x + y$ as a linear combination of $u$'s, $v$'s, and $w$'s. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 6 (Independence):}} Suppose
+\begin{align*}
+    &a_1 u_1 + \cdots + a_p u_p \\
+    &\quad + b_1 v_1 + \cdots + b_m v_m \\
+    &\quad + d_1 w_1 + \cdots + d_k w_k = 0.
+\end{align*}
+Rearrange:
+\begin{align*}
+    d_1 w_1 + \cdots + d_k w_k &= -a_1 u_1 - \cdots - a_p u_p \\
+    &\quad - b_1 v_1 - \cdots - b_m v_m.
+\end{align*}
+The left side is in $V_2$. The right side is in $V_1$. So both sides are in $V_1 \cap V_2$.
+
+Hence $d_1 w_1 + \cdots + d_k w_k \in V_1 \cap V_2 = \spn(u_1, \ldots, u_p)$, so
+\[
+    d_1 w_1 + \cdots + d_k w_k = e_1 u_1 + \cdots + e_p u_p
+\]
+for some scalars $e_i$. Rearranging:
+\[
+    e_1 u_1 + \cdots + e_p u_p - d_1 w_1 - \cdots - d_k w_k = 0.
+\]
+Since $u_1, \ldots, u_p, w_1, \ldots, w_k$ is a basis of $V_2$ (hence independent), all $e_i = 0$ and all $d_j = 0$.
+
+Now the original equation reduces to
+\[
+    a_1 u_1 + \cdots + a_p u_p + b_1 v_1 + \cdots + b_m v_m = 0.
+\]
+Since $u_1, \ldots, u_p, v_1, \ldots, v_m$ is a basis of $V_1$ (hence independent), all $a_i = 0$ and all $b_j = 0$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}} The combined list is a basis of $V_1 + V_2$ with length $p + m + k$. So
+\begin{align*}
+    \dim(V_1 + V_2) &= p + m + k \\
+    &= (p + m) + (p + k) - p \\
+    &= \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2).
+\end{align*}
+\hfill $\square$
+
+\medskip
+\begin{result}
+\textbf{Sets analogy:} This formula is the vector-space version of the counting principle for sets:
+
+\smallskip
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Finite sets} & \textbf{Vector spaces} \\
+\midrule
+$|A \cup B|$ & $\dim(V_1 + V_2)$ \\
+$|A| + |B|$ & $\dim V_1 + \dim V_2$ \\
+$|A \cap B|$ & $\dim(V_1 \cap V_2)$ \\
+\multicolumn{2}{@{}l@{}}{$|A \cup B| = |A|+|B|-|A \cap B|$} \\
+\multicolumn{2}{@{}l@{}}{$\dim(V_1\!+\!V_2) = \dim V_1\!+\!\dim V_2\!-\!\dim(V_1 \cap V_2)$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+Union $\leftrightarrow$ sum, intersection $\leftrightarrow$ intersection, cardinality $\leftrightarrow$ dimension.
+\end{result}
+
+%==============================================================================
+\newpage
+\section{Idea Map: How the Concepts Connect}
+%==============================================================================
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={align=center, font=\scriptsize},
+    concept/.style={rectangle, draw, rounded corners=3pt,
+        inner sep=3pt, font=\scriptsize\bfseries,
+        minimum width=1.4cm},
+    arrow/.style={->, >=Stealth, thick},
+    label/.style={font=\tiny, midway, fill=white,
+        inner sep=1pt}
+]
+% Row 1: top
+\node[concept] (basis) at (0,0) {Basis length\\(2.34)};
+
+% Row 2
+\node[concept] (dim) at (0,-1.2) {$\dim V$\\(2.35)};
+
+% Row 3: three children
+\node[concept] (sub) at (-1.4,-2.6) {$\dim U \!\le\! \dim V$\\(2.37)};
+\node[concept] (short) at (0,-2.6) {Right-length\\shortcuts};
+\node[concept] (sum) at (1.4,-2.6) {Sum formula\\(2.43)};
+
+% Row 4: two children of shortcuts
+\node[concept] (indep) at (-0.6,-4.0) {Indep.\ $\!\to\!$ basis\\(2.38)};
+\node[concept] (span) at (0.8,-4.0) {Span $\!\to\!$ basis\\(2.42)};
+
+% Arrows
+\draw[arrow] (basis) -- node[label, right] {well-defined} (dim);
+\draw[arrow] (dim) -- (sub);
+\draw[arrow] (dim) -- (short);
+\draw[arrow] (dim) -- (sum);
+\draw[arrow] (short) -- (indep);
+\draw[arrow] (short) -- (span);
+\end{tikzpicture}
+\end{center}
+
+\begin{result}
+\textbf{Reading the map:} Theorem 2.34 makes dimension well-defined. Then dimension gives size bounds for subspaces (2.37), half-check shortcuts (2.38, 2.42), and the sum formula (2.43).
+\end{result}
+
+%==============================================================================
+\section{Quick Test Guide}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{How do I\ldots}
+
+\smallskip
+\textbf{Prove a list is a basis quickly?}\\
+If the list has length $= \dim V$, check \emph{only} independence (2.38) or \emph{only} spanning (2.42).
+
+\smallskip
+\textbf{Prove $U = V$ for a subspace $U$?}\\
+Show $\dim U = \dim V$ and apply 2.39.
+
+\smallskip
+\textbf{Compute $\dim(V_1 + V_2)$?}\\
+Find $\dim V_1$, $\dim V_2$, and $\dim(V_1 \cap V_2)$, then use the formula (2.43).
+
+\smallskip
+\textbf{Find $\dim U$ for $U = \{x \in V : \text{condition}\}$?}\\
+Find a basis of $U$ explicitly and count its vectors.
+
+\smallskip
+\textbf{Use the right-length shortcut?}\\
+Once you know $\dim V$, a list of that length needs only \emph{one} check: independent $\iff$ spans $\iff$ basis.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Common Mistakes}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=red!60!black, colback=red!3]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Forgetting to verify finite-dimensionality.} Theorems 2.38 and 2.42 require $V$ to be finite-dimensional. They do not apply to $\Poly(\F)$.
+
+    \item \textbf{Confusing $\dim V = n$ with ``$V = \F^n$''.} Many different spaces have the same dimension. $\dim \Poly_2(\R) = 3 = \dim \R^3$, but $\Poly_2(\R) \neq \R^3$.
+
+    \item \textbf{Writing $\dim V = 0$ when $V = \{0\}$.} This is actually \emph{correct} --- the empty list is a basis of $\{0\}$, and it has length 0. The mistake is forgetting this edge case.
+
+    \item \textbf{Using 2.38/2.42 with the wrong length.} The shortcut only works when the list has \emph{exactly} $\dim V$ vectors. A list of 2 independent vectors in $\R^3$ is not a basis.
+
+    \item \textbf{Forgetting the overlap term in 2.43.} The dimension of a sum is \emph{not} $\dim V_1 + \dim V_2$. You must subtract $\dim(V_1 \cap V_2)$.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Memory Tricks}
+%==============================================================================
+
+\begin{tcolorbox}[colback=blue!3, colframe=blue!40!black]
+\begin{itemize}
+    \item \textbf{2.34} = ``all roads lead to the same number'' (every basis has the same length).
+    \item \textbf{Dimension} = the number of ``independent directions'' in the space.
+    \item \textbf{2.37} = ``a room inside a house can't be bigger than the house'' ($\dim U \le \dim V$).
+    \item \textbf{2.38/2.42} = ``right length $+$ one check $=$ basis.'' Half the work, full result.
+    \item \textbf{2.39} = ``a room as big as the house \emph{is} the house'' ($\dim U = \dim V \Rightarrow U = V$).
+    \item \textbf{2.43} = ``inclusion--exclusion for vector spaces'' (just like $|A \cup B| = |A| + |B| - |A \cap B|$).
+\end{itemize}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Comparison Table}
+%==============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{1.9cm}p{2.3cm}p{2.6cm}@{}}
+\toprule
+\textbf{Result} & \textbf{What it says} & \textbf{When to use} \\
+\midrule
+2.34 & All bases have equal length & Define dimension \\
+2.37 & $\dim U \le \dim V$ & Bound subspace size \\
+2.38 & Indep.\ + right length $\to$ basis & Skip spanning check \\
+2.39 & $\dim U = \dim V \Rightarrow U = V$ & Prove equality of spaces \\
+2.42 & Spans + right length $\to$ basis & Skip indep.\ check \\
+2.43 & $\dim$ sum formula & Compute $\dim(V_1 + V_2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==============================================================================
+\newpage
+\section*{Key Results Summary}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{Definitions:}
+\begin{itemize}
+    \item \textbf{Dimension} (2.35): the length of any basis of $V$
+\end{itemize}
+
+\smallskip
+\textbf{Key Theorems:}
+\begin{itemize}
+    \item (2.34) Any two bases of a finite-dim.\ space have the same length
+    \item (2.37) $U \subseteq V \Rightarrow \dim U \le \dim V$
+    \item (2.38) Independent list of length $\dim V$ is a basis
+    \item (2.39) $\dim U = \dim V$ and $U \subseteq V \Rightarrow U = V$
+    \item (2.42) Spanning list of length $\dim V$ is a basis
+    \item (2.43) $\dim(V_1 + V_2) = \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2)$
+\end{itemize}
+
+\smallskip
+\textbf{Common Problem Types:}
+\begin{description}[style=nextline, leftmargin=1em, labelindent=0pt]
+    \item[Show a list is a basis (fast)]
+    If length $= \dim V$: check only independence (2.38) or only spanning (2.42).
+
+    \item[Prove two spaces are equal]
+    Show one is a subspace of the other with $\dim U = \dim V$ (2.39).
+
+    \item[Compute $\dim(V_1 + V_2)$]
+    Find $\dim V_1$, $\dim V_2$, $\dim(V_1 \cap V_2)$, then apply 2.43.
+
+    \item[Find $\dim U$ from a constraint]
+    Solve the constraint to find an explicit basis; count its vectors.
+\end{description}
+\end{tcolorbox}
+
+\vfill
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{Key Takeaways}
+\end{center}
+\begin{enumerate}
+    \item \textbf{Basis length is invariant (2.34):} every basis of a space has the same number of vectors
+    \item \textbf{Dimension is well-defined (2.35):} $\dim V$ counts the ``independent directions'' in $V$
+    \item \textbf{Subspaces are smaller (2.37):} $\dim U \le \dim V$ whenever $U \subseteq V$
+    \item \textbf{Right-length shortcut (2.38/2.42):} at the magic length $\dim V$, independent $\iff$ spans $\iff$ basis
+    \item \textbf{Full-dimension means equality (2.39):} $\dim U = \dim V$ forces $U = V$
+    \item \textbf{Sum formula (2.43):} dimension of a sum follows inclusion--exclusion, just like finite sets
+\end{enumerate}
+
+\subsection*{Relevant Exercises}
+Practice these problems from LADR to reinforce the material:
+\begin{itemize}
+    \item Section 2C: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+\end{itemize}
+
+\end{document}

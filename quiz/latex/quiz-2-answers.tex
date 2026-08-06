@@ -1,0 +1,213 @@
+%==============================================================================
+% QUIZ 2 ANSWERS
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% Solution box
+\newtcolorbox{solutionbox}{
+    breakable,
+    boxrule=0.5pt,
+    colback=black!3,
+    colframe=black!40,
+    arc=0pt,
+    boxsep=4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+% Light highlight for key results (no heavy border)
+\newtcolorbox{result}{
+    breakable,
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Quiz 2 Answers}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Quiz 2: Linear Algebra} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Consider $\C$ as a vector space over itself. Give an example of a map $T : \C \to \C$ such that $T(x + y) = T(x) + T(y)$ for all $x, y \in \C$ but $T$ is \emph{not} a linear map.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.} Define $T \colon \C \to \C$ by $T(z) = \bar{z}$.
+
+\smallskip
+\noindent\textit{Step 1 (Additivity):} $\forall\, x, y \in \C$:
+\[
+    T(x + y) = \overline{x + y} = \bar{x} + \bar{y} = T(x) + T(y). \hfill \checkmark
+\]
+
+\smallskip
+\noindent\textit{Step 2 (Not $\C$-linear):} Take $\lambda = i$, $z = 1$:
+\[
+    T(\lambda z) = T(i) = \overline{i} = -i, \qquad \lambda\, T(z) = i \cdot \overline{1} = i.
+\]
+$T(\lambda z) = -i \neq i = \lambda\, T(z) \implies T$ is not $\C$-homogeneous, hence not linear. \hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{Answer:} $T(z) = \bar{z}$.
+}}
+\end{center}
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a vector space over $\R$ and $T : V \to V$ a linear map. Suppose that $v_1, \ldots, v_n$ is a list of vectors in $V$ such that $T(v_1), \ldots, T(v_n)$ is a basis of $V$. Prove that $v_1, \ldots, v_n$ is also a basis of $V$ and $T$ is invertible.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.} $T(v_1), \ldots, T(v_n)$ is a basis of $V$ $\implies$ $\dim V = n$.
+
+\bigskip
+\noindent\textbf{Part I: $v_1, \ldots, v_n$ is a basis of $V$.}
+
+\smallskip
+\noindent\textit{Step 1 (Linear independence):} Suppose $a_1 v_1 + \cdots + a_n v_n = 0$. Apply $T$:
+\[
+    a_1\, T(v_1) + \cdots + a_n\, T(v_n) = 0.
+\]
+$T(v_1), \ldots, T(v_n)$ linearly independent (basis) $\implies$ $a_1 = \cdots = a_n = 0$. \hfill $\checkmark$
+
+\smallskip
+\noindent\textit{Step 2 (Basis):} $v_1, \ldots, v_n$ is LI of length $n = \dim V$ $\implies$ basis of $V$. \hfill $\square$
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent\textbf{Part II: $T$ is invertible.}
+
+\smallskip
+\noindent\textit{Step 3 (Surjective):} Let $w \in V$. Since $T(v_1), \ldots, T(v_n)$ spans $V$:
+\[
+    w = \sum_{i=1}^{n} b_i\, T(v_i) = T\!\Bigl(\sum_{i=1}^{n} b_i\, v_i\Bigr) \in \range T.
+\]
+$\implies$ $\range T = V$. \hfill $\checkmark$
+
+\smallskip
+\noindent\textit{Step 4 (Injective):} Suppose $T(v) = 0$. Write $v = \sum c_i v_i$ (basis from Part I):
+\[
+    \sum_{i=1}^{n} c_i\, T(v_i) = 0 \implies c_1 = \cdots = c_n = 0 \implies v = 0.
+\]
+$\implies$ $\nullsp T = \{0\}$. \hfill $\checkmark$
+
+\smallskip
+\noindent\textit{Step 5 (Invertible):} $T$ surjective $+$ injective $\implies$ $T$ bijective $\implies$ $T$ invertible. \hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\centering
+\textbf{Conclusion:} $v_1, \ldots, v_n$ is a basis of $V$, and $T$ is invertible.
+}}
+\end{center}
+\end{solutionbox}
+
+%==============================================================================
+
+\vfill
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Quiz 2 Answers}
+\end{center}
+
+\end{document}

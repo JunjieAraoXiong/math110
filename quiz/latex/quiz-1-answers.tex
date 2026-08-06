@@ -1,0 +1,308 @@
+%==============================================================================
+% QUIZ 1 ANSWERS
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% Solution box
+\newtcolorbox{solutionbox}{
+    breakable,
+    boxrule=0.5pt,
+    colback=black!3,
+    colframe=black!40,
+    arc=0pt,
+    boxsep=4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Quiz 1 Answers}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Quiz 1: Linear Algebra} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Let $\mathcal{P}_3(\R)$ be the vector space of real polynomials $p(z)$ in variable $z$ of degree at most 3, and let
+\[
+    U = \{p(z) \in \mathcal{P}_3(\R) : p(2) = 0\}.
+\]
+Give a list of vectors in $U$ that spans $U$ but is \emph{not} a basis of $U$. Justify your answer.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution:}
+
+\smallskip
+\noindent\textit{Step 1: Characterize the polynomials in $U$.}
+
+\smallskip
+Let $p(z) \in U$. By definition, $p(2) = 0$. By the \textbf{Factor Theorem},
+\[
+    p(2) = 0 \quad\Longleftrightarrow\quad p(z) = (z-2)\,q(z) \text{ for some polynomial } q(z).
+\]
+Since $\deg p \le 3$ and $\deg(z-2) = 1$, we have $\deg q \le 2$, so
+\[
+    q(z) = c_0 + c_1 z + c_2 z^2 \quad (c_0, c_1, c_2 \in \R).
+\]
+
+\smallskip
+\noindent\textit{Step 2: Identify a spanning set for $U$.}
+
+\smallskip
+Distributing $(z-2)$ across $q(z)$:
+\[
+    p(z) = c_0\underbrace{(z-2)}_{p_1} + c_1\underbrace{z(z-2)}_{p_2} + c_2\underbrace{z^2(z-2)}_{p_3}.
+\]
+Hence every $p \in U$ is a linear combination of $\{p_1, p_2, p_3\}$, so this set spans $U$.
+
+\smallskip
+\noindent\textit{Step 3: Construct a spanning set that is \underline{not} a basis.}
+
+\smallskip
+Define $p_4(z) = (z+1)(z-2)$ and consider the list
+\[
+    S = \bigl\{\, z-2,\;\; z(z-2),\;\; z^2(z-2),\;\; (z+1)(z-2) \,\bigr\}.
+\]
+
+\smallskip
+\noindent\textit{Step 4: Verify that every element of $S$ belongs to $U$.}
+
+\smallskip
+Each polynomial in $S$ has $(z-2)$ as a factor, so evaluating at $z = 2$ gives zero:
+\begin{align*}
+    p_1(2) &= (2) - 2 = 0 & p_3(2) &= (2)^2 \cdot (2-2) = 0 \\
+    p_2(2) &= (2) \cdot (2-2) = 0 & p_4(2) &= (2+1) \cdot (2-2) = 0
+\end{align*}
+Therefore $p_1, p_2, p_3, p_4 \in U$, which means $S \subseteq U$.
+
+\smallskip
+\noindent\textit{Step 5: Show that $S$ spans $U$.}
+
+\smallskip
+From Step 2, every $p \in U$ can be written as $p = c_0 p_1 + c_1 p_2 + c_2 p_3$ for some $c_0, c_1, c_2 \in \R$. Since $p_1, p_2, p_3$ are all elements of $S$, this linear combination uses only vectors from $S$. Hence $S$ spans $U$.
+
+\smallskip
+\noindent\textit{Step 6: Show $S$ is linearly dependent.}
+
+\smallskip
+Expanding $p_4$:
+\[
+    (z+1)(z-2) = z(z-2) + (z-2) = p_2(z) + p_1(z).
+\]
+Thus $p_4 - p_2 - p_1 = 0$, a nontrivial relation. Hence $S$ is \textbf{not} a basis.
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{Answer:} $\displaystyle S = \bigl\{\, z-2,\;\; z(z-2),\;\; z^2(z-2),\;\; (z+1)(z-2) \,\bigr\}$
+}}
+\end{center}
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $v_1, \ldots, v_n$ be a list of vectors in a vector space $V$. Define another list $u_1, \ldots, u_n$ of vectors in $V$ by the formulas
+\[
+    u_i = v_i - v_{i+1}, \quad i = 1, 2, \ldots, n-1; \qquad u_n = v_n.
+\]
+Prove that the list $v_1, \ldots, v_n$ is linearly independent if and only if the list $u_1, \ldots, u_n$ is linearly independent.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution:}
+
+\smallskip
+We prove both directions of the biconditional.
+
+\bigskip
+\noindent\textbf{($\Rightarrow$)} \textbf{Assume $v_1, \ldots, v_n$ are linearly independent.}
+
+\smallskip
+\textit{Goal:} Show $u_1, \ldots, u_n$ are linearly independent.
+
+\smallskip
+\textit{Strategy:} Start with a linear combination of the $u$'s equal to zero, rewrite in terms of $v$'s, then use linear independence of the $v$'s.
+
+\smallskip
+\noindent\textit{Step 1:} Suppose $c_1 u_1 + c_2 u_2 + \cdots + c_n u_n = 0$.
+
+\smallskip
+\noindent\textit{Step 2:} Substitute the definitions $u_i = v_i - v_{i+1}$ (for $i < n$) and $u_n = v_n$:
+\[
+    c_1(v_1 - v_2) + c_2(v_2 - v_3) + \cdots + c_{n-1}(v_{n-1} - v_n) + c_n v_n = 0.
+\]
+
+\noindent\textit{Step 3:} Expand and collect coefficients of each $v_k$:
+\begin{align*}
+    &\quad c_1 v_1 - c_1 v_2 + c_2 v_2 - c_2 v_3 + \cdots + c_{n-1}v_{n-1} - c_{n-1}v_n + c_n v_n = 0 \\[4pt]
+    &\Rightarrow\quad c_1 v_1 + (c_2 - c_1)v_2 + (c_3 - c_2)v_3 + \cdots + (c_n - c_{n-1})v_n = 0.
+\end{align*}
+
+\noindent\textit{Step 4:} Since $v_1, \ldots, v_n$ are linearly independent, every coefficient must equal zero:
+\[
+    c_1 = 0, \qquad c_2 - c_1 = 0, \qquad c_3 - c_2 = 0, \qquad \ldots, \qquad c_n - c_{n-1} = 0.
+\]
+
+\noindent\textit{Step 5:} Solve the system sequentially:
+\[
+    c_1 = 0 \;\;\Rightarrow\;\; c_2 = c_1 = 0 \;\;\Rightarrow\;\; c_3 = c_2 = 0 \;\;\Rightarrow\;\; \cdots \;\;\Rightarrow\;\; c_n = 0.
+\]
+
+\noindent\textit{Conclusion:} All $c_i = 0$, so $u_1, \ldots, u_n$ are linearly independent. \hfill $\square$
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent\textbf{($\Leftarrow$)} \textbf{Assume $u_1, \ldots, u_n$ are linearly independent.}
+
+\smallskip
+\textit{Goal:} Show $v_1, \ldots, v_n$ are linearly independent.
+
+\smallskip
+\textit{Strategy:} Express each $v_i$ in terms of the $u$'s, then proceed as above.
+
+\smallskip
+\noindent\textit{Step 1:} Derive a formula for $v_i$ in terms of $u_i, u_{i+1}, \ldots, u_n$.
+
+From $u_i = v_i - v_{i+1}$, we get $v_i = u_i + v_{i+1}$. Applying this recursively:
+\begin{align*}
+    v_n &= u_n \\
+    v_{n-1} &= u_{n-1} + v_n = u_{n-1} + u_n \\
+    v_{n-2} &= u_{n-2} + v_{n-1} = u_{n-2} + u_{n-1} + u_n \\
+    &\;\;\vdots \\
+    v_i &= u_i + u_{i+1} + \cdots + u_n
+\end{align*}
+
+\noindent\textit{Step 2:} Suppose $a_1 v_1 + a_2 v_2 + \cdots + a_n v_n = 0$. Substitute the formula from Step 1:
+\begin{align*}
+    0 &= a_1(u_1 + u_2 + \cdots + u_n) \\
+      &\quad + a_2(u_2 + u_3 + \cdots + u_n) \\
+      &\quad + a_3(u_3 + \cdots + u_n) \\
+      &\quad + \cdots + a_n u_n.
+\end{align*}
+
+\noindent\textit{Step 3:} Collect coefficients of each $u_k$. Notice that $u_k$ appears in the terms for $v_1, v_2, \ldots, v_k$:
+\[
+    \text{Coefficient of } u_k = a_1 + a_2 + \cdots + a_k.
+\]
+So the equation becomes:
+\[
+    a_1 u_1 + (a_1 + a_2)u_2 + (a_1 + a_2 + a_3)u_3 + \cdots + (a_1 + \cdots + a_n)u_n = 0.
+\]
+
+\noindent\textit{Step 4:} Since $u_1, \ldots, u_n$ are linearly independent, every coefficient must equal zero:
+\[
+    a_1 = 0, \qquad a_1 + a_2 = 0, \qquad a_1 + a_2 + a_3 = 0, \qquad \ldots, \qquad a_1 + \cdots + a_n = 0.
+\]
+
+\noindent\textit{Step 5:} Solve the system sequentially:
+\[
+    a_1 = 0 \;\;\Rightarrow\;\; a_2 = 0 \;\;\Rightarrow\;\; a_3 = 0 \;\;\Rightarrow\;\; \cdots \;\;\Rightarrow\;\; a_n = 0.
+\]
+
+\noindent\textit{Conclusion:} All $a_i = 0$, so $v_1, \ldots, v_n$ are linearly independent. \hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\centering
+\textbf{Conclusion:} $(v_1, \ldots, v_n)$ is linearly independent $\;\Longleftrightarrow\;$ $(u_1, \ldots, u_n)$ is linearly independent.
+}}
+\end{center}
+\end{solutionbox}
+
+%==============================================================================
+
+\vfill
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Quiz 1 Answers}
+\end{center}
+
+\end{document}

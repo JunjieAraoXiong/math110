@@ -1,0 +1,312 @@
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Suppose that $U$ is a subspace of a finite-dimensional vector space $V$.
+Prove that there is a subspace $W$ of $V$ such that $U \oplus W = V$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} Extend a basis of $U$ to a basis of $V$, and let $W$ be the span of the new vectors.
+
+\medskip
+\noindent\textit{Step 1 (Extend a basis of $U$):}
+Since $V$ is finite-dimensional and $U$ is a subspace, $U$ is also finite-dimensional. Let $\{u_1, \ldots, u_k\}$ be a basis of $U$. By the basis extension theorem, we can extend this to a basis of $V$:
+\[
+    \{u_1, \ldots, u_k, w_1, \ldots, w_m\}.
+\]
+
+\medskip
+\noindent\textit{Step 2 (Define $W$):}
+Let $W = \spn(w_1, \ldots, w_m)$.
+
+\medskip
+\noindent\textit{Step 3 (Show $U + W = V$):}
+Take any $v \in V$. Since $\{u_1, \ldots, u_k, w_1, \ldots, w_m\}$ is a basis of $V$, we can write
+\[
+    v = a_1 u_1 + \cdots + a_k u_k + b_1 w_1 + \cdots + b_m w_m.
+\]
+The first sum is in $U$ and the second is in $W$, so $v \in U + W$. Hence $U + W = V$.
+
+\medskip
+\noindent\textit{Step 4 (Show $U \cap W = \{0\}$):}
+Suppose $v \in U \cap W$. Then
+\[
+    v = a_1 u_1 + \cdots + a_k u_k = b_1 w_1 + \cdots + b_m w_m
+\]
+for some scalars $a_i, b_j$. Rearranging:
+\[
+    a_1 u_1 + \cdots + a_k u_k - b_1 w_1 - \cdots - b_m w_m = 0.
+\]
+Since $\{u_1, \ldots, u_k, w_1, \ldots, w_m\}$ is a basis (hence linearly independent), all coefficients are zero. Therefore $v = 0$.
+
+\medskip
+\noindent\textit{Step 5 (Conclude):}
+Since $U + W = V$ and $U \cap W = \{0\}$, we have $U \oplus W = V$, and $W$ is a subspace of $V$ (as the span of a list of vectors in $V$).
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $T : \Poly_3(\R) \to \Poly_2(\R)$ be the map
+$T(p) = \dfrac{d^2}{dx^2}\,p + \dfrac{d}{dx}\,p$.
+For example $T(x^3 + 2) = 6x + 3x^2$.
+Compute the matrix $\Mat(T)$ with respect to the standard basis of
+$\Poly_3(\R)$ and $\Poly_2(\R)$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Apply $T$ to each standard basis vector of $\Poly_3(\R)$ and express the result as a coordinate vector in the standard basis of $\Poly_2(\R)$.
+
+\medskip
+\noindent\textit{Step 1 (Identify the bases):}
+The standard basis of $\Poly_3(\R)$ is $\{1, x, x^2, x^3\}$ and the standard basis of $\Poly_2(\R)$ is $\{1, x, x^2\}$.
+
+\medskip
+\noindent\textit{Step 2 (Compute $T$ on each basis vector):}
+\begin{align*}
+    T(1)   &= 0 + 0 = 0, \\
+    T(x)   &= 0 + 1 = 1, \\
+    T(x^2) &= 2 + 2x, \\
+    T(x^3) &= 6x + 3x^2.
+\end{align*}
+
+\medskip
+\noindent\textit{Step 3 (Write coordinate vectors):}
+\[
+    [T(1)]   = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}, \quad
+    [T(x)]   = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad
+    [T(x^2)] = \begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}, \quad
+    [T(x^3)] = \begin{pmatrix} 0 \\ 6 \\ 3 \end{pmatrix}.
+\]
+
+\medskip
+\begin{result}
+\textbf{Answer.}
+$\displaystyle
+\Mat(T) =
+\begin{pmatrix}
+0 & 1 & 2 & 0 \\
+0 & 0 & 2 & 6 \\
+0 & 0 & 0 & 3
+\end{pmatrix}.
+$
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+
+\begin{problem}
+Let $V$ be the subspace of $\Poly_2$ of polynomials of degree less than or
+equal to $3$ such that $p'(1) = p(2)$. Construct a basis of $V$ and prove that
+it is indeed a basis.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Write a general polynomial in $\Poly_2$ and impose the constraint $p'(1) = p(2)$ to determine the subspace.
+
+\medskip
+\noindent\textit{Step 1 (Describe all polynomials in $V$):}
+Let $p(x) = a + bx + cx^2$ where $a, b, c \in \R$. Then $p'(x) = b + 2cx$, so
+\[
+    p'(1) = b + 2c \qquad \text{and} \qquad p(2) = a + 2b + 4c.
+\]
+The condition $p'(1) = p(2)$ gives
+\[
+    b + 2c = a + 2b + 4c \implies a = -b - 2c.
+\]
+So every polynomial in $V$ has the form
+\[
+    p(x) = (-b - 2c) + bx + cx^2 = b(x - 1) + c(x^2 - 2).
+\]
+
+\medskip
+\noindent\textit{Step 2 (Propose a basis):}
+From Step~1, $V = \spn(x - 1,\; x^2 - 2)$. We claim $\{x - 1,\; x^2 - 2\}$ is a basis.
+
+\medskip
+\noindent\textit{Step 3 (Spanning):}
+Step~1 shows that every $p \in V$ can be written as $b(x - 1) + c(x^2 - 2)$ for some $b, c \in \R$. Hence $\{x - 1,\; x^2 - 2\}$ spans $V$.
+
+\medskip
+\noindent\textit{Step 4 (Linear independence):}
+Suppose $b(x - 1) + c(x^2 - 2) = 0$ for all $x$. Expanding:
+\[
+    cx^2 + bx + (-b - 2c) = 0.
+\]
+This is the zero polynomial, so matching coefficients: $c = 0$, $b = 0$, and $-b - 2c = 0$. Hence $b = c = 0$, so $\{x - 1,\; x^2 - 2\}$ is linearly independent.
+
+\medskip
+\begin{result}
+\textbf{Answer.} A basis of $V$ is $\{x - 1,\; x^2 - 2\}$. The dimension of $V$ is $2$.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 4
+%==============================================================================
+
+\begin{problem}
+Let $V$ and $W$ be two finite-dimensional vector spaces over a field $\F$.
+Prove that if $V$ and $W$ are isomorphic, then they have the same dimension.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} An isomorphism sends a basis to a basis. Use injectivity for linear independence and surjectivity for spanning.
+
+\medskip
+\noindent\textit{Step 1 (Setup):}
+Since $V \cong W$, there exists an isomorphism $T : V \to W$ (i.e., $T$ is a linear map that is both injective and surjective). Let $\{v_1, \ldots, v_n\}$ be a basis of $V$, so $\dim V = n$.
+
+\medskip
+\noindent\textit{Step 2 (Show $\{T(v_1), \ldots, T(v_n)\}$ spans $W$):}
+Take any $w \in W$. Since $T$ is surjective, there exists $v \in V$ with $T(v) = w$. Write $v = a_1 v_1 + \cdots + a_n v_n$. Then
+\[
+    w = T(v) = a_1 T(v_1) + \cdots + a_n T(v_n).
+\]
+So $\{T(v_1), \ldots, T(v_n)\}$ spans $W$.
+
+\medskip
+\noindent\textit{Step 3 (Show linear independence):}
+Suppose $a_1 T(v_1) + \cdots + a_n T(v_n) = 0$. By linearity, $T(a_1 v_1 + \cdots + a_n v_n) = 0$. Since $T$ is injective and $T(0) = 0$, we get $a_1 v_1 + \cdots + a_n v_n = 0$. Since $\{v_1, \ldots, v_n\}$ is linearly independent, $a_1 = \cdots = a_n = 0$.
+
+\medskip
+\noindent\textit{Step 4 (Conclude):}
+$\{T(v_1), \ldots, T(v_n)\}$ is a basis of $W$ with $n$ vectors, so $\dim W = n = \dim V$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 5
+%==============================================================================
+
+\begin{problem}
+Does there exist a linear map $T : \R^4 \to \R^2$ such that
+\[
+    \nullsp\, T = \{(x, x, x, x) \in \R^4 \mid x \in \R\}?
+\]
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Use the Fundamental Theorem of Linear Maps (rank--nullity theorem) to derive a contradiction.
+
+\medskip
+\noindent\textit{Step 1 (Compute $\dim(\nullsp\, T)$):}
+The proposed null space is $\{(x, x, x, x) : x \in \R\} = \spn\{(1, 1, 1, 1)\}$, which has dimension $1$.
+
+\medskip
+\noindent\textit{Step 2 (Apply the Fundamental Theorem):}
+If such a $T$ existed, by the Fundamental Theorem of Linear Maps:
+\[
+    \dim(\R^4) = \dim(\nullsp\, T) + \dim(\range\, T).
+\]
+Substituting:
+\[
+    4 = 1 + \dim(\range\, T) \implies \dim(\range\, T) = 3.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Derive a contradiction):}
+Since $\range\, T \subseteq \R^2$, we have $\dim(\range\, T) \leq \dim(\R^2) = 2$. But Step~2 requires $\dim(\range\, T) = 3$, which contradicts $3 \leq 2$.
+
+\medskip
+\begin{result}
+\textbf{Answer.} No, such a linear map does not exist. The rank--nullity theorem would require $\dim(\range\, T) = 3$, which is impossible since $\range\, T \subseteq \R^2$.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 6
+%==============================================================================
+
+\begin{problem}
+Prove that the intersection of subspaces is a subspace. What about union?
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Verify the three subspace conditions for the intersection. Then show the union is \emph{not} a subspace in general by giving a counterexample.
+
+\bigskip
+\noindent\textbf{Part 1: Intersection of subspaces is a subspace.}
+
+\medskip
+Let $U_1$ and $U_2$ be subspaces of a vector space $V$ over $\F$. We verify the three subspace conditions for $U_1 \cap U_2$.
+
+\medskip
+\noindent\textit{Step 1 (Additive identity):}
+Since $U_1$ and $U_2$ are subspaces, $0 \in U_1$ and $0 \in U_2$. Therefore $0 \in U_1 \cap U_2$.
+
+\medskip
+\noindent\textit{Step 2 (Closed under addition):}
+Let $u, w \in U_1 \cap U_2$. Then $u, w \in U_1$, so $u + w \in U_1$ (since $U_1$ is a subspace). Similarly $u, w \in U_2$, so $u + w \in U_2$. Hence $u + w \in U_1 \cap U_2$.
+
+\medskip
+\noindent\textit{Step 3 (Closed under scalar multiplication):}
+Let $a \in \F$ and $u \in U_1 \cap U_2$. Then $u \in U_1$ implies $au \in U_1$, and $u \in U_2$ implies $au \in U_2$. So $au \in U_1 \cap U_2$.
+
+\medskip
+All three conditions hold, so $U_1 \cap U_2$ is a subspace of $V$. \hfill $\checkmark$
+
+\bigskip
+\noindent\textbf{Part 2: Union of subspaces is \emph{not} a subspace in general.}
+
+\medskip
+\noindent\textit{Counterexample:} In $\R^2$, let
+\[
+    U_1 = \{(x, 0) : x \in \R\} \quad (\text{the $x$-axis}), \qquad
+    U_2 = \{(0, y) : y \in \R\} \quad (\text{the $y$-axis}).
+\]
+Both $U_1$ and $U_2$ are subspaces of $\R^2$. However, $U_1 \cup U_2$ is not a subspace because it is not closed under addition:
+\[
+    (1, 0) \in U_1 \subseteq U_1 \cup U_2, \qquad (0, 1) \in U_2 \subseteq U_1 \cup U_2,
+\]
+but
+\[
+    (1, 0) + (0, 1) = (1, 1) \notin U_1 \cup U_2,
+\]
+since $(1, 1)$ is neither on the $x$-axis nor the $y$-axis.
+
+\hfill $\square$
+\end{solutionbox}

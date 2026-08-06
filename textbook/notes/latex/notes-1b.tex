@@ -150,9 +150,13 @@ In Section 1A, we defined addition and scalar multiplication on $\F^n$. Now we a
 \end{itemize}
 \end{tcolorbox}
 
-\textbf{Key point:} Addition takes two elements of $V$ and produces an element of $V$. Scalar multiplication takes a scalar from $\F$ and an element of $V$, producing an element of $V$. These are \textit{functions}: every input has exactly one output.
+\textbf{\textcolor{blue}{Key point:}} Addition takes two elements of $V$ and produces an element of $V$. Scalar multiplication takes a scalar from $\F$ and an element of $V$, producing an element of $V$. These are \textit{functions}: every input has exactly one output.
 
-\textbf{Notation:} We will also use juxtaposition for scalar multiplication: $\lambda v$ means the same as $\lambda \cdot v$.
+\begin{result}
+\textbf{Where is ``closure''?} Some texts list closure under addition and closure under scalar multiplication as separate axioms (giving 10 axioms total). Here, closure is \emph{built into the definition of the operations}: addition is a function $V \times V \to V$ and scalar multiplication is a function $\F \times V \to V$, so their outputs are elements of $V$ by definition. The two formulations are equivalent.
+\end{result}
+
+\textbf{\textcolor{blue}{Notation:}} We will also use juxtaposition for scalar multiplication: $\lambda v$ means the same as $\lambda \cdot v$.
 
 %==============================================================================
 \section{Definition of Vector Space}
@@ -197,10 +201,29 @@ for all $a, b \in \F$ and all $u, v \in V$
 \begin{tcolorbox}
 \textbf{1.21 Definition: Vector, Point}
 
-Elements of a vector space are called \textbf{vectors} or \textbf{points}.
+Elements of a vector space are called \textbf{vectors}. In geometric coordinate spaces like $\F^n$, they can also be thought of as \textbf{points}.
 \end{tcolorbox}
 
-\textbf{Terminology:} The elements of $\F$ are called \textbf{scalars}. The word ``scalar'' is used because elements of $\F$ scale vectors via scalar multiplication.
+\begin{result}
+\textbf{Why ``Vector'' = ``Point''?}
+
+In a vector space, these terms are interchangeable; they name the \emph{same object} from different perspectives:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{Vector:} emphasizes direction and magnitude
+    \item \textbf{Point:} emphasizes location
+\end{itemize}
+
+\textbf{\textcolor{blue}{Why the identification works:}} Once an origin is fixed, every point determines a unique vector (from origin to that point), and every vector determines a unique point (its tip):
+\[
+    \text{point } (x_1, \ldots, x_n) \;\longleftrightarrow\; \text{vector } (x_1, \ldots, x_n)
+\]
+
+\textbf{\textcolor{blue}{Caveat:}} This equivalence holds \emph{only} in vector spaces. In affine geometry (where no origin is distinguished), points and vectors remain distinct: you can subtract points to get a vector, but you cannot add two points.
+
+\textbf{\textcolor{blue}{Practical rule:}} Use whichever term aids your intuition: ``the point lies in the subspace'' and ``the vector lies in the subspace'' mean exactly the same thing.
+\end{result}
+
+\textbf{\textcolor{blue}{Terminology:}} The elements of $\F$ are called \textbf{scalars}. The word ``scalar'' is used because elements of $\F$ scale vectors via scalar multiplication.
 
 \begin{tcolorbox}
 \textbf{1.22 Definition: Real Vector Space, Complex Vector Space}
@@ -211,7 +234,7 @@ Elements of a vector space are called \textbf{vectors} or \textbf{points}.
 \end{itemize}
 \end{tcolorbox}
 
-\textbf{Note:} The simplest vector space is $\{0\}$, which contains only the additive identity.
+\textbf{\textcolor{blue}{Note:}} The simplest vector space is $\{0\}$, which contains only the additive identity.
 
 \begin{result}
 \textbf{Mnemonic for the 8 axioms:} ``CAAIMD$^2$''
@@ -232,7 +255,7 @@ Elements of a vector space are called \textbf{vectors} or \textbf{points}.
 
 These axioms aren't arbitrary; each captures an essential geometric property:
 
-\textbf{Commutativity \& Associativity:} The parallelogram rule for adding vectors works regardless of which vector you draw first. Moving ``3 steps east then 2 north'' reaches the same point as ``2 north then 3 east.''
+\textbf{\textcolor{blue}{Commutativity \& Associativity:}} The parallelogram rule for adding vectors works regardless of which vector you draw first. Moving ``3 steps east then 2 north'' reaches the same point as ``2 north then 3 east.''
 
 \smallskip
 \begin{center}
@@ -246,11 +269,42 @@ These axioms aren't arbitrary; each captures an essential geometric property:
 \end{tikzpicture}
 \end{center}
 
-\textbf{Additive Identity \& Inverse:} We need a ``do nothing'' operation ($0$) and a way to ``undo'' addition ($-v$). Geometrically: the origin exists, and every direction has an opposite.
+\textbf{\textcolor{blue}{Additive Identity \& Inverse:}} We need a ``do nothing'' operation ($0$) and a way to ``undo'' addition ($-v$). Geometrically: the origin exists, and every direction has an opposite.
 
-\textbf{Multiplicative Identity:} Scaling by 1 leaves a vector unchanged. This anchors our notion of ``unit scale.''
+\textbf{\textcolor{blue}{Multiplicative Identity:}} Scaling by 1 leaves a vector unchanged. This anchors our notion of ``unit scale.''
 
-\textbf{Distributive Laws:} Scaling respects the structure of addition. Stretching $\mathbf{u} + \mathbf{v}$ by factor $\lambda$ is the same as stretching each separately, then adding.
+\textbf{\textcolor{blue}{Distributive Laws:}} Scaling respects the structure of addition. Stretching $\mathbf{u} + \mathbf{v}$ by factor $\lambda$ is the same as stretching each separately, then adding.
+\end{result}
+
+\begin{result}
+\textbf{From $\F^n$ to Abstract Axioms}
+
+The vector space axioms are \emph{extracted} from $\F^n$. Each captures a property that coordinate-wise operations satisfy:
+
+\smallskip
+\textbf{Addition properties} (inherited from $\F$):
+\begin{description}[leftmargin=1em, labelwidth=1.8cm, labelsep=0.3em, itemsep=2pt]
+    \item[Commutativity] Order doesn't matter: $u + v = v + u$
+    \item[Associativity] Parentheses don't matter: $(u + v) + w = u + (v + w)$
+    \item[Identity] The zero vector $\mathbf{0} = (0, \ldots, 0)$ satisfies $v + \mathbf{0} = v$
+    \item[Inverse] For each $v$, there exists $-v$ with $v + (-v) = \mathbf{0}$. This makes subtraction meaningful.
+\end{description}
+
+\smallskip
+\textbf{Scalar multiplication properties:}
+\begin{description}[leftmargin=1em, labelwidth=1.8cm, labelsep=0.3em, itemsep=2pt]
+    \item[Associativity] $(ab)v = a(bv)$. Example: $2(3v) = 6v$.
+    \item[Identity] $1v = v$. This is an \emph{axiom}, not automatic!
+\end{description}
+
+\smallskip
+\textbf{Distributive laws} (where addition and scalar multiplication interact):
+\[
+    a(u + v) = au + av \qquad\text{and}\qquad (a + b)v = av + bv
+\]
+
+\medskip
+\textbf{Key insight:} A vector space is \emph{anything that behaves like $\F^n$} with respect to addition and scalar multiplication.
 \end{result}
 
 %==============================================================================
@@ -276,7 +330,7 @@ Addition and scalar multiplication are defined coordinate-wise:
 With these operations, $\F^\infty$ is a vector space over $\F$.
 \end{tcolorbox}
 
-\textbf{Intuition:} $\F^\infty$ is like $\F^n$ but with infinitely many coordinates. The verification is identical; each axiom is checked coordinate-wise.
+\textbf{\textcolor{blue}{Intuition:}} $\F^\infty$ is like $\F^n$ but with infinitely many coordinates. The verification is identical; each axiom is checked coordinate-wise.
 
 \begin{result}
 \textbf{The Abstraction Ladder: From $\F^n$ to $\F^S$}
@@ -320,9 +374,45 @@ If $S$ is a nonempty set, then $\F^S$ (with the operations of addition and scala
 \end{itemize}
 \end{tcolorbox}
 
-\textbf{Key insight:} The ``vectors'' in $\F^S$ are \textit{functions}. Addition means adding function values pointwise.
+\begin{result}
+\textbf{Understanding $\F^S$: Functions as Vectors}
 
-\textbf{Why functions are vectors:} This may seem abstract, but it's incredibly powerful. A function $f: S \to \F$ assigns a number to each point in $S$---just like a tuple $(x_1, \ldots, x_n)$ assigns a number to each index. The key realization is that \textit{any} way of assigning numbers to a collection of labels can be viewed as a vector. This viewpoint unifies:
+This is the first genuinely ``abstract'' vector space, and where the mental shift happens. Here, \textbf{functions are vectors}. This is not a metaphor; it is literal.
+
+\smallskip
+\textbf{What $\F^S$ means:}
+\[
+    \F^S = \{f \mid f: S \to \F\}
+\]
+This is \emph{all} functions from $S$ to $\F$. No continuity. No differentiability. No smoothness. Just all functions.
+
+\smallskip
+\textbf{The operations are pointwise} (not composition!):
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{Addition:} $(f+g)(x) = f(x) + g(x)$: add the \emph{outputs}
+    \item \textbf{Scalar mult:} $(\lambda f)(x) = \lambda f(x)$: scale the \emph{output}
+\end{itemize}
+
+\textbf{Example:} If $f(x) = x$ and $g(x) = x^2$, then $(f+g)(x) = x + x^2$.
+
+\smallskip
+\textbf{Why the axioms hold:} Everything reduces to arithmetic in $\F$:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{Zero vector} = the zero \emph{function} $0: S \to \F$ with $0(x) = 0$
+    \item \textbf{Additive inverse:} $(-f)(x) = -f(x)$, so $(f + (-f))(x) = 0$
+    \item \textbf{All other axioms:} follow because $\F$ satisfies them pointwise
+\end{itemize}
+
+\smallskip
+\textbf{Why $S$ must be nonempty:} We assume $S \neq \varnothing$ to avoid the trivial special case $\F^\varnothing$, which contains exactly one function (the empty function) and behaves like $\{0\}$.
+
+\medskip
+\textbf{The real lesson:} A vector space is \emph{not about shape}; it is about \emph{rules}. Anything that can be added and scaled correctly is a vector. Functions qualify. So do matrices, polynomials, and sequences.
+\end{result}
+
+\textbf{\textcolor{blue}{Key insight:}} The ``vectors'' in $\F^S$ are \textit{functions}. Addition means adding function values pointwise.
+
+\textbf{\textcolor{blue}{Why functions are vectors:}} This may seem abstract, but it's incredibly powerful. A function $f: S \to \F$ assigns a number to each point in $S$, just like a tuple $(x_1, \ldots, x_n)$ assigns a number to each index. The key realization is that \textit{any} way of assigning numbers to a collection of labels can be viewed as a vector. This viewpoint unifies:
 \begin{itemize}
     \item Polynomials (coefficients indexed by degree)
     \item Signals (amplitude indexed by time)
@@ -376,7 +466,7 @@ Similarly, $\F^\infty$ is $\F^S$ where $S = \Z^+ = \{1, 2, 3, \ldots\}$.
 \section{Uniqueness Results}
 %==============================================================================
 
-\textbf{Geometric intuition:} The axioms guarantee that additive identities and inverses \textit{exist}, but why should they be \textit{unique}? Geometrically, if there were two different ``origins'' in our space, we'd have two incompatible reference points---vectors would have ambiguous positions. Similarly, if a vector had multiple additive inverses, the notion of ``opposite direction'' would be ill-defined. Uniqueness ensures our geometric intuition is well-founded.
+\textbf{Geometric intuition:} The axioms guarantee that additive identities and inverses \textit{exist}, but why should they be \textit{unique}? Geometrically, if there were two different ``origins'' in our space, we'd have two incompatible reference points, and vectors would have ambiguous positions. Similarly, if a vector had multiple additive inverses, the notion of ``opposite direction'' would be ill-defined. Uniqueness ensures our geometric intuition is well-founded.
 
 \begin{result}
 \textbf{Proof Technique: Uniqueness Arguments}
@@ -398,10 +488,28 @@ A vector space has a unique additive identity.
 \end{tcolorbox}
 
 \textbf{Proof:} Suppose $0$ and $0'$ are both additive identities for $V$. Then:
+\begin{align*}
+    0' &= 0' + 0 && \text{($0$ is an identity: } v + 0 = v\text{)} \\
+       &= 0 + 0' && \text{(commutativity)} \\
+       &= 0      && \text{($0'$ is an identity: } v + 0' = v\text{)}
+\end{align*}
+Thus $0 = 0'$. \hfill $\square$
+
+\begin{result}
+\textbf{Why This Proof Matters}
+
+\textbf{Existence vs.\ uniqueness:} The axioms only assert:
 \[
-    0' = 0' + 0 = 0 + 0' = 0
+    \exists\, 0 \in V \text{ such that } v + 0 = v \text{ for all } v
 \]
-The first equality holds because $0$ is an additive identity. The second uses commutativity. The third holds because $0'$ is an additive identity. \hfill $\square$
+They do \emph{not} say ``there is only one such element.'' Uniqueness is a \textbf{theorem}, not an axiom.
+
+\smallskip
+\textbf{Formal reasoning discipline:} Each equality is justified by citing exactly which property is used. This is not pedantry; it is how abstract proofs are written and graded. Never write ``obviously'' or appeal to intuition; always cite the axiom.
+
+\smallskip
+\textbf{The pattern recurs:} This same ``assume two, show equal'' logic proves uniqueness of additive inverses (1.27), and later: multiplicative identities in fields, bases, and dimensions.
+\end{result}
 
 \begin{tcolorbox}
 \textbf{1.27 Unique Additive Inverse}
@@ -411,12 +519,13 @@ Every element in a vector space has a unique additive inverse.
 
 \textbf{Proof:} Suppose $v \in V$ and both $w$ and $w'$ satisfy $v + w = 0$ and $v + w' = 0$. Then:
 \begin{align*}
-    w' &= w' + 0 \\
-       &= w' + (v + w) \\
-       &= (w' + v) + w \\
-       &= (v + w') + w \\
-       &= 0 + w \\
-       &= w
+    w' &= w' + 0         && \text{(additive identity)} \\
+       &= w' + (v + w)   && \text{($v + w = 0$ by hypothesis)} \\
+       &= (w' + v) + w   && \text{(associativity)} \\
+       &= (v + w') + w   && \text{(commutativity)} \\
+       &= 0 + w          && \text{($v + w' = 0$ by hypothesis)} \\
+       &= w + 0          && \text{(commutativity)} \\
+       &= w              && \text{(additive identity)}
 \end{align*}
 Thus $w = w'$. \hfill $\square$
 
@@ -440,7 +549,7 @@ For the rest of this book, $V$ denotes a vector space over $\F$.
 \section{Properties of Vector Spaces}
 %==============================================================================
 
-The following properties are not axioms; they are \textit{consequences} of the axioms.
+Now that we have established uniqueness of the additive identity and inverses, we can derive further properties that hold in every vector space. The following properties are not axioms; they are \textit{consequences} of the axioms.
 
 \begin{tcolorbox}
 \textbf{1.30 $0v = 0$}
@@ -450,16 +559,19 @@ For every $v$ in a vector space, $0v = 0$.
 
 \textbf{Proof:} For $v \in V$:
 \begin{align*}
-    0v &= (0 + 0)v \\
-       &= 0v + 0v
+    0v &= (0 + 0)v         && \text{(since $0 + 0 = 0$ in $\F$)} \\
+       &= 0v + 0v          && \text{(distributive property)}
 \end{align*}
-Adding the additive inverse of $0v$ to both sides:
-\[
-    0 = 0v
-\]
+Adding $-(0v)$ to both sides:
+\begin{align*}
+    0v + (-(0v)) &= (0v + 0v) + (-(0v)) && \text{(add $-(0v)$ to both sides)} \\
+    0 &= 0v + (0v + (-(0v)))             && \text{(associativity)} \\
+    0 &= 0v + 0                          && \text{(additive inverse)} \\
+    0 &= 0v                              && \text{(additive identity)}
+\end{align*}
 \hfill $\square$
 
-\textbf{Notation warning:} In ``$0v = 0$'', the left $0$ is the \textit{scalar} zero, and the right $0$ is the \textit{vector} zero.
+\textbf{\textcolor{blue}{Notation warning:}} In ``$0v = 0$'', the left $0$ is the \textit{scalar} zero, and the right $0$ is the \textit{vector} zero.
 
 \smallskip
 \begin{center}
@@ -484,10 +596,17 @@ For every $a \in \F$, $a0 = 0$.
 
 \textbf{Proof:} For $a \in \F$:
 \begin{align*}
-    a0 &= a(0 + 0) \\
-       &= a0 + a0
+    a0 &= a(0 + 0)         && \text{(additive identity in $V$)} \\
+       &= a0 + a0           && \text{(distributive property)}
 \end{align*}
-Adding $-(a0)$ to both sides gives $0 = a0$. \hfill $\square$
+Adding $-(a0)$ to both sides:
+\begin{align*}
+    a0 + (-(a0)) &= (a0 + a0) + (-(a0)) && \text{(add $-(a0)$ to both sides)} \\
+    0 &= a0 + (a0 + (-(a0)))             && \text{(associativity)} \\
+    0 &= a0 + 0                          && \text{(additive inverse)} \\
+    0 &= a0                              && \text{(additive identity)}
+\end{align*}
+\hfill $\square$
 
 \begin{tcolorbox}
 \textbf{1.32 $(-1)v = -v$}
@@ -497,14 +616,14 @@ For every $v$ in a vector space, $(-1)v = -v$.
 
 \textbf{Proof:} For $v \in V$:
 \begin{align*}
-    v + (-1)v &= 1v + (-1)v \\
-              &= (1 + (-1))v \\
-              &= 0v \\
-              &= 0
+    v + (-1)v &= 1v + (-1)v         && \text{(multiplicative identity)} \\
+              &= (1 + (-1))v        && \text{(distributive property)} \\
+              &= 0v                  && \text{(additive inverse in $\F$)} \\
+              &= 0                   && \text{(1.30)}
 \end{align*}
 This shows $(-1)v$ is an additive inverse of $v$. By uniqueness (1.27), $(-1)v = -v$. \hfill $\square$
 
-\textbf{Key insight:} We can now write $-v$ as $(-1)v$. Subtraction is just a special case of scalar multiplication!
+\textbf{\textcolor{blue}{Key insight:}} We can now write $-v$ as $(-1)v$. Subtraction is just a special case of scalar multiplication!
 
 \smallskip
 \begin{center}
@@ -553,7 +672,7 @@ Understanding what is \textit{not} a vector space is as important as knowing the
     \node[anchor=west, font=\small] at (3.5,-1.0) {Multiplicative identity};
     % Row 3
     \node[anchor=west, font=\small] at (0,-1.4) {$\R^+$};
-    \node[anchor=west, font=\small] at (3.5,-1.4) {Add.\ identity \& inverse};
+    \node[anchor=west, font=\small] at (3.5,-1.4) {Add.\ identity, inverse, scalar mult.};
 \end{tikzpicture}
 
 \small\textit{Quick reference: which axiom each non-example violates}
@@ -565,7 +684,7 @@ Understanding what is \textit{not} a vector space is as important as knowing the
 
 The empty set $\emptyset$ is not a vector space.
 
-\textbf{Axiom violated:} \textit{Additive identity} --- there is no element $0 \in \emptyset$.
+\textbf{Axiom violated:} \textit{Additive identity}: there is no element $0 \in \emptyset$.
 
 \textbf{Key point:} Every vector space must contain at least one element (the zero vector).
 \end{tcolorbox}
@@ -594,6 +713,7 @@ Consider $\R^+ = \{x \in \R : x > 0\}$ with standard addition and scalar multipl
 \begin{itemize}
     \item \textit{Additive identity}: $0 \notin \R^+$ (zero is not positive)
     \item \textit{Additive inverse}: For $v = 1 \in \R^+$, we need $-1$, but $-1 \notin \R^+$
+    \item \textit{Scalar multiplication is not well-defined}: Standard scalar multiplication is not even a well-defined operation $\R \times \R^+ \to \R^+$. For example, $(-1) \cdot 5 = -5 \notin \R^+$, so there is no way to define $\lambda v \in \R^+$ for all $\lambda \in \R$ and $v \in \R^+$ using the usual product.
 \end{itemize}
 
 \textbf{Twist:} With different operations (multiplication as ``addition'' and exponentiation as ``scalar multiplication''), $\R^+$ \textit{can} be made into a vector space!
@@ -679,6 +799,7 @@ The remaining axioms (associativity of addition, associativity of scalar multipl
     \item \textbf{Uniqueness:} Additive identity and inverses are unique
     \item \textbf{Key consequences:} $0v = 0$, $a0 = 0$, $(-1)v = -v$
     \item \textbf{Verification strategy:} Check all 8 axioms (or find one that fails for non-examples)
+    \item \textbf{Functions are vectors:} $\F^S$ is a vector space, and $\F^n$ is the special case $S = \{1, \ldots, n\}$
 \end{enumerate}
 
 \subsection*{Relevant Exercises}

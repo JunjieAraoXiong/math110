@@ -1,0 +1,196 @@
+%==============================================================================
+% MIDTERM CHEATSHEET — Math 110, Spring 2026
+% All 35 test bank problems, black & white, ultra-compact
+%==============================================================================
+\documentclass[8pt,landscape]{article}
+\usepackage[margin=0.25in,top=0.2in,bottom=0.2in]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+%--- Compact spacing ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6pt plus 0.3pt}
+\setlength{\columnsep}{7pt}
+\pagestyle{empty}
+%--- Compact sections ---
+\titleformat{\section}{\small\bfseries\scshape}{}{0em}{}[\vspace{-1pt}\hrule\vspace{0.5pt}]
+\titlespacing*{\section}{0pt}{2pt}{0.5pt}
+\titleformat{\subsection}{\footnotesize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{1.5pt}{0pt}
+%--- Compact lists ---
+\setlist{itemsep=0pt, topsep=0pt, parsep=0pt, leftmargin=1em}
+%--- Shortcuts ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Poly}{\mathcal{P}}
+\newcommand{\Lin}{\mathcal{L}}
+\newcommand{\Mat}{\mathcal{M}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nul}{null}
+%--- Compact tcolorbox ---
+\tcbset{boxrule=0.3pt, arc=0pt, left=2pt, right=2pt, top=1pt, bottom=1pt,
+  fonttitle=\footnotesize\bfseries, colback=white, colframe=black}
+%--- Result box ---
+\newtcolorbox{result}{boxrule=0pt, arc=0pt, left=2pt, right=2pt, top=1pt, bottom=1pt,
+  colback=black!6, colframe=black!6}
+\begin{document}
+\begin{center}
+{\normalsize\bfseries Math 110 Midterm Cheatsheet}\;\;{\scriptsize(All 35 Test Bank Problems)}
+\end{center}
+\vspace{-4pt}\hrule\vspace{1pt}
+\begin{multicols}{3}
+\scriptsize
+%##############################################################################
+\section{I. Vector Spaces \& Subspaces}
+%##############################################################################
+\begin{tcolorbox}[title=Subspace Test (1.34)]
+$U \subseteq V$ is a subspace $\iff$: (1) $0 \in U$; (2) $u,w \in U \Rightarrow u+w \in U$; (3) $\lambda \in \F, u \in U \Rightarrow \lambda u \in U$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Direct Sum]
+$V = U_1 \oplus U_2$: every $v$ written \textbf{uniquely} as $u_1+u_2$. Equiv: $V = U_1+U_2$ and $U_1 \cap U_2 = \{0\}$.
+For $n$ subspaces: direct $\iff$ only way to write $0 = u_1+\cdots+u_n$ is all $u_j=0$.
+\end{tcolorbox}
+\subsection{P1: $U_1 \cap U_2$ Subspace; $U_1 \cup U_2$ Not}
+\textbf{Intersection:} Check 3 conditions. $u,w \in U_1 \cap U_2$: both in $U_1$ ($\Rightarrow u+w \in U_1$) and both in $U_2$ ($\Rightarrow u+w \in U_2$).
+\textbf{Union counterex:} In $\R^2$, $U_1=\{(x,0)\}$, $U_2=\{(0,y)\}$. $(1,0)+(0,1)=(1,1)\notin U_1\cup U_2$.
+\subsection{P2: Symmetric/Skew-Symmetric}
+$Y=\{A:A^T\!=A\}$, $K=\{A:A^T\!=-A\}$. Both subspaces. $\dim Y=\frac{n(n+1)}{2}=15$, $\dim K=\frac{n(n-1)}{2}=10$ ($n\!=\!5$).
+\textbf{Direct sum:} $A=\frac{A+A^T}{2}+\frac{A-A^T}{2}$. $Y\cap K=\{0\}$ ($A=-A\Rightarrow A=0$). $15+10=25$.\,\checkmark
+\subsection{P3: Complementary Subspace}
+Extend basis $u_1,\ldots,u_k$ of $U$ to basis of $V$: $u_1,\ldots,u_k,w_1,\ldots,w_m$. Set $W=\spn(w_1,\ldots,w_m)$. Then $V=U+W$, $U\cap W=\{0\}$.
+%##############################################################################
+\section{II. Independence, Bases, Dimension}
+%##############################################################################
+\begin{tcolorbox}[title=Definitions \& Key Theorems]
+\textbf{Lin.\ indep:} $\sum a_iv_i=0 \Rightarrow$ all $a_i=0$. \textbf{Basis:} indep $+$ spans. \textbf{Dim:} length of any basis.
+\textbf{LDL (2.21):} Dependent $\Rightarrow$ some $v_j\in\spn(v_1,\ldots,v_{j-1})$; removing preserves span.
+\textbf{2.23:} $|\text{indep list}|\leq|\text{spanning list}|$. \textbf{2.42:} $n$-dim: $n$ indep $\Rightarrow$ basis; $n$ spanning $\Rightarrow$ basis.
+$\dim(U_1+U_2)=\dim U_1+\dim U_2-\dim(U_1\cap U_2)$.
+\end{tcolorbox}
+\subsection{P4: $\dim(U_1+\cdots+U_n)\leq\sum\dim U_i$}
+(a) Concatenate bases of each $U_j$; this spans $\sum U_j$ with length $\sum\dim U_j$.
+(b) Equality $\iff$ direct sum: concatenated bases jointly independent.
+\subsection{P5: Basis of $\{p\in\Poly_3:p(1)=p(2)\}$}
+$p=a+bt+ct^2+dt^3$. $p(1)=p(2)\Rightarrow b+3c+7d=0$, so $b=-3c-7d$. Basis: $\{1,\;t^2-3t,\;t^3-7t\}$, dim$\,=3$.
+\subsection{P6: Basis of $\{p\in\Poly_3:p'(1)=p(2)\}$}
+$p'(1)=b+2c+3d$, $p(2)=a+2b+4c+8d$. Equate: $a=-b-2c-5d$. Basis: $\{t-1,\;t^2-2,\;t^3-5\}$, dim$\,=3$.
+\subsection{P7: Spanning but Not Basis}
+$U=\{p\in\Poly_3:p(2)=0\}$, dim$\,=3$. Basis: $(t\!-\!2),t(t\!-\!2),t^2(t\!-\!2)$. Add $(t^2\!+\!t)(t\!-\!2)$: 4 vectors, spans but not indep.
+\subsection{P8: $v_i$ Indep $\iff$ $u_i$ Indep}
+$u_i=v_i-v_{i+1}$ ($i<n$), $u_n=v_n$. Invertible: $v_n=u_n$, $v_{n-1}=u_{n-1}+u_n$, etc. $\spn(v_i)=\spn(u_i)$, independence preserved.
+\subsection{P9: $\dim\spn(v_1+w,\ldots,v_m+w)\geq m-1$}
+$(v_i+w)-(v_j+w)=v_i-v_j$ in span. The $m\!-\!1$ vectors $v_1-v_2,\ldots,v_{m-1}-v_m$ are indep (P8-type). So dim$\,\geq m-1$.
+%##############################################################################
+\section{III. Linear Maps}
+%##############################################################################
+\begin{tcolorbox}[title=Rank-Nullity (3.21)]
+$\dim V = \dim\nul T + \dim\range T$. \textbf{Proof:} Extend basis of $\nul T$ to $V$; images of new vectors = basis of $\range T$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Operator Equiv ($T\!:\!V\!\to\!V${\scriptsize, fin-dim})]
+TFAE: $T$ invertible $\iff$ injective $\iff$ surjective. \textbf{Fails} for $\dim V\neq\dim W$ or $\infty$-dim.
+\end{tcolorbox}
+\subsection{P10: $\exists\,T\!:\!\R^4\!\to\!\R^2$, $\nul T=\{(x,x,x,x)\}$?}
+$\dim\nul T=1\Rightarrow\dim\range T=3$. But $\range T\subseteq\R^2$, dim$\,\leq 2$. \textbf{Contradiction.}
+\subsection{P11: $\range T\subseteq\nul T\iff T^2=0$}
+$(\Rightarrow)$: $Tv\in\range T\subseteq\nul T$, so $T^2v=0$. $(\Leftarrow)$: $w=Tv\Rightarrow Tw=T^2v=0\Rightarrow w\in\nul T$.
+\subsection{P12: $\range S\subset\ker T\Rightarrow(ST)^2=0$}
+$S(Tv)\in\range S\subset\ker T\Rightarrow T(S(Tv))=0\Rightarrow TS=0$. So $(ST)^2=S(TS)T=0$.
+\subsection{P13: Example $\R^2=\ker T\oplus\range T$}
+$T(x,y)=(x,0)$. $\ker T=\{(0,y)\}$, $\range T=\{(x,0)\}$. \checkmark
+\subsection{P14: Preimage = Coset}
+$\{v:Tv=w\}=v_0+\nul T$ ($Tv_0=w$). $(\supseteq)$: $T(v_0+u)=w$. $(\subseteq)$: $T(v-v_0)=0$.
+\subsection{P15: $5q''+3q'=p$ Solvable}
+$T(q)=5q''+3q'$. Surjective: $\deg p=n\Rightarrow$ pick $\deg q=n+1$, solve top-down. $\nul T\cap\Poly=\{$const$\}$.
+\subsection{P16: Additive Not $\C$-Linear}
+$T(z)=\bar{z}$. $\overline{z+w}=\bar{z}+\bar{w}$ (additive). $T(iz)=-i\bar{z}\neq i\bar{z}=iT(z)$ (not homogeneous).
+\subsection{P17: $Tv_i$ Basis $\Rightarrow T$ Invertible}
+Surj (range$\supseteq$basis). Inj: $\sum a_iv_i\in\nul T\Rightarrow\sum a_iTv_i=0\Rightarrow$ all $a_i=0$. So $v_i$ also basis.
+\subsection{P18: Projections ($T^2=T$)}
+\textbf{(a)} $T(x,y)=(x,0)$. \textbf{(b)} $w=Tv\Rightarrow Tw=T^2v=Tv=w$ ($T$ fixes range).
+\textbf{(c)} $v=Tv+(v-Tv)$; $Tv\in\range T$, $(v-Tv)\in\nul T$. If $w\in\range T\cap\nul T$: $w=Tw=0$. So $V=\range T\oplus\nul T$.
+\textbf{(d)} Diagonal $Tv_i=\lambda_iv_i$: $P_j(v_i)=\delta_{ij}v_i$, then $T=\sum\lambda_jP_j$.
+%##############################################################################
+\section{IV. Matrices \& Change of Basis}
+%##############################################################################
+\begin{tcolorbox}[title=Matrix of $T$ (3.31)]
+Col $k$ of $\Mat(T)$ = coords of $Tv_k$ in output basis. Size: $m\times n$ (rows=output, cols=input).
+\end{tcolorbox}
+\begin{tcolorbox}[title=Change of Basis]
+$\Mat(T,\beta)=A\,\Mat(T,\beta')\,A^{-1}$. $A$: col $k$ = coords of $\beta'_k$ in $\beta$.
+\end{tcolorbox}
+\subsection{P19: $T(p)=p'-2p''$, Non-Std Output}
+Input $\{1,t,t^2,t^3\}$, output $\{1,t+1,t^2+1\}$. E.g.\ $T(t^2)=2t-4$; solve $a+b(t+1)+c(t^2+1)=2t-4$: $c=0,b=2,a=-6$. Col$\,3=(-6,2,0)^T$.
+\subsection{P20: $T(p)=p''+p'$, Std Bases}
+$T(1)=0$, $T(t)=1$, $T(t^2)=2+2t$, $T(t^3)=6t+3t^2$. $\Mat(T)=\begin{psmallmatrix}0&1&2&0\\0&0&2&6\\0&0&0&3\end{psmallmatrix}$.
+\subsection{P21: Change of Basis}
+$\beta'=\{x_1,x_1+x_2\}$, $\Mat(T,\beta')=\begin{psmallmatrix}2&-1\\3&1\end{psmallmatrix}$. $A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$, $A^{-1}=\begin{psmallmatrix}1&-1\\0&1\end{psmallmatrix}$. $\Mat(T,\beta)=A\,\Mat(T,\beta')A^{-1}=\begin{psmallmatrix}5&-2\\3&-2\end{psmallmatrix}$.
+\subsection{P22: Choose Bases for Nice $\Mat(D)$}
+Want $\begin{psmallmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{psmallmatrix}$ for $D(p)=p'$. Need $Dv_k=w_k$, $Dv_4=0$. $\alpha=(t,\frac{t^2}{2},\frac{t^3}{3},1)$, $\beta=(1,t,t^2)$.\,\checkmark
+\subsection{P23: Complex Mult as Real Matrix}
+$T(z)=(a+bi)z$ on $\C/\R$, basis $(1,i)$. $T(1)=a+bi$, $T(i)=-b+ai$. $\Mat(T)=\begin{psmallmatrix}a&-b\\b&a\end{psmallmatrix}$.
+\subsection{P24: $T$-Invariant $\Rightarrow$ Block Form}
+$W$ $k$-dim, $T$-invariant. Basis: $W$-basis $+$ extension. $Tw_j\in W\Rightarrow$ last $n-k$ entries of cols $1,\ldots,k$ are 0: $\Mat(T)=\begin{psmallmatrix}B&C\\0&D\end{psmallmatrix}$.
+%##############################################################################
+\section{V. Isomorphisms}
+%##############################################################################
+\begin{tcolorbox}[title=Key Facts]
+Isomorphism = invertible linear map. $V\cong W\iff\dim V=\dim W$. $V\cong\F^{\dim V}$.
+\end{tcolorbox}
+\subsection{P25: Isomorphic $\Rightarrow$ Same Dim}
+$T:V\xrightarrow{\sim}W$. Inj $\Rightarrow Tv_i$ indep. Surj $\Rightarrow Tv_i$ spans $W$. So $\dim W=n$.
+\subsection{P26: $V\cong\F^n\iff\dim V=n$}
+$(\Leftarrow)$: $T(\sum a_iv_i)=(a_1,\ldots,a_n)$ is an isomorphism.
+\subsection{P27: $T$ Iso $\iff Tv_i$ Independent}
+$(\Leftarrow)$: $T(\sum a_iv_i)=0\Rightarrow\sum a_iTv_i=0\Rightarrow$ all $a_i=0$. Inj $+$ rank-nullity $\Rightarrow$ surj.
+%##############################################################################
+\section{VI. Dual Spaces \& Annihilators}
+%##############################################################################
+\begin{tcolorbox}[title=Dual Space \& Dual Map]
+$V'=\Lin(V,\F)$, $\dim V'=\dim V$. \textbf{Dual basis:} $\varphi_j(v_k)=\delta_{jk}$.
+\textbf{Dual map:} $T'(\varphi)=\varphi\circ T$. $\Mat(T')=\Mat(T)^T$. $(ST)'=T'S'$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Annihilator]
+$U^0=\{\varphi\in V':\varphi(u)=0\;\forall u\in U\}$ (subspace of $V'$!). $\dim U^0=\dim V-\dim U$.
+$\nul T'=(\range T)^0$, $\range T'=(\nul T)^0$.
+\end{tcolorbox}
+\subsection{P28/29: Basis from Dual Basis}
+Given $f_i$ on $\Poly_1(\R)$, find $p_j$ with $f_i(p_j)=\delta_{ij}$. Write $p_j=a+bt$, solve $2\times 2$ system.
+\textbf{P28:} $f_1[p]=p(1)$, $f_2[p]=p(2)$. $p_1=2-t$, $p_2=t-1$.
+\textbf{P29:} $f_1[p]=p(-1)$, $f_2[p]=p(1)$. $p_1=\frac{1-t}{2}$, $p_2=\frac{1+t}{2}$.
+\subsection{P30: $T$ Surj $\iff T'$ Inj}
+$T$ surj $\Rightarrow T'$ inj: $\varphi\circ T=0$, for any $w=Tv$: $\varphi(w)=0$, so $\varphi=0$.
+$T'$ inj $\Rightarrow T$ surj: $\dim\range T'=\dim W'$. $\range T'=(\nul T)^0\Rightarrow\dim\range T=\dim W$.
+\subsection{P31: $R(\varphi)=(\varphi(v_1),\ldots,\varphi(v_m))$ Inj $\iff v_i$ Span}
+$\nul R=(\spn(v_i))^0$. Inj $\iff\nul R=\{0\}\iff\dim(\spn(v_i))^0=0\iff\spn(v_i)=V$.
+\subsection{P32: Annihilator Identities}
+(a) $(U+W)^0=U^0\cap W^0$: kills $U+W\iff$ kills both.
+(b) $(U\cap W)^0=U^0+W^0$: show $\subseteq$, then dims match: $(n-\dim U)+(n-\dim W)-(n-\dim(U+W))=n-\dim(U\cap W)$.
+\subsection{P33: Integration Dual Map}
+$I:\Poly_5\to\Poly_6$, $I(t^k)=\frac{t^{k+1}}{k+1}$. $\Mat(I)$: $7\times6$, $\frac{1}{k+1}$ on shifted diag. $\Mat(I')=\Mat(I)^T$.
+\subsection{P34: $\varphi,\psi$ Indep $\iff\nul\varphi\cap\nul\psi=\{0\}$}
+$\dim V=2$; each $\nul$ has dim 1. Indep $\Rightarrow\nul\varphi\neq\nul\psi$ (else $\psi=c\varphi$). Distinct 1-dim in 2-dim $\Rightarrow$ intersect in $\{0\}$.
+%##############################################################################
+\section{VII. Mixed}
+%##############################################################################
+\subsection{P35: Maps Determined by Basis}
+(a) $S(v_i)=T(v_i)\;\forall i\Rightarrow S=T$: $v=\sum a_iv_i\Rightarrow Sv=\sum a_iSv_i=\sum a_iTv_i=Tv$.
+(b) $T(v)=\sum\varphi_i(v)T(v_i)$: since $v=\sum\varphi_i(v)v_i$, apply $T$ (linearity).
+\subsection{Proof Checklist}
+\textbf{Subspace:} 3-part ($0$,$+$,$\cdot$).
+\textbf{Indep:} $\sum a_iv_i\!=\!0\Rightarrow a_i\!=\!0$.
+\textbf{Basis:} parametrize, read off.
+\textbf{Direct sum:} $U\!\cap\! W\!=\!\{0\}$, $U\!+\!W\!=\!V$.
+\textbf{Inj:} $\nul T\!=\!\{0\}$.
+\textbf{Surj:} $\range T\!=\!W$.
+\textbf{Iff:} both directions.
+\textbf{Matrix:} $T$ on input basis $\to$ output coords.
+\textbf{CoB:} $A\Mat(T,\beta')A^{-1}$.
+\textbf{Dual:} $T'\!(\varphi)\!=\!\varphi\!\circ\! T$; $\Mat(T')\!=\!\Mat(T)^T$.
+\textbf{Ann:} $\dim U^0\!=\!\dim V\!-\!\dim U$.
+\end{multicols}
+\end{document}

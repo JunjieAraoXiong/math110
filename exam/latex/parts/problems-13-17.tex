@@ -1,0 +1,372 @@
+%==============================================================================
+% PROBLEM 13
+%==============================================================================
+
+\begin{problem}
+\textbf{(Axler 3F.22)}
+Suppose $V$ is finite-dimensional and $U$ and $W$ are subspaces of $V$. Prove
+\begin{enumerate}[label=(\alph*)]
+    \item $(U + W)^0 = U^0 \cap W^0$
+    \item $(U \cap W)^0 = U^0 + W^0$
+\end{enumerate}
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} For part (a), show double containment directly. For part (b), show one containment directly and use dimension counting for the reverse.
+
+%----------------------------------------------------------------------
+% PART (a)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (a): $(U + W)^0 = U^0 \cap W^0$.}
+
+\medskip
+\noindent\textit{Step 1 ($\subseteq$):}
+Let $\varphi \in (U + W)^0$. Then $\varphi(v) = 0$ for all $v \in U + W$. Since $U \subseteq U + W$ and $W \subseteq U + W$, we have $\varphi(u) = 0$ for all $u \in U$ and $\varphi(w) = 0$ for all $w \in W$. Thus $\varphi \in U^0$ and $\varphi \in W^0$, so $\varphi \in U^0 \cap W^0$.
+
+\medskip
+\noindent\textit{Step 2 ($\supseteq$):}
+Let $\varphi \in U^0 \cap W^0$. Then $\varphi(u) = 0$ for all $u \in U$ and $\varphi(w) = 0$ for all $w \in W$. For any $v \in U + W$, write $v = u + w$ with $u \in U$, $w \in W$. Then
+\[
+    \varphi(v) = \varphi(u + w) = \varphi(u) + \varphi(w) = 0 + 0 = 0.
+\]
+So $\varphi \in (U + W)^0$.
+
+\medskip
+Since both containments hold, $(U + W)^0 = U^0 \cap W^0$.
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% PART (b)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (b): $(U \cap W)^0 = U^0 + W^0$.}
+
+\medskip
+\noindent\textit{Step 3 ($\supseteq$):}
+Let $\varphi \in U^0 + W^0$. Write $\varphi = \alpha + \beta$ where $\alpha \in U^0$ and $\beta \in W^0$. For any $v \in U \cap W$, we have $v \in U$ and $v \in W$, so
+\[
+    \varphi(v) = \alpha(v) + \beta(v) = 0 + 0 = 0.
+\]
+Thus $\varphi \in (U \cap W)^0$, and so $U^0 + W^0 \subseteq (U \cap W)^0$.
+
+\medskip
+\noindent\textit{Step 4 ($\subseteq$ via dimension counting):}
+Let $n = \dim V$. We compute:
+\begin{align*}
+    \dim(U^0 + W^0) &= \dim U^0 + \dim W^0 - \dim(U^0 \cap W^0) \\
+    &= (n - \dim U) + (n - \dim W) - \dim\bigl((U + W)^0\bigr) \\
+    &= (n - \dim U) + (n - \dim W) - \bigl(n - \dim(U + W)\bigr) \\
+    &= n - \dim U - \dim W + \dim(U + W).
+\end{align*}
+By the dimension formula for subspaces, $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$. Substituting:
+\[
+    \dim(U^0 + W^0) = n - \dim(U \cap W) = \dim(U \cap W)^0.
+\]
+Since $U^0 + W^0 \subseteq (U \cap W)^0$ and they have the same dimension, equality holds:
+\[
+    (U \cap W)^0 = U^0 + W^0.
+\]
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 14
+%==============================================================================
+
+\begin{problem}
+Given a finite-dimensional vector space $V$ with basis $v_1, \ldots, v_n$.
+\begin{enumerate}[label=(\alph*)]
+    \item Prove that if two linear maps $S$ and $T$ have $S(v_1) = T(v_1), \ldots, S(v_n) = T(v_n)$ then $S = T$.
+    \item Prove that for a linear map $T$, that $T(v) = \varphi_1(v)\,T(v_1) + \cdots + \varphi_n(v)\,T(v_n)$ with $\varphi_1, \ldots, \varphi_n$ the dual basis of $v_1, \ldots, v_n$.
+\end{enumerate}
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+%----------------------------------------------------------------------
+% PART (a)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (a): $S(v_i) = T(v_i)$ for all $i$ implies $S = T$.}
+
+\smallskip
+\textit{Strategy:} Express an arbitrary vector in the basis, then use linearity.
+
+\medskip
+\noindent\textit{Step 1 (Expand an arbitrary vector):}
+Let $v \in V$ be arbitrary. Since $v_1, \ldots, v_n$ is a basis of $V$, there exist unique scalars $a_1, \ldots, a_n \in \F$ such that
+\[
+    v = a_1 v_1 + a_2 v_2 + \cdots + a_n v_n.
+\]
+
+\medskip
+\noindent\textit{Step 2 (Apply $S$ and $T$):}
+By linearity of $S$ and $T$:
+\[
+    S(v) = \sum_{i=1}^{n} a_i\, S(v_i) = \sum_{i=1}^{n} a_i\, T(v_i) = T(v).
+\]
+Since $v$ was arbitrary, $S = T$.
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% PART (b)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (b): $T(v) = \varphi_1(v)\,T(v_1) + \cdots + \varphi_n(v)\,T(v_n)$.}
+
+\smallskip
+\textit{Strategy:} Use the dual basis to extract coordinates.
+
+\medskip
+\noindent\textit{Step 1 (Write $v$ in the basis):}
+Let $v \in V$. Write $v = a_1 v_1 + \cdots + a_n v_n$.
+
+\medskip
+\noindent\textit{Step 2 (Identify coefficients via the dual basis):}
+By definition of the dual basis, $\varphi_j(v_i) = \delta_{ij}$. Applying $\varphi_j$ to $v$:
+\[
+    \varphi_j(v) = \varphi_j\!\left(\sum_{i=1}^{n} a_i v_i\right) = \sum_{i=1}^{n} a_i\, \varphi_j(v_i) = a_j.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Substitute into $T(v)$):}
+By linearity of $T$:
+\[
+    T(v) = T\!\left(\sum_{i=1}^{n} a_i v_i\right) = \sum_{i=1}^{n} a_i\, T(v_i) = \sum_{i=1}^{n} \varphi_i(v)\, T(v_i).
+\]
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 15
+%==============================================================================
+
+\begin{problem}
+Let $V$ denote the $\R$-vector space spanned by the functions $\{1, \sin x, \cos x, \sin 2x, \cos 2x\}$, and let $d \colon V \to V$ denote the differentiation operator. What are the eigenvalues of $d$? Is $d$ diagonalizable?
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Compute the matrix of $d$ in the given basis, observe its block-diagonal structure, and find eigenvalues over $\R$ and $\C$.
+
+\medskip
+\noindent\textit{Step 1 (Compute $d$ on basis vectors):}
+\begin{align*}
+    d(1) &= 0, \\
+    d(\sin x) &= \cos x, \\
+    d(\cos x) &= -\sin x, \\
+    d(\sin 2x) &= 2\cos 2x, \\
+    d(\cos 2x) &= -2\sin 2x.
+\end{align*}
+
+\medskip
+\noindent\textit{Step 2 (Write the matrix):}
+In the ordered basis $\beta = (1, \sin x, \cos x, \sin 2x, \cos 2x)$:
+\[
+    [d]_\beta =
+    \begin{pmatrix}
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & -1 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & -2 \\
+        0 & 0 & 0 & 2 & 0
+    \end{pmatrix}.
+\]
+This is block diagonal: a $1 \times 1$ block $[0]$, a $2 \times 2$ block $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, and a $2 \times 2$ block $\begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$.
+
+\medskip
+\noindent\textit{Step 3 (Eigenvalues):}
+The eigenvalues of the full matrix are the union of eigenvalues of each block.
+\begin{itemize}
+    \item $1 \times 1$ block: eigenvalue $\lambda = 0$.
+    \item $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$: characteristic polynomial $\lambda^2 + 1 = 0$, so $\lambda = \pm i$.
+    \item $\begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$: characteristic polynomial $\lambda^2 + 4 = 0$, so $\lambda = \pm 2i$.
+\end{itemize}
+
+\medskip
+\noindent\textit{Step 4 (Diagonalizability):}
+
+\textbf{Over $\R$:} The only real eigenvalue is $\lambda = 0$ (with eigenvector $1$). The $2 \times 2$ blocks have no real eigenvalues, so their corresponding $4$-dimensional invariant subspace contributes no real eigenvectors. Since we cannot find $5$ linearly independent real eigenvectors, $d$ is \textbf{not diagonalizable} over $\R$.
+
+\textbf{Over $\C$:} The eigenvalues are $0, i, -i, 2i, -2i$, which are $5$ distinct eigenvalues for a $5 \times 5$ matrix. Since distinct eigenvalues give linearly independent eigenvectors, $d$ \textbf{is diagonalizable} over $\C$.
+
+\medskip
+\begin{result}
+\textbf{Answer.} The eigenvalues of $d$ are $0, \pm i, \pm 2i$. Over $\R$, $d$ is not diagonalizable. Over $\C$, $d$ is diagonalizable.
+\end{result}
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 16
+%==============================================================================
+
+\begin{problem}
+\begin{enumerate}[label=(\alph*)]
+    \item Define the linear map $T \colon \C^2 \to \C^2$ by $T(x, y) := (y, -x)$. What are the eigenvalues of $T$? Find a basis of $\C^2$ such that the matrix associated to $T$ is upper-triangular.
+    \item Define the linear map $T \colon \R^2 \to \R^2$ by $T(x, y) := (y, -x)$. Show that there is no basis of $\R^2$ such that the matrix associated to $T$ is upper-triangular.
+\end{enumerate}
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+%----------------------------------------------------------------------
+% PART (a)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (a): $T \colon \C^2 \to \C^2$, $T(x,y) = (y, -x)$.}
+
+\smallskip
+\textit{Strategy:} Find eigenvalues via the characteristic polynomial, then use eigenvectors to form an upper-triangular (in fact diagonal) basis.
+
+\medskip
+\noindent\textit{Step 1 (Matrix and characteristic polynomial):}
+In the standard basis, $[T] = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$. The characteristic polynomial is
+\[
+    \det(\lambda I - T) = \lambda^2 + 1 = 0,
+\]
+so the eigenvalues are $\lambda = i$ and $\lambda = -i$.
+
+\medskip
+\noindent\textit{Step 2 (Eigenvectors):}
+For $\lambda = i$: solve $T(x,y) = i(x,y)$, i.e.\ $y = ix$ and $-x = iy$. Both give $y = ix$. An eigenvector is $(1, i)$.
+
+For $\lambda = -i$: solve $T(x,y) = -i(x,y)$, i.e.\ $y = -ix$. An eigenvector is $(1, -i)$.
+
+\medskip
+\noindent\textit{Step 3 (Upper-triangular matrix):}
+The basis $\beta = \{(1, i),\; (1, -i)\}$ gives
+\[
+    [T]_\beta = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix},
+\]
+which is upper-triangular (in fact, diagonal).
+
+\medskip
+\begin{result}
+\textbf{Answer.} The eigenvalues are $i$ and $-i$. The basis $\{(1,i),\,(1,-i)\}$ gives the upper-triangular matrix $\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$.
+\end{result}
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% PART (b)
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Part (b): $T \colon \R^2 \to \R^2$, $T(x,y) = (y, -x)$.}
+
+\smallskip
+\textit{Strategy:} Show that $T$ has no real eigenvalues, then use the fact that an upper-triangular matrix must have eigenvalues on its diagonal.
+
+\medskip
+\noindent\textit{Step 1 (No real eigenvalues):}
+The characteristic polynomial is $\lambda^2 + 1 = 0$, which has no real roots. Therefore $T$ has no eigenvalues over $\R$.
+
+\medskip
+\noindent\textit{Step 2 (Upper-triangular matrices have eigenvalues on the diagonal):}
+Suppose for contradiction that there exists a basis $\beta$ of $\R^2$ such that
+\[
+    [T]_\beta = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}
+\]
+for some $a, b, d \in \R$. The eigenvalues of this matrix are $a$ and $d$, which are real numbers. But similar matrices have the same eigenvalues, and we showed $T$ has no real eigenvalues. This is a contradiction.
+
+\medskip
+Therefore, no basis of $\R^2$ gives an upper-triangular matrix for $T$.
+
+\hfill $\square$
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 17
+%==============================================================================
+
+\begin{problem}
+\textbf{(Spring 2024 Frenkel Mock Midterm, Problem 3)}
+Prove that a vector space $V$ over a field $\F$ is isomorphic to $\F^n$ (where $n$ is a positive integer) if and only if $\dim(V) = n$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Proof.}
+
+\smallskip
+\textit{Strategy:} For ($\Rightarrow$), an isomorphism sends a basis to a basis. For ($\Leftarrow$), explicitly construct an isomorphism using a basis.
+
+%----------------------------------------------------------------------
+% Forward direction
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{($\Rightarrow$) $V \cong \F^n \implies \dim V = n$.}
+
+\medskip
+\noindent\textit{Step 1 (Setup):}
+Since $V \cong \F^n$, there exists an isomorphism $\Phi \colon V \to \F^n$. Let $\{v_1, \ldots, v_m\}$ be a basis of $V$, so $\dim V = m$.
+
+\medskip
+\noindent\textit{Step 2 (Isomorphisms send bases to bases):}
+Since $\Phi$ is an isomorphism, $\{\Phi(v_1), \ldots, \Phi(v_m)\}$ is a basis of $\F^n$ (by the same argument as in Problem 4: surjectivity gives spanning, injectivity gives independence). Therefore $\dim \F^n = m$. Since $\dim \F^n = n$, we conclude $m = n$, i.e.\ $\dim V = n$.
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% Reverse direction
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{($\Leftarrow$) $\dim V = n \implies V \cong \F^n$.}
+
+\medskip
+\noindent\textit{Step 3 (Construct the map):}
+Let $\{v_1, \ldots, v_n\}$ be a basis of $V$. Define $T \colon V \to \F^n$ by
+\[
+    T(a_1 v_1 + a_2 v_2 + \cdots + a_n v_n) = (a_1, a_2, \ldots, a_n).
+\]
+This is well-defined since every $v \in V$ has a \emph{unique} representation in the basis.
+
+\medskip
+\noindent\textit{Step 4 (Linearity):}
+Let $u = \sum a_i v_i$ and $w = \sum b_i v_i$, and let $\lambda \in \F$. Then
+\[
+    T(u + \lambda w) = T\!\left(\sum_{i=1}^n (a_i + \lambda b_i)\, v_i\right) = (a_1 + \lambda b_1, \ldots, a_n + \lambda b_n) = T(u) + \lambda\, T(w).
+\]
+
+\medskip
+\noindent\textit{Step 5 (Injectivity):}
+Suppose $T(v) = 0$. Then $T(a_1 v_1 + \cdots + a_n v_n) = (0, \ldots, 0)$, so $a_1 = a_2 = \cdots = a_n = 0$. Thus $v = 0$, and $\nullsp(T) = \{0\}$.
+
+\medskip
+\noindent\textit{Step 6 (Surjectivity):}
+For any $(a_1, \ldots, a_n) \in \F^n$, the vector $v = a_1 v_1 + \cdots + a_n v_n \in V$ satisfies $T(v) = (a_1, \ldots, a_n)$.
+
+\medskip
+\noindent\textit{Step 7 (Conclude):}
+Since $T$ is a linear bijection, it is an isomorphism. Therefore $V \cong \F^n$.
+
+\hfill $\square$
+\end{solutionbox}

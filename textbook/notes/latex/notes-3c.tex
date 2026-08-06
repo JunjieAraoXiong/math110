@@ -1,0 +1,920 @@
+%==============================================================================
+% MATH 110 - Section 3C Notes: Matrices
+% Linear Algebra Done Right, 4th ed. - Sheldon Axler
+%==============================================================================
+
+\documentclass[10pt, twocolumn]{article}
+\usepackage[margin=0.75in, columnsep=0.3in]{geometry}
+
+%------------------------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, cd, shapes.geometric}
+\usepackage{graphicx}
+
+% TikZ style definitions for consistent diagrams
+\tikzset{
+    vector/.style={->, >=Stealth, thick},
+    axis/.style={->, thin},
+    point/.style={fill, circle, inner sep=1.5pt}
+}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{result}{
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=3pt, parsep=1pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Section 3C}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{property}{Property}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+% Number fields
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% Matrix/space operations
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Deg}{deg}
+
+% Polynomial space
+\newcommand{\Poly}{\mathcal{P}}
+
+% Inner products and norms
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\| #1 \|}
+\newcommand{\proj}{\operatorname{proj}}
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Section 3C: Matrices} \\[0.5em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+\section{Big Picture}
+%==============================================================================
+
+A \textbf{matrix} is really a convenient way to \textbf{record a linear map once you pick bases}. The three big ideas of this section:
+
+\begin{itemize}
+    \item Matrix \textbf{addition/scalar multiplication} match adding/scaling linear maps.
+    \item Matrix \textbf{multiplication} is defined so that it matches \textbf{composition} of linear maps.
+    \item \textbf{Rank} measures the dimension of the column space (or row space).
+\end{itemize}
+
+\medskip
+\begin{result}
+\textbf{The one fact that makes matrices possible:}
+
+If $v_1, \ldots, v_n$ is a basis of $V$, then \textbf{every} $v \in V$ can be written uniquely as $v = a_1 v_1 + \cdots + a_n v_n$. So if $T \colon V \to W$ is linear, then once you know $Tv_1, \ldots, Tv_n$, you know $Tv$ for \textbf{every} $v$:
+\[
+    Tv = a_1 Tv_1 + \cdots + a_n Tv_n.
+\]
+This is why a matrix (which stores those $Tv_k$'s) can fully encode $T$.
+\end{result}
+
+%==============================================================================
+\section{What Is an $m \times n$ Matrix}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.29 Definition: Matrix}
+
+An $m \times n$ \textbf{matrix} $A$ is a rectangular array of elements of $\F$ with $m$ rows and $n$ columns:
+\[
+    A = \begin{pmatrix} A_{1,1} & \cdots & A_{1,n} \\ \vdots & \ddots & \vdots \\ A_{m,1} & \cdots & A_{m,n} \end{pmatrix}.
+\]
+The entry in \textbf{row $j$}, \textbf{column $k$} is denoted $A_{j,k}$.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.30 Example: Indexing a Matrix}
+
+\[
+    A = \begin{pmatrix} 8 & 4 & 5 & -3i \\ 1 & 9 & 7 & 5 \end{pmatrix}.
+\]
+This is a $2 \times 4$ matrix. Then $A_{2,3}$ means ``row 2, column 3,'' which is $7$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Rule to remember:} First index = row (down), second index = column (across). An $m \times n$ matrix has $m$ rows and $n$ columns --- the first number is always the number of rows.
+\end{result}
+
+%==============================================================================
+\section{The Matrix of a Linear Map}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.31 Definition: Matrix of a Linear Map}
+
+Let $T \in \mathcal{L}(V,W)$, let $v_1, \ldots, v_n$ be a basis of $V$, and let $w_1, \ldots, w_m$ be a basis of $W$. For each $k$, write
+\[
+    Tv_k = A_{1,k}\,w_1 + \cdots + A_{m,k}\,w_m.
+\]
+The $m \times n$ matrix $\mathcal{M}(T)$ with entries $A_{j,k}$ is the \textbf{matrix of $T$} with respect to these bases.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{What the columns mean (super important):}
+
+\smallskip
+Column $k$ of $\mathcal{M}(T)$ = the list of coefficients that expresses $Tv_k$ in the $w$-basis. So: \textbf{column $k$ = coordinates of $Tv_k$}.
+
+\smallskip
+\textbf{Why the size is $m \times n$:}
+$n$ domain basis vectors $\to$ $n$ columns.
+Each image $Tv_k$ needs $m$ coordinates in $W$ $\to$ $m$ rows.
+Think: ``$m$ outputs, $n$ inputs.''
+\end{result}
+
+%==============================================================================
+\section{Using $\mathcal{M}(T)$ to Compute $Tv$}
+%==============================================================================
+
+This is the practical ``matrix does the computation'' idea.
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{How to Use the Matrix}
+
+\textbf{\textcolor{blue}{Step A:}} Write the input in the $v$-basis. If $v = x_1 v_1 + \cdots + x_n v_n$, collect the coefficients:
+\[
+    [v]_v = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step B:}} Multiply. The output coordinates (in the $w$-basis) are:
+\[
+    [Tv]_w = \mathcal{M}(T)\,[v]_v.
+\]
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Why this works (one-line proof idea):}
+\begin{align*}
+    \mathcal{M}(T)\,[v]_v &= x_1(\text{col 1}) + \cdots + x_n(\text{col }n) \\
+    &= x_1[Tv_1]_w + \cdots + x_n[Tv_n]_w \\
+    &= [Tv]_w.
+\end{align*}
+So multiplying by the matrix is the same as forming the correct linear combination of $Tv_k$'s.
+\end{result}
+
+%==============================================================================
+\section{Standard Basis Shortcut}
+%==============================================================================
+
+In $\F^n$, the \textbf{standard basis} is $e_1 = (1,0,\ldots,0)$, $e_2 = (0,1,\ldots,0)$, \ldots, $e_n = (0,\ldots,0,1)$.
+
+If you use standard bases in both domain and codomain, then:
+
+\medskip
+\begin{result}
+\textbf{Column $k$ of $\mathcal{M}(T)$ is just $Te_k$.}
+
+\smallskip
+That is why computing matrices in $\R^n$ often feels easy: you just apply $T$ to each standard basis vector and read off the outputs.
+\end{result}
+
+%==============================================================================
+\section{Computing $\mathcal{M}(T)$: Examples}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.32 Example: $\F^2 \to \F^3$}
+
+$T(x,y) = (x + 3y,\, 2x + 5y,\, 7x + 9y)$.
+
+Using standard bases:
+\begin{itemize}
+    \item $Te_1 = T(1,0) = (1,2,7)$ $\to$ column 1
+    \item $Te_2 = T(0,1) = (3,5,9)$ $\to$ column 2
+\end{itemize}
+
+So $\mathcal{M}(T) = \begin{pmatrix} 1 & 3 \\ 2 & 5 \\ 7 & 9 \end{pmatrix}$.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.33 Example: Derivative as a Matrix}
+
+$D \colon \Poly_3(\R) \to \Poly_2(\R)$, $Dp = p'$.
+
+Standard bases: $1, x, x^2, x^3$ for $\Poly_3$ and $1, x, x^2$ for $\Poly_2$.
+\begin{itemize}
+    \item $D(1) = 0$: coordinates $(0,0,0)$
+    \item $D(x) = 1$: coordinates $(1,0,0)$
+    \item $D(x^2) = 2x$: coordinates $(0,2,0)$
+    \item $D(x^3) = 3x^2$: coordinates $(0,0,3)$
+\end{itemize}
+
+Put these as columns:
+\[
+    \mathcal{M}(D) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
+\]
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Pattern:} Apply $T$ to each input basis vector, express the result in the output basis, read off coordinates to fill each column.
+\end{result}
+
+%==============================================================================
+\section{Matrix Addition}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.34 Definition: Matrix Addition}
+
+If $A$ and $C$ are $m \times n$ matrices, their \textbf{sum} is
+\[
+    (A + C)_{j,k} = A_{j,k} + C_{j,k}.
+\]
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.35 Result}
+
+$\mathcal{M}(S + T) = \mathcal{M}(S) + \mathcal{M}(T)$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Why:} $(S+T)(v_k) = Sv_k + Tv_k$, and coordinates add component-by-component, so column $k$ of $\mathcal{M}(S+T)$ equals column $k$ of $\mathcal{M}(S)$ plus column $k$ of $\mathcal{M}(T)$.
+
+Matrix addition is defined \emph{to make} the correspondence $T \mapsto \mathcal{M}(T)$ respect addition --- it is by design.
+\end{result}
+
+%==============================================================================
+\section{Scalar Multiplication of Matrices}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.36 Definition: Scalar Multiplication}
+
+For $\lambda \in \F$ and an $m \times n$ matrix $A$:
+\[
+    (\lambda A)_{j,k} = \lambda A_{j,k}.
+\]
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.38 Result}
+
+$\mathcal{M}(\lambda T) = \lambda\,\mathcal{M}(T)$.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.37 Example: Matrix Arithmetic}
+
+Compute $2\begin{pmatrix}3&1\\-1&5\end{pmatrix}+\begin{pmatrix}4&2\\1&6\end{pmatrix}$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Scale the first matrix:
+\[
+    2\begin{pmatrix}3&1\\-1&5\end{pmatrix} = \begin{pmatrix}6&2\\-2&10\end{pmatrix}.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Add entrywise:
+\[
+    \begin{pmatrix}6&2\\-2&10\end{pmatrix} + \begin{pmatrix}4&2\\1&6\end{pmatrix} = \begin{pmatrix}10&4\\-1&16\end{pmatrix}.
+\]
+\end{tcolorbox}
+
+%==============================================================================
+\section{The Vector Space $\F^{m,n}$}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.39 Notation: $\F^{m,n}$}
+
+$\F^{m,n}$ denotes the set of all $m \times n$ matrices with entries in $\F$. With matrix addition and scalar multiplication, $\F^{m,n}$ is a vector space.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.40 Result: $\dim \F^{m,n} = mn$}
+
+A matrix has $m \cdot n$ independent ``slots.'' A standard basis is: matrices $E^{(j,k)}$ that have a 1 in position $(j,k)$ and 0 elsewhere. There are $mn$ of these.
+\end{tcolorbox}
+
+\begin{result}
+Matrices are vectors too! $\F^{m,n}$ is just $\F^{mn}$ in rectangular packaging.
+\end{result}
+
+%==============================================================================
+\section{Matrix Multiplication}
+%==============================================================================
+
+This is the key conceptual part. Let $T \colon U \to V$ and $S \colon V \to W$. Then $ST \colon U \to W$ is also linear. We want matrices to \textbf{respect composition}:
+\[
+    \mathcal{M}(ST) = \mathcal{M}(S)\,\mathcal{M}(T).
+\]
+So we \textbf{define} matrix multiplication in the only natural way that makes this true.
+
+\medskip
+\begin{result}
+\textbf{Dimension check first:}
+
+If $\mathcal{M}(S)$ is $m \times n$ and $\mathcal{M}(T)$ is $n \times p$, the product should be $m \times p$. This forces: you can multiply $A_{m \times n} \cdot B_{n \times p}$ only when the \textbf{inner sizes match} (the $n$).
+\end{result}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.41 Definition: Matrix Multiplication}
+
+For $A$ ($m \times n$) and $C$ ($n \times p$), the \textbf{product} $AC$ is the $m \times p$ matrix:
+\begin{align*}
+    (AC)_{j,k} &= \sum_{r=1}^{n} A_{j,r}\,C_{r,k}.
+\end{align*}
+
+\textbf{Interpretation:} pick \textbf{row $j$} of $A$, pick \textbf{column $k$} of $C$, multiply matching entries and add (a dot product).
+\end{tcolorbox}
+
+%==============================================================================
+\section{Example of Matrix Multiplication}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.42 Example: $(3 \times 2) \cdot (2 \times 4)$}
+
+Multiply:
+\[
+    A = \begin{pmatrix} 1&2\\ 3&4\\ 5&6 \end{pmatrix},\quad
+    B = \begin{pmatrix} 6&5&4&3\\ 2&1&0&-1 \end{pmatrix}.
+\]
+
+\textbf{\textcolor{blue}{Entry (row 2, col 1):}} Row 2 of $A$ is $(3,4)$. Column 1 of $B$ is $(6,2)^t$.
+\[
+    (AB)_{2,1} = 3 \cdot 6 + 4 \cdot 2 = 26.
+\]
+
+\textbf{\textcolor{blue}{Entry (row 1, col 4):}} Row 1 of $A$ is $(1,2)$. Column 4 of $B$ is $(3,-1)^t$.
+\[
+    (AB)_{1,4} = 1 \cdot 3 + 2 \cdot (-1) = 1.
+\]
+
+Doing all entries gives the $3 \times 4$ result:
+\[
+    AB = \begin{pmatrix} 10&7&4&1\\ 26&19&12&5\\ 42&31&20&9 \end{pmatrix}.
+\]
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.43 Theorem: Matrix of a Composition}
+
+$\mathcal{M}(ST) = \mathcal{M}(S)\,\mathcal{M}(T)$.
+
+Composition of linear maps corresponds to multiplication of their matrices.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{Two important warnings:}
+\begin{itemize}
+    \item Matrix multiplication is \textbf{not commutative}: usually $AB \neq BA$.
+    \item Order matters because composition order matters.
+\end{itemize}
+\end{result}
+
+%==============================================================================
+\section{Row/Column Notation}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.44 Notation}
+
+For an $m \times n$ matrix $A$:
+\begin{itemize}
+    \item $A_{j,\bullet}$ = \textbf{row $j$} of $A$ (a $1 \times n$ row matrix).
+    \item $A_{\bullet,k}$ = \textbf{column $k$} of $A$ (an $m \times 1$ column matrix).
+\end{itemize}
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.45 Example}
+
+If $A = \begin{pmatrix} 8&4&5\\ 1&9&7 \end{pmatrix}$, then
+\[
+    A_{2,\bullet} = \begin{pmatrix} 1 & 9 & 7 \end{pmatrix},\quad A_{\bullet,2} = \begin{pmatrix} 4 \\ 9 \end{pmatrix}.
+\]
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.46 Result: Entry = Row $\cdot$ Column}
+
+$(AC)_{j,k} = A_{j,\bullet}\;C_{\bullet,k}$.
+
+The $(j,k)$ entry is the dot product of row $j$ of $A$ with column $k$ of $C$.
+\end{tcolorbox}
+
+%==============================================================================
+\section{Column View of Multiplication}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.48 Result: Column View}
+
+Column $k$ of $AC$ equals $A$ times column $k$ of $C$:
+\[
+    (AC)_{\bullet,k} = A \cdot C_{\bullet,k}.
+\]
+\end{tcolorbox}
+
+\begin{result}
+Multiplying by $C$ is like feeding each column of $C$ into the ``machine'' $A$, column-by-column.
+\end{result}
+
+\medskip
+\begin{tcolorbox}
+\textbf{3.50 Result: $Ax$ Is a Column Combination}
+
+Let $A$ be $m \times n$ and $b = (b_1,\ldots,b_n)^t$. Then:
+\[
+    Ab = b_1 A_{\bullet,1} + \cdots + b_n A_{\bullet,n}.
+\]
+$Ab$ is a \textbf{linear combination of the columns of $A$}, using the entries of $b$ as coefficients.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.49 Example}
+
+\begin{align*}
+    \begin{pmatrix}1&2\\3&4\\5&6\end{pmatrix} \begin{pmatrix}5\\1\end{pmatrix} &= 5\begin{pmatrix}1\\3\\5\end{pmatrix} + 1\begin{pmatrix}2\\4\\6\end{pmatrix} = \begin{pmatrix}7\\19\\31\end{pmatrix}.
+\end{align*}
+\end{tcolorbox}
+
+\begin{result}
+This is \emph{the} core intuition: \textbf{multiplying by a vector chooses a linear combination of columns}. The range of the map $x \mapsto Ax$ is the column space of $A$.
+\end{result}
+
+%==============================================================================
+\section{Matrix Products as Combinations}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.51 Result}
+
+If $C$ is $m \times c$ and $R$ is $c \times n$:
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Column statement:} Column $k$ of $CR$ is a linear combination of columns of $C$, using entries of column $k$ of $R$ as coefficients.
+
+    \medskip
+    \item \textbf{Row statement:} Row $j$ of $CR$ is a linear combination of rows of $R$, using entries of row $j$ of $C$ as coefficients.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{result}
+This is the ``big-picture'' reason products behave nicely: products are built out of linear combinations.
+\end{result}
+
+%==============================================================================
+\section{Column Rank and Row Rank}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.52 Definition: Column Rank, Row Rank}
+
+For $A \in \F^{m,n}$:
+\begin{itemize}
+    \item \textbf{Column rank} of $A$ = dimension of the span of the columns of $A$.
+    \item \textbf{Row rank} of $A$ = dimension of the span of the rows of $A$.
+\end{itemize}
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.53 Example}
+
+Let $A = \begin{pmatrix} 4&7&1&8\\ 3&5&2&9 \end{pmatrix}$.
+
+All columns live in $\F^2$, so the column span has dimension $\le 2$.
+
+The first two columns $\begin{pmatrix}4\\3\end{pmatrix}$ and $\begin{pmatrix}7\\5\end{pmatrix}$ are not scalar multiples $\to$ independent $\to$ dimension $\ge 2$.
+
+So \textbf{column rank = 2}.
+
+Similarly, the two rows are not scalar multiples $\to$ \textbf{row rank = 2}. They agree!
+\end{tcolorbox}
+
+%==============================================================================
+\section{Transpose}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.54 Definition: Transpose}
+
+The \textbf{transpose} of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^t$ defined by
+\[
+    (A^t)_{k,j} = A_{j,k}.
+\]
+Rows become columns and columns become rows.
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.55 Example}
+
+\[
+    \begin{pmatrix} 5&-7\\ 3&8\\ -4&2 \end{pmatrix}^t = \begin{pmatrix} 5&3&-4\\ -7&8&2 \end{pmatrix}.
+\]
+\end{tcolorbox}
+
+\medskip
+\begin{result}
+\textbf{Useful transpose identities:}
+\begin{itemize}
+    \item $(A + B)^t = A^t + B^t$
+    \item $(\lambda A)^t = \lambda A^t$
+    \item $(AC)^t = C^t A^t$ (note the \textbf{order reverses}!)
+\end{itemize}
+\end{result}
+
+%==============================================================================
+\section{Column-Row Factorization}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.56 Result: Column-Row Factorization}
+
+If the column rank of $A$ is $c \ge 1$, then $A = CR$ where $C$ is $m \times c$ and $R$ is $c \times n$.
+\end{tcolorbox}
+
+\begin{result}
+\textbf{What $C$ and $R$ mean:}
+\begin{itemize}
+    \item $C$ contains $c$ columns of $A$ that form a \textbf{basis} for the column space.
+    \item $R$ tells you how to \textbf{rebuild} every column of $A$ as a combination of those basis columns.
+\end{itemize}
+\end{result}
+
+\medskip
+\begin{tcolorbox}[colframe=black!50]
+\textbf{Worked Example}
+
+Let $A = \begin{pmatrix} 1&2&3\\ 0&1&4 \end{pmatrix}$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1:}} Columns 1 and 2 are independent, so $c = 2$. Let
+$C = \begin{pmatrix} 1&2\\ 0&1 \end{pmatrix}$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2:}} Express column 3 as a combination of columns of $C$:
+\[
+    \begin{pmatrix}3\\4\end{pmatrix} = \alpha\begin{pmatrix}1\\0\end{pmatrix} + \beta\begin{pmatrix}2\\1\end{pmatrix} = \begin{pmatrix}\alpha+2\beta\\\beta\end{pmatrix}.
+\]
+Solve: $\beta = 4$, $\alpha = 3 - 8 = -5$.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3:}} The coefficient columns give $R$:
+\[
+    R = \begin{pmatrix} 1&0&-5\\ 0&1&4 \end{pmatrix}.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Check:}} $CR = \begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}1&0&-5\\0&1&4\end{pmatrix} = \begin{pmatrix}1&2&3\\0&1&4\end{pmatrix} = A$. \checkmark
+\end{tcolorbox}
+
+%==============================================================================
+\section{Column Rank = Row Rank}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.57 Theorem}
+
+For any matrix $A$: column rank of $A$ = row rank of $A$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Row rank $\le$ column rank):}} Let $c$ = column rank. By 3.56, $A = CR$ where $R$ has $c$ rows. By 3.51(b), every row of $A = CR$ is a linear combination of rows of $R$. Since $R$ has only $c$ rows:
+\[
+    \text{row rank}(A) \le c = \text{column rank}(A).
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Apply to $A^t$):}} Apply Step 1 to $A^t$:
+\[
+    \text{row rank}(A^t) \le \text{column rank}(A^t).
+\]
+But columns of $A^t$ = rows of $A$ and rows of $A^t$ = columns of $A$. So this says:
+\[
+    \text{column rank}(A) \le \text{row rank}(A).
+\]
+Combining both inequalities:
+\[
+    \text{column rank}(A) = \text{row rank}(A).
+\]
+\hfill $\square$
+
+\medskip
+\begin{result}
+This surprising result says we can speak of ``the rank'' without specifying rows or columns --- they always agree.
+\end{result}
+
+%==============================================================================
+\section{Rank}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.58 Definition: Rank}
+
+The \textbf{rank} of a matrix $A$ is the column rank of $A$ (which equals the row rank of $A$ by 3.57).
+\end{tcolorbox}
+
+\begin{result}
+\textbf{In plain English:} rank = ``how many independent columns (or rows) the matrix really has.''
+
+For a linear map $T$ with $\mathcal{M}(T) = A$: $\rank A = \dim \range T$. So the matrix notion of rank matches the linear-map notion.
+\end{result}
+
+%==============================================================================
+\newpage
+\section{Idea Map: How the Concepts Connect}
+%==============================================================================
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={align=center, font=\scriptsize},
+    concept/.style={rectangle, draw, rounded corners=3pt,
+        inner sep=3pt, font=\scriptsize\bfseries,
+        minimum width=1.4cm},
+    arrow/.style={->, >=Stealth, thick},
+    label/.style={font=\tiny, midway, fill=white,
+        inner sep=1pt}
+]
+% Row 1: top
+\node[concept] (T) at (0,0) {Linear map\\$T$};
+\node[concept] (MT) at (2.2,0) {$\mathcal{M}(T)$};
+
+% Row 2: operations
+\node[concept] (add) at (-1.2,-1.4) {Addition\\(3.35)};
+\node[concept] (scl) at (0.7,-1.4) {Scalar mult\\(3.38)};
+\node[concept] (comp) at (2.6,-1.4) {Compose\\$\to$ Mult (3.43)};
+
+% Row 3: spaces
+\node[concept] (colsp) at (-0.4,-2.8) {Column\\space};
+\node[concept] (rowsp) at (1.6,-2.8) {Row\\space};
+
+% Row 4: rank
+\node[concept] (rnk) at (0.6,-4.0) {Rank\\(3.58)};
+
+% Side: factorization
+\node[concept] (CR) at (3.2,-2.8) {$A\!=\!CR$\\(3.56)};
+\node[concept] (eq) at (3.2,-4.0) {col $=$ row\\rank (3.57)};
+
+% Arrows
+\draw[arrow] (T) -- node[label, above] {choose bases} (MT);
+\draw[arrow] (MT) -- (add);
+\draw[arrow] (MT) -- (scl);
+\draw[arrow] (MT) -- (comp);
+\draw[arrow] (MT) -- (colsp);
+\draw[arrow] (MT) -- (rowsp);
+\draw[arrow] (colsp) -- (rnk);
+\draw[arrow] (rowsp) -- (rnk);
+\draw[arrow] (CR) -- (eq);
+\draw[arrow] (eq) -- (rnk);
+\end{tikzpicture}
+\end{center}
+
+\begin{result}
+\textbf{Reading the map:} $\mathcal{M}(T)$ is a concrete representation of a linear map. All map operations (add, scale, compose) become matrix operations. The rank ties together column space, row space, and the range of the map.
+\end{result}
+
+%==============================================================================
+\section{Quick Test Guide}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{How do I\ldots}
+
+\smallskip
+\textbf{Compute $\mathcal{M}(T)$?}\\
+Apply $T$ to each input basis vector, express results in the output basis, fill columns.
+
+\smallskip
+\textbf{Multiply two matrices?}\\
+Use entry formula $(AC)_{j,k} = \sum_r A_{j,r} C_{r,k}$, or the column view: column $k$ of $AC$ = $A \cdot$ (column $k$ of $C$).
+
+\smallskip
+\textbf{Find the rank?}\\
+Count the number of linearly independent columns (or rows).
+
+\smallskip
+\textbf{Check if $Ax = b$ has a solution?}\\
+Determine if $b$ is in the column space of $A$ (i.e., a linear combination of $A$'s columns).
+
+\smallskip
+\textbf{Transpose a product?}\\
+$(AC)^t = C^t A^t$ --- reverse the order!
+\end{tcolorbox}
+
+%==============================================================================
+\section{Common Mistakes}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=red!60!black, colback=red!3]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Wrong matrix size.} $\mathcal{M}(T)$ for $T \in \mathcal{L}(V,W)$ is $m \times n$ (not $n \times m$), where $m = \dim W$, $n = \dim V$. Rows = output, columns = input.
+
+    \item \textbf{Assuming $AB = BA$.} Matrix multiplication is NOT commutative. Even when both products are defined, they are usually different.
+
+    \item \textbf{Forgetting dimension compatibility.} $(m \times n)(n \times p) = m \times p$. The inner dimensions must match.
+
+    \item \textbf{Transposing a product in the wrong order.} $(AC)^t = C^t A^t$, NOT $A^t C^t$. The order reverses!
+
+    \item \textbf{Confusing the matrix with the map.} The matrix depends on the choice of bases. The same linear map has different matrices in different bases.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Memory Tricks}
+%==============================================================================
+
+\begin{tcolorbox}[colback=blue!3, colframe=blue!40!black]
+\begin{itemize}
+    \item \textbf{3.31} = ``column $k$ = where basis vector $k$ goes.'' Each column records one input.
+    \item \textbf{Size mnemonic} = ``rows = output ($m$), columns = input ($n$).'' Think $m \times n$: $m$ rows for $W$, $n$ columns for $V$.
+    \item \textbf{Multiplication} = ``row eats column.'' Entry $(j,k)$ is row $j$ dotted with column $k$.
+    \item \textbf{Transpose reversal} = ``socks then shoes on, shoes then socks off.'' $(AC)^t = C^t A^t$.
+    \item \textbf{Rank} = ``column rank = row rank, always.'' One number, two ways to compute it.
+    \item \textbf{$Ax$ = column combination} = ``the $x_i$ tell you how much of each column to take.''
+\end{itemize}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Comparison Table}
+%==============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{1.4cm}p{1.9cm}p{2.7cm}@{}}
+\toprule
+\textbf{Op.} & \textbf{Map} & \textbf{Matrix} \\
+\midrule
+Addition & $S + T$ & $\mathcal{M}(S)\!+\!\mathcal{M}(T)$ \\
+Scalar mult & $\lambda T$ & $\lambda \mathcal{M}(T)$ \\
+Compose & $ST$ & $\mathcal{M}(S)\mathcal{M}(T)$ \\
+Range dim & $\dim \range T$ & $\rank \mathcal{M}(T)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==============================================================================
+\newpage
+\section*{Key Results Summary}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{Definitions:}
+\begin{itemize}
+    \item Matrix (3.29), Matrix of a linear map (3.31), Matrix addition (3.34), Scalar multiplication (3.36), $\F^{m,n}$ (3.39), Matrix multiplication (3.41), Row/column notation (3.44), Column rank \& row rank (3.52), Transpose (3.54), Rank (3.58)
+\end{itemize}
+
+\smallskip
+\textbf{Key Theorems:}
+\begin{itemize}
+    \item (3.35) $\mathcal{M}(S+T) = \mathcal{M}(S) + \mathcal{M}(T)$
+    \item (3.38) $\mathcal{M}(\lambda T) = \lambda \mathcal{M}(T)$
+    \item (3.40) $\dim \F^{m,n} = mn$
+    \item (3.43) $\mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T)$
+    \item (3.50) $Ax$ = linear combination of columns
+    \item (3.51) Column/row linear combination views
+    \item (3.56) Column-row factorization $A = CR$
+    \item (3.57) Column rank = row rank
+\end{itemize}
+
+\smallskip
+\textbf{Common Problem Types:}
+\begin{description}[style=nextline, leftmargin=1em, labelindent=0pt]
+    \item[Compute $\mathcal{M}(T)$]
+    Apply $T$ to each basis vector, read coordinates.
+
+    \item[Multiply matrices]
+    Entry formula or column view.
+
+    \item[Find rank]
+    Find max independent columns (or rows).
+\end{description}
+\end{tcolorbox}
+
+\vfill
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{Key Takeaways}
+\end{center}
+\begin{enumerate}
+    \item \textbf{Pick bases $\to$ encode a linear map:} every $T \in \mathcal{L}(V,W)$ becomes an $m \times n$ array of numbers (3.31)
+    \item \textbf{Matrix ops mirror map ops:} addition, scalar multiplication, and multiplication are designed to match adding, scaling, and composing linear maps (3.35, 3.38, 3.43)
+    \item \textbf{$Ax$ = column combination:} this is the single most useful way to think about matrix-vector multiplication (3.50)
+    \item \textbf{Multiplication is not commutative:} $AB \neq BA$ in general, because composition order matters
+    \item \textbf{Column rank = row rank:} one well-defined ``rank'' for every matrix (3.57, 3.58)
+    \item \textbf{Rank = $\dim \range T$:} the matrix notion of rank matches the linear-map notion, connecting abstract and concrete viewpoints
+\end{enumerate}
+
+\subsection*{Relevant Exercises}
+Practice these problems from LADR to reinforce the material:
+\begin{itemize}
+    \item Section 3C: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+\end{itemize}
+
+\end{document}

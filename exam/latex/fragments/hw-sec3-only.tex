@@ -1,0 +1,588 @@
+% ── 3A Problems ──
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 1]}
+
+\smallskip
+\noindent
+Suppose $b, c \in \R$. Define $T\colon \R^3 \to \R^2$ by
+\[
+  T(x, y, z) = (2x - 4y + 3z + b,\, 6x + cxyz).
+\]
+Show that $T$ is linear if and only if $b = c = 0$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 2]}
+
+\smallskip
+\noindent
+Suppose $b, c \in \R$. Define $T\colon \Poly(\R) \to \R^2$ by
+\[
+  Tp = \bigl(3p(4) + 5p'(6) + bp(1)p(2),\; \textstyle\int_{-1}^{2} x^3 p(x)\,dx + c\sin p(0)\bigr).
+\]
+Show that $T$ is linear if and only if $b = c = 0$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 3]}
+
+\smallskip
+\noindent
+Suppose that $T \in \Lin(\F^n, \F^m)$. Show that there exist scalars $A_{j,k} \in \F$ for $j = 1, \dots, m$ and $k = 1, \dots, n$ such that
+\[
+  T(x_1, \dots, x_n) = (A_{1,1}x_1 + \cdots + A_{1,n}\,x_n,\, \dots,\, A_{m,1}x_1 + \cdots + A_{m,n}\,x_n)
+\]
+for every $(x_1, \dots, x_n) \in \F^n$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 4]}
+
+\smallskip
+\noindent
+Suppose $T \in \Lin(V, W)$ and $v_1, \dots, v_m$ is a list of vectors in $V$ such that $Tv_1, \dots, Tv_m$ is a linearly independent list in $W$. Prove that $v_1, \dots, v_m$ is linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 5]}
+
+\smallskip
+\noindent
+Prove that $\Lin(V, W)$ is a vector space.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 6]}
+
+\smallskip
+\noindent
+Prove that multiplication of linear maps has the associative, identity, and distributive properties.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 7]}
+
+\smallskip
+\noindent
+Show that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\dim V = 1$ and $T \in \Lin(V)$, then there exists $\lambda \in \F$ such that $Tv = \lambda v$ for all $v \in V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 8]}
+
+\smallskip
+\noindent
+Give an example of a function $\varphi\colon \R^2 \to \R$ such that
+\[
+  \varphi(av) = a\varphi(v)
+\]
+for all $a \in \R$ and all $v \in \R^2$ but $\varphi$ is not linear.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 9]}
+
+\smallskip
+\noindent
+Give an example of a function $\varphi\colon \C \to \C$ such that
+\[
+  \varphi(w + z) = \varphi(w) + \varphi(z)
+\]
+for all $w, z \in \C$ but $\varphi$ is not linear. (Here $\C$ is thought of as a complex vector space.)
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 10]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $q \in \Poly(\R)$ and $T\colon \Poly(\R) \to \Poly(\R)$ is defined by $Tp = q \circ p$, then $T$ is a linear map.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 11]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional and $T \in \Lin(V)$. Prove that $T$ is a scalar multiple of the identity if and only if $ST = TS$ for every $S \in \Lin(V)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 12]}
+
+\smallskip
+\noindent
+Suppose $U$ is a subspace of $V$ with $U \neq V$. Suppose $S \in \Lin(U, W)$ and $S \neq 0$. Define $T\colon V \to W$ by
+\[
+  Tv = \begin{cases}
+    Sv & \text{if } v \in U, \\
+    0  & \text{if } v \in V \text{ and } v \notin U.
+  \end{cases}
+\]
+Prove that $T$ is not a linear map on $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 13]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional. Prove that every linear map on a subspace of $V$ can be extended to a linear map on $V$. In other words, show that if $U$ is a subspace of $V$ and $S \in \Lin(U, W)$, then there exists $T \in \Lin(V, W)$ such that $Tu = Su$ for all $u \in U$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 14]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional with $\dim V > 0$, and suppose $W$ is infinite-dimensional. Prove that $\Lin(V, W)$ is infinite-dimensional.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 15]}
+
+\smallskip
+\noindent
+Suppose $v_1, \dots, v_m$ is a linearly dependent list of vectors in $V$. Suppose also that $W \neq \{0\}$. Prove that there exist $w_1, \dots, w_m \in W$ such that no $T \in \Lin(V, W)$ satisfies $Tv_k = w_k$ for each $k = 1, \dots, m$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 16]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional with $\dim V > 1$. Prove that there exist $S, T \in \Lin(V)$ such that $ST \neq TS$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3A, Ex.\ 17]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional. Show that the only two-sided ideals of $\Lin(V)$ are $\{0\}$ and $\Lin(V)$.
+
+A subspace $\mathcal{E}$ of $\Lin(V)$ is called a \textbf{two-sided ideal} of $\Lin(V)$ if $TE \in \mathcal{E}$ and $ET \in \mathcal{E}$ for all $E \in \mathcal{E}$ and all $T \in \Lin(V)$.
+\end{problem}
+
+\vfill
+\newpage
+
+% ── 3B Problems ──
+% NOTE: Axler 3B.2, 3B.27, 3B.29 are SKIPPED (already in test bank)
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 1]}
+
+\smallskip
+\noindent
+Give an example of a linear map $T$ with $\dim \nullsp T = 3$ and $\dim \range T = 2$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 3]}
+
+\smallskip
+\noindent
+Suppose $v_1, \dots, v_m$ is a list of vectors in $V$. Define $T \in \Lin(\F^m, V)$ by
+\[
+  T(z_1, \dots, z_m) = z_1 v_1 + \cdots + z_m v_m.
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item What property of $T$ corresponds to $v_1, \dots, v_m$ spanning $V$?
+  \item What property of $T$ corresponds to the list $v_1, \dots, v_m$ being linearly independent?
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 4]}
+
+\smallskip
+\noindent
+Show that $\{T \in \Lin(\R^5, \R^4) : \dim \nullsp T > 2\}$ is not a subspace of $\Lin(\R^5, \R^4)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 5]}
+
+\smallskip
+\noindent
+Give an example of $T \in \Lin(\R^4)$ such that $\range T = \nullsp T$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 6]}
+
+\smallskip
+\noindent
+Prove that there does not exist $T \in \Lin(\R^5)$ such that $\range T = \nullsp T$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 7]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are finite-dimensional with $2 \leq \dim V \leq \dim W$. Show that $\{T \in \Lin(V, W) : T \text{ is not injective}\}$ is not a subspace of $\Lin(V, W)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 8]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are finite-dimensional with $\dim V \geq \dim W \geq 2$. Show that $\{T \in \Lin(V, W) : T \text{ is not surjective}\}$ is not a subspace of $\Lin(V, W)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 9]}
+
+\smallskip
+\noindent
+Suppose $T \in \Lin(V, W)$ is injective and $v_1, \dots, v_n$ is linearly independent in $V$. Prove that $Tv_1, \dots, Tv_n$ is linearly independent in $W$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 10]}
+
+\smallskip
+\noindent
+Suppose $v_1, \dots, v_n$ spans $V$ and $T \in \Lin(V, W)$. Show that $Tv_1, \dots, Tv_n$ spans $\range T$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 11]}
+
+\smallskip
+\noindent
+Suppose that $V$ is finite-dimensional and that $T \in \Lin(V, W)$. Prove that there exists a subspace $U$ of $V$ such that
+\[
+  U \cap \nullsp T = \{0\} \quad \text{and} \quad \range T = \{Tu : u \in U\}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 12]}
+
+\smallskip
+\noindent
+Suppose $T$ is a linear map from $\F^4$ to $\F^2$ such that
+\[
+  \nullsp T = \{(x_1, x_2, x_3, x_4) \in \F^4 : x_1 = 5x_2 \text{ and } x_3 = 7x_4\}.
+\]
+Prove that $T$ is surjective.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 13]}
+
+\smallskip
+\noindent
+Suppose $U$ is a three-dimensional subspace of $\R^8$ and that $T$ is a linear map from $\R^8$ to $\R^5$ such that $\nullsp T = U$. Prove that $T$ is surjective.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 14]}
+
+\smallskip
+\noindent
+Prove that there does not exist a linear map from $\F^5$ to $\F^2$ whose null space equals $\{(x_1, x_2, x_3, x_4, x_5) \in \F^5 : x_1 = 3x_2 \text{ and } x_3 = x_4 = x_5\}$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 15]}
+
+\smallskip
+\noindent
+Suppose there exists a linear map on $V$ whose null space and range are both finite-dimensional. Prove that $V$ is finite-dimensional.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 16]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are both finite-dimensional. Prove that there exists an injective linear map from $V$ to $W$ if and only if $\dim V \leq \dim W$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 17]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are both finite-dimensional. Prove that there exists a surjective linear map from $V$ onto $W$ if and only if $\dim V \geq \dim W$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 18]}
+
+\smallskip
+\noindent
+Suppose $V$ and $W$ are finite-dimensional and that $U$ is a subspace of $V$. Prove that there exists $T \in \Lin(V, W)$ such that $\nullsp T = U$ if and only if $\dim U \geq \dim V - \dim W$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 19]}
+
+\smallskip
+\noindent
+Suppose $W$ is finite-dimensional and $T \in \Lin(V, W)$. Prove that $T$ is injective if and only if there exists $S \in \Lin(W, V)$ such that $ST$ is the identity operator on $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 20]}
+
+\smallskip
+\noindent
+Suppose $W$ is finite-dimensional and $T \in \Lin(V, W)$. Prove that $T$ is surjective if and only if there exists $S \in \Lin(W, V)$ such that $TS$ is the identity operator on $W$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 21]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional, $T \in \Lin(V, W)$, and $U$ is a subspace of $W$. Prove that $\{v \in V : Tv \in U\}$ is a subspace of $V$ and
+\[
+  \dim\{v \in V : Tv \in U\} = \dim \nullsp T + \dim(U \cap \range T).
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 22]}
+
+\smallskip
+\noindent
+Suppose $U$ and $V$ are finite-dimensional vector spaces and $S \in \Lin(V, W)$ and $T \in \Lin(U, V)$. Prove that
+\[
+  \dim \nullsp ST \leq \dim \nullsp S + \dim \nullsp T.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 23]}
+
+\smallskip
+\noindent
+Suppose $U$ and $V$ are finite-dimensional vector spaces and $S \in \Lin(V, W)$ and $T \in \Lin(U, V)$. Prove that
+\[
+  \dim \range ST \leq \min\{\dim \range S,\, \dim \range T\}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 24]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Suppose $\dim V = 5$ and $S, T \in \Lin(V)$ are such that $ST = 0$. Prove that $\dim \range TS \leq 2$.
+  \item Give an example of $S, T \in \Lin(\F^5)$ with $ST = 0$ and $\dim \range TS = 2$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 25]}
+
+\smallskip
+\noindent
+Suppose that $W$ is finite-dimensional and $S, T \in \Lin(V, W)$. Prove that $\nullsp S \subseteq \nullsp T$ if and only if there exists $E \in \Lin(W)$ such that $T = ES$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 26]}
+
+\smallskip
+\noindent
+Suppose that $V$ is finite-dimensional and $S, T \in \Lin(V, W)$. Prove that $\range S \subseteq \range T$ if and only if there exists $E \in \Lin(V)$ such that $S = TE$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 28]}
+
+\smallskip
+\noindent
+Suppose $D \in \Lin(\Poly(\R))$ is such that $\deg Dp = (\deg p) - 1$ for every nonconstant polynomial $p \in \Poly(\R)$. Prove that $D$ is surjective.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 30]}
+
+\smallskip
+\noindent
+Suppose $\varphi \in \Lin(V, \F)$ and $\varphi \neq 0$. Suppose $u \in V$ is not in $\nullsp \varphi$. Prove that
+\[
+  V = \nullsp \varphi \oplus \{au : a \in \F\}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 31]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional, $X$ is a subspace of $V$, and $Y$ is a finite-dimensional subspace of $W$. Prove that there exists $T \in \Lin(V, W)$ such that $\nullsp T = X$ and $\range T = Y$ if and only if $\dim X + \dim Y = \dim V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 32]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional with $\dim V > 1$. Show that if $\varphi\colon \Lin(V) \to \F$ is a linear map such that $\varphi(ST) = \varphi(S)\varphi(T)$ for all $S, T \in \Lin(V)$, then $\varphi = 0$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 3B, Ex.\ 33]}
+
+\smallskip
+\noindent
+Suppose that $V$ and $W$ are real vector spaces and $T \in \Lin(V, W)$. Define $T_{\C}\colon V_{\C} \to W_{\C}$ by
+\[
+  T_{\C}(u + iv) = Tu + iTv
+\]
+for all $u, v \in V$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $T_{\C}$ is a (complex) linear map from $V_{\C}$ to $W_{\C}$.
+  \item Show that $T_{\C}$ is injective if and only if $T$ is injective.
+  \item Show that $\range T_{\C} = W_{\C}$ if and only if $\range T = W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage

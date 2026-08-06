@@ -1,0 +1,480 @@
+%==============================================================================
+% QUIZ 4 ANSWERS
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% Solution box
+\newtcolorbox{solutionbox}{
+    breakable,
+    boxrule=0.5pt,
+    colback=black!3,
+    colframe=black!40,
+    arc=0pt,
+    boxsep=4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+% Light highlight for key results (no heavy border)
+\newtcolorbox{result}{
+    breakable,
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Quiz 4 Answers}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Quiz 4: Linear Algebra} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a finite-dimensional vector space over a field $F$ and $v_1, \ldots, v_m \in V$.
+Define a linear map $R \colon V' \to F^{1,m}$ by the formula
+$R(\varphi) = (\varphi(v_1), \ldots, \varphi(v_m))$.
+Prove that $R$ is injective if and only if the list $v_1, \ldots, v_m$ spans $V$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} We prove both directions of the biconditional separately.
+If the $v_i$ span $V$, then knowing $\varphi$ on the $v_i$ determines $\varphi$ everywhere.
+If the $v_i$ do \emph{not} span $V$, we construct a nonzero $\varphi$ in $\ker R$.
+
+\begin{result}
+\textbf{Key equivalence.}
+$R$ is injective $\iff$ $\ker R = \{0\}$, i.e.,
+the only $\varphi \in V'$ with $\varphi(v_1) = \cdots = \varphi(v_m) = 0$
+is $\varphi = 0$.
+\end{result}
+
+\medskip
+\noindent\textit{Step 0 (Verify $R$ is linear):}
+Take $\varphi, \psi \in V'$ and scalars $a, b \in F$.  For each $i$:
+\[
+    (a\varphi + b\psi)(v_i) = a\,\varphi(v_i) + b\,\psi(v_i)
+\]
+since $\varphi$ and $\psi$ are linear functionals.  Therefore:
+\[
+    R(a\varphi + b\psi)
+    = \bigl((a\varphi + b\psi)(v_1),\;\ldots,\;(a\varphi + b\psi)(v_m)\bigr)
+    = a\,R(\varphi) + b\,R(\psi).
+\]
+Thus $R$ is linear.
+
+%----------------------------------------------------------------------
+% DIRECTION 1
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Direction 1: \; $v_1, \ldots, v_m$ spans $V$ $\implies$ $R$ is injective.}
+
+\medskip
+\noindent\textit{Step 1 (Take $\varphi \in \ker R$):}
+Suppose $v_1, \ldots, v_m$ spans $V$.  We show $\ker R = \{0\}$.
+Let $\varphi \in \ker R$.  Then $R(\varphi) = 0$, which means:
+\[
+    \varphi(v_1) = 0, \quad \varphi(v_2) = 0, \quad \ldots, \quad \varphi(v_m) = 0.
+\]
+
+\medskip
+\noindent\textit{Step 2 (Write an arbitrary vector as a span combination):}
+Let $v \in V$ be arbitrary.  Since $v_1, \ldots, v_m$ spans $V$,
+there exist scalars $a_1, \ldots, a_m \in F$ such that
+\[
+    v = a_1 v_1 + a_2 v_2 + \cdots + a_m v_m.
+\]
+
+\medskip
+\noindent\textit{Step 3 (Apply $\varphi$ and use linearity):}
+By linearity of $\varphi$:
+\[
+    \varphi(v) = a_1\,\varphi(v_1) + a_2\,\varphi(v_2) + \cdots + a_m\,\varphi(v_m).
+\]
+
+\medskip
+\noindent\textit{Step 4 (Substitute $\varphi(v_i) = 0$):}
+Since each $\varphi(v_i) = 0$ from Step~1:
+\[
+    \varphi(v) = a_1 \cdot 0 + a_2 \cdot 0 + \cdots + a_m \cdot 0 = 0.
+\]
+
+\medskip
+\noindent\textit{Step 5 (Conclude $\varphi$ is the zero functional):}
+Since $v \in V$ was arbitrary, $\varphi(v) = 0$ for all $v \in V$,
+so $\varphi = 0$.  We have shown $\ker R = \{0\}$, hence $R$ is injective.
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% DIRECTION 2
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Direction 2: \; $R$ injective $\implies$ $v_1, \ldots, v_m$ spans $V$.}
+
+\medskip
+We prove the \textbf{contrapositive}: if $v_1, \ldots, v_m$ does \emph{not} span $V$,
+then $R$ is \emph{not} injective.
+
+\medskip
+\noindent\textit{Step 1 (Assume the vectors do not span $V$):}
+Let $W = \spn(v_1, \ldots, v_m)$.  By assumption $W \neq V$,
+so $W$ is a proper subspace of $V$.
+
+\medskip
+\noindent\textit{Step 2 (Choose a basis of $W$ and extend to a basis of $V$):}
+Since $V$ is finite-dimensional, let $(w_1, \ldots, w_k)$ be a basis of $W$.
+Since $W \subsetneq V$, we can extend this to a basis of $V$:
+\[
+    (w_1, \ldots, w_k, u_{k+1}, \ldots, u_n)
+\]
+where $n = \dim V$ and $k < n$ (at least one extra vector exists).
+
+\medskip
+\noindent\textit{Step 3 (Define a linear functional $\varphi$ on this basis):}
+Define $\varphi \colon V \to F$ by specifying its values on the basis:
+\[
+    \varphi(w_j) = 0 \;\text{ for } j = 1, \ldots, k, \qquad
+    \varphi(u_{k+1}) = 1, \qquad
+    \varphi(u_j) = 0 \;\text{ for } j = k{+}2, \ldots, n.
+\]
+
+\medskip
+\noindent\textit{Step 4 ($\varphi$ is a well-defined linear functional):}
+Every $v \in V$ has a unique expansion in the basis:
+$v = a_1 w_1 + \cdots + a_k w_k + b_{k+1} u_{k+1} + \cdots + b_n u_n$.
+Setting $\varphi(v) = b_{k+1}$ (the coefficient of $u_{k+1}$) extends the basis
+values linearly, so $\varphi$ is well-defined and linear.  Thus $\varphi \in V'$.
+
+\medskip
+\noindent\textit{Step 5 (Show $\varphi \neq 0$):}
+Since $\varphi(u_{k+1}) = 1 \neq 0$, the functional $\varphi$ is not the zero map.
+
+\medskip
+\noindent\textit{Step 6 (Show $\varphi(v_i) = 0$ for all $i$):}
+Each $v_i \in W = \spn(w_1, \ldots, w_k)$, so
+$v_i = c_{i1}\,w_1 + \cdots + c_{ik}\,w_k$ for some $c_{ij} \in F$.
+By linearity:
+\[
+    \varphi(v_i)
+    = c_{i1}\,\varphi(w_1) + \cdots + c_{ik}\,\varphi(w_k)
+    = 0
+    \qquad \text{for each } i = 1, \ldots, m.
+\]
+
+\medskip
+\noindent\textit{Step 7 (Conclude $R(\varphi) = 0$ but $\varphi \neq 0$):}
+By definition, $R(\varphi) = (\varphi(v_1), \ldots, \varphi(v_m)) = (0, \ldots, 0)$.
+So $\varphi \in \ker R$ with $\varphi \neq 0$, hence $\ker R \neq \{0\}$
+and $R$ is not injective.
+
+\smallskip
+This proves the contrapositive, so $R$ injective $\implies$ $v_1, \ldots, v_m$ spans $V$.
+
+\hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{Conclusion:} $R \colon V' \to F^{1,m}$ is injective
+if and only if $v_1, \ldots, v_m$ spans $V$.
+
+\smallskip
+\textit{Direction~1}: spanning $\implies$ $\ker R = \{0\}$
+(knowing $\varphi$ on a spanning set determines $\varphi$ everywhere).
+
+\textit{Direction~2}: contrapositive---extend a basis of $W = \spn(v_1, \ldots, v_m)$
+to build a nonzero $\varphi \in \ker R$.
+}}
+\end{center}
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a finite-dimensional vector space over a field $F$ and $A, B \colon V \to V$
+two linear operators on $V$.  Prove that the linear operators $AB$ and $BA$ have the
+same eigenvalues.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} We show $\lambda$ is an eigenvalue of $AB$ if and only if
+$\lambda$ is an eigenvalue of $BA$.  Two cases:
+$\lambda \neq 0$ (transform eigenvectors directly) and
+$\lambda = 0$ (use invertibility).
+
+Let $n = \dim V$ (finite).
+
+%----------------------------------------------------------------------
+% CASE 1
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Case 1: Nonzero eigenvalues ($\lambda \neq 0$).}
+
+\medskip
+\noindent\textit{Forward direction: $\lambda \in \mathrm{Eig}(AB) \implies \lambda \in \mathrm{Eig}(BA)$.}
+
+\medskip
+\noindent\textit{Step 1 (Start from an eigenvector of $AB$):}
+Assume $\lambda \neq 0$ is an eigenvalue of $AB$.
+Then there exists $v \in V$, $v \neq 0$, such that
+\[
+    (AB)v = \lambda v.
+\]
+
+\medskip
+\noindent\textit{Step 2 (Show $Bv \neq 0$):}
+Suppose for contradiction that $Bv = 0$.  Then:
+\[
+    \lambda v = (AB)v = A(Bv) = A(0) = 0.
+\]
+Since $\lambda \neq 0$, this forces $v = 0$, contradicting $v \neq 0$.
+Thus $Bv \neq 0$.
+
+\medskip
+\noindent\textit{Step 3 (Apply $B$ to both sides):}
+Applying $B$ to $(AB)v = \lambda v$:
+\begin{align*}
+    B\bigl((AB)v\bigr) &= B(\lambda v), \\
+    (BA)(Bv) &= \lambda(Bv).
+\end{align*}
+(The left side uses associativity: $B \circ (A \circ B) = (B \circ A) \circ B$;
+the right side uses linearity of $B$.)
+
+\medskip
+\noindent\textit{Step 4 (Conclude $\lambda \in \mathrm{Eig}(BA)$):}
+We have found a nonzero vector $w = Bv \neq 0$ satisfying $(BA)w = \lambda w$.
+So $\lambda$ is an eigenvalue of $BA$.
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Reverse direction: $\lambda \in \mathrm{Eig}(BA) \implies \lambda \in \mathrm{Eig}(AB)$.}
+
+\medskip
+\noindent\textit{Step 5 (Repeat with $A$ and $B$ swapped):}
+Now assume $\lambda \neq 0$ is an eigenvalue of $BA$.
+Then there exists $y \in V$, $y \neq 0$, such that $(BA)y = \lambda y$.
+
+\smallskip
+\textit{Show $Ay \neq 0$:}
+If $Ay = 0$, then $\lambda y = (BA)y = B(Ay) = B(0) = 0$,
+so $\lambda \neq 0$ forces $y = 0$: contradiction.  Thus $Ay \neq 0$.
+
+\smallskip
+\textit{Apply $A$ to both sides:}
+\[
+    A\bigl((BA)y\bigr) = A(\lambda y)
+    \;\implies\;
+    (AB)(Ay) = \lambda(Ay).
+\]
+So $Ay \neq 0$ is an eigenvector of $AB$ with eigenvalue $\lambda$.
+
+\smallskip
+Thus for $\lambda \neq 0$:
+$\lambda \in \mathrm{Eig}(AB)$ if and only if $\lambda \in \mathrm{Eig}(BA)$.
+
+\hfill $\checkmark$
+
+%----------------------------------------------------------------------
+% CASE 2
+%----------------------------------------------------------------------
+
+\bigskip
+\noindent\textbf{Case 2: The eigenvalue $0$.}
+
+\medskip
+We use the following finite-dimensional fact:
+
+\begin{result}
+\textbf{Fact.} For a linear operator $T \colon V \to V$ on a finite-dimensional space:
+$0$ is an eigenvalue of $T$ if and only if $T$ is \textbf{not invertible}.
+
+\smallskip
+\textit{Proof:}
+If $0$ is an eigenvalue, there exists $v \neq 0$ with $Tv = 0$,
+so $T$ is not injective, hence not invertible.
+Conversely, if $T$ is not invertible, then $T$ is not injective
+(in finite dimensions, not invertible $\iff$ not injective $\iff$ not surjective),
+so $\ker T \neq \{0\}$, meaning there exists $v \neq 0$ with $Tv = 0$,
+i.e.\ $0$ is an eigenvalue.
+\end{result}
+
+\smallskip
+So it suffices to prove: $AB$ is invertible if and only if $BA$ is invertible.
+
+\medskip
+\noindent\textit{Step 1 ($AB$ invertible $\implies$ $BA$ invertible):}
+Assume $AB$ is invertible (hence injective and surjective).
+
+\medskip
+\textbf{(a) $B$ is injective.}
+Suppose $Bv = 0$.  Then:
+\[
+    (AB)v = A(Bv) = A(0) = 0.
+\]
+Since $AB$ is injective, this forces $v = 0$.
+
+\smallskip
+So $Bv = 0 \implies v = 0$, i.e.\ $B$ is injective.
+In finite dimensions ($B \colon V \to V$), injective implies invertible,
+so $B$ is invertible.
+
+\medskip
+\textbf{(b) $A$ is surjective.}
+Let $v \in V$ be arbitrary.  Since $AB$ is surjective,
+there exists $x \in V$ with $(AB)x = v$.
+Set $u = Bx$.  Then:
+\[
+    Au = A(Bx) = (AB)x = v.
+\]
+So for every $v \in V$ we found $u$ with $Au = v$, i.e.\ $A$ is surjective.
+In finite dimensions, surjective implies invertible, so $A$ is invertible.
+
+\medskip
+Since $A$ and $B$ are both invertible, $BA$ is invertible
+(with $(BA)^{-1} = A^{-1}B^{-1}$).
+
+\medskip
+\noindent\textit{Step 2 ($BA$ invertible $\implies$ $AB$ invertible):}
+Same argument with roles swapped:
+$BA$ invertible $\implies$ $A$ is injective (hence invertible)
+and $B$ is surjective (hence invertible) $\implies$ $AB$ is invertible.
+
+\medskip
+\noindent\textit{Step 3 (Translate back to eigenvalue $0$):}
+Combining the fact with Steps~1--2:
+\[
+    0 \in \mathrm{Eig}(AB)
+    \;\iff\; AB \text{ not invertible}
+    \;\iff\; BA \text{ not invertible}
+    \;\iff\; 0 \in \mathrm{Eig}(BA).
+\]
+So $0$ is an eigenvalue of $AB$ if and only if $0$ is an eigenvalue of $BA$.
+
+\hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{Conclusion:} $AB$ and $BA$ have exactly the same eigenvalues.
+
+\smallskip
+\textit{Case~1} ($\lambda \neq 0$): if $(AB)v = \lambda v$, then $Bv \neq 0$
+satisfies $(BA)(Bv) = \lambda(Bv)$; reverse via $Ay$.
+
+\textit{Case~2} ($\lambda = 0$): $AB$ invertible if and only if $BA$ invertible.
+}}
+\end{center}
+\end{solutionbox}
+
+%==============================================================================
+
+\vfill
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Quiz 4 Answers}
+\end{center}
+
+\end{document}

@@ -1,0 +1,511 @@
+% ── 2A: Span and Linear Independence ──
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 1]}
+
+\smallskip
+\noindent
+Find a list of four distinct vectors in $\F^3$ whose span equals
+\[
+  \{(x,y,z) \in \F^3 : x + y + z = 0\}.
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 2]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $v_1, v_2, v_3, v_4$ spans $V$, then the list
+\[
+  v_1 - v_2,\, v_2 - v_3,\, v_3 - v_4,\, v_4
+\]
+also spans $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 3]}
+
+\smallskip
+\noindent
+Suppose $v_1, \ldots, v_m$ is a list of vectors in $V$. For $k \in \{1, \ldots, m\}$, let
+\[
+  w_k = v_1 + \cdots + v_k.
+\]
+Show that $\spn(v_1, \ldots, v_m) = \spn(w_1, \ldots, w_m)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 4]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Show that a list of length one in a vector space is linearly independent if and only if the vector in the list is not $0$.
+  \item Show that a list of length two in a vector space is linearly independent if and only if neither of the two vectors in the list is a scalar multiple of the other.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 5]}
+
+\smallskip
+\noindent
+Find a number $t$ such that
+\[
+  (3,1,4),\, (2,-3,5),\, (5,9,t)
+\]
+is not linearly independent in $\R^3$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 6]}
+
+\smallskip
+\noindent
+Show that the list $(2,3,1), (1,-1,2), (7,3,c)$ is linearly dependent in $\F^3$ if and only if $c = 8$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 7]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Show that if we think of $\C$ as a vector space over $\R$, then the list $1+i, 1-i$ is linearly independent.
+  \item Show that if we think of $\C$ as a vector space over $\C$, then the list $1+i, 1-i$ is linearly dependent.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 8]}
+
+\smallskip
+\noindent
+Suppose $v_1, v_2, v_3, v_4$ is linearly independent in $V$. Prove that the list
+\[
+  v_1 - v_2,\, v_2 - v_3,\, v_3 - v_4,\, v_4
+\]
+is also linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 9]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $v_1, v_2, \ldots, v_m$ is a linearly independent list of vectors in $V$, then
+\[
+  5v_1 - 4v_2,\, v_2,\, v_3, \ldots, v_m
+\]
+is linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 10]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $v_1, v_2, \ldots, v_m$ is a linearly independent list of vectors in $V$ and $\lambda \in \F$ with $\lambda \neq 0$, then $\lambda v_1, \lambda v_2, \ldots, \lambda v_m$ is linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 11]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $v_1, \ldots, v_m$ and $w_1, \ldots, w_m$ are linearly independent lists of vectors in $V$, then the list $v_1 + w_1, \ldots, v_m + w_m$ is linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 12]}
+
+\smallskip
+\noindent
+Suppose $v_1, \ldots, v_m$ is linearly independent in $V$ and $w \in V$. Prove that if $v_1 + w, \ldots, v_m + w$ is linearly dependent, then $w \in \spn(v_1, \ldots, v_m)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 13]}
+
+\smallskip
+\noindent
+Suppose $v_1, \ldots, v_m$ is linearly independent in $V$ and $w \in V$. Show that
+\[
+  v_1, \ldots, v_m, w \text{ is linearly independent} \iff w \notin \spn(v_1, \ldots, v_m).
+\]
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 14]}
+
+\smallskip
+\noindent
+Suppose $v_1, \ldots, v_m$ is a list of vectors in $V$. For $k \in \{1, \ldots, m\}$, let
+\[
+  w_k = v_1 + \cdots + v_k.
+\]
+Show that the list $v_1, \ldots, v_m$ is linearly independent if and only if the list $w_1, \ldots, w_m$ is linearly independent.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 15]}
+
+\smallskip
+\noindent
+Explain why there does not exist a list of six polynomials that is linearly independent in $\Poly_4(\F)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 16]}
+
+\smallskip
+\noindent
+Explain why no list of four polynomials spans $\Poly_4(\F)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 17]}
+
+\smallskip
+\noindent
+Prove that $V$ is infinite-dimensional if and only if there is a sequence $v_1, v_2, \ldots$ of vectors in $V$ such that $v_1, \ldots, v_m$ is linearly independent for every positive integer $m$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 18]}
+
+\smallskip
+\noindent
+Prove that $\F^\infty$ is infinite-dimensional.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 19]}
+
+\smallskip
+\noindent
+Prove that the real vector space of all continuous real-valued functions on the interval $[0,1]$ is infinite-dimensional.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2A, Ex.\ 20]}
+
+\smallskip
+\noindent
+Suppose $p_0, p_1, \ldots, p_m$ are polynomials in $\Poly_m(\F)$ such that $p_k(2) = 0$ for each $k \in \{0, \ldots, m\}$. Prove that $p_0, p_1, \ldots, p_m$ is not linearly independent in $\Poly_m(\F)$.
+\end{problem}
+
+\vfill
+\newpage
+
+% ── 2B: Bases ──
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 1]}
+
+\smallskip
+\noindent
+Find all vector spaces that have exactly one basis.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 2]}
+
+\smallskip
+\noindent
+Verify all assertions in Example~2.27.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 3]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U$ be the subspace of $\R^5$ defined by
+  \[
+    U = \{(x_1, x_2, x_3, x_4, x_5) \in \R^5 : x_1 = 3x_2 \text{ and } x_3 = 7x_4\}.
+  \]
+  Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\R^5$.
+  \item Find a subspace $W$ of $\R^5$ such that $\R^5 = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 4]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U$ be the subspace of $\C^5$ defined by
+  \[
+    U = \{(z_1, z_2, z_3, z_4, z_5) \in \C^5 : 6z_1 = z_2 \text{ and } z_3 + 2z_4 + 3z_5 = 0\}.
+  \]
+  Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\C^5$.
+  \item Find a subspace $W$ of $\C^5$ such that $\C^5 = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 5]}
+
+\smallskip
+\noindent
+Suppose $V$ is finite-dimensional and $U, W$ are subspaces of $V$ such that $V = U + W$. Prove that there exists a basis of $V$ consisting of vectors in $U \cup W$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 6]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $p_0, p_1, p_2, p_3$ is a list in $\Poly_3(\F)$ such that none of the polynomials $p_0, p_1, p_2, p_3$ has degree~$2$, then $p_0, p_1, p_2, p_3$ is not a basis of $\Poly_3(\F)$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 7]}
+
+\smallskip
+\noindent
+Suppose $v_1, v_2, v_3, v_4$ is a basis of $V$. Prove that
+\[
+  v_1 + v_2,\, v_2 + v_3,\, v_3 + v_4,\, v_4
+\]
+is also a basis of $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 8]}
+
+\smallskip
+\noindent
+Prove or give a counterexample: If $v_1, v_2, v_3, v_4$ is a basis of $V$ and $U$ is a subspace of $V$ such that $v_1, v_2 \in U$ and $v_3 \notin U$ and $v_4 \notin U$, then $v_1, v_2$ is a basis of $U$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 9]}
+
+\smallskip
+\noindent
+Suppose $v_1, \ldots, v_m$ is a list of vectors in $V$. For $k \in \{1, \ldots, m\}$, let
+\[
+  w_k = v_1 + \cdots + v_k.
+\]
+Show that $v_1, \ldots, v_m$ is a basis of $V$ if and only if $w_1, \ldots, w_m$ is a basis of $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 10]}
+
+\smallskip
+\noindent
+Suppose $U$ and $W$ are subspaces of $V$ such that $V = U \oplus W$. Suppose also that $u_1, \ldots, u_m$ is a basis of $U$ and $w_1, \ldots, w_n$ is a basis of $W$. Prove that
+\[
+  u_1, \ldots, u_m, w_1, \ldots, w_n
+\]
+is a basis of $V$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2B, Ex.\ 11]}
+
+\smallskip
+\noindent
+Suppose $V$ is a real vector space. Show that if $v_1, \ldots, v_n$ is a basis of $V$ (as a real vector space), then $v_1, \ldots, v_n$ is also a basis of the complexification $V_\C$ (as a complex vector space).
+
+\textit{See Exercise~8 in Section~1B for the definition of the complexification $V_\C$.}
+\end{problem}
+
+\vfill
+\newpage
+
+% ── 2C: Dimension ──
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 1]}
+
+\smallskip
+\noindent
+Show that the subspaces of $\R^2$ are precisely $\{0\}$, all lines in $\R^2$ containing the origin, and $\R^2$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 2]}
+
+\smallskip
+\noindent
+Show that the subspaces of $\R^3$ are precisely $\{0\}$, all lines in $\R^3$ containing the origin, all planes in $\R^3$ containing the origin, and $\R^3$.
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 3]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U = \{p \in \Poly_4(\F) : p(6) = 0\}$. Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\Poly_4(\F)$.
+  \item Find a subspace $W$ of $\Poly_4(\F)$ such that $\Poly_4(\F) = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 4]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U = \{p \in \Poly_4(\R) : p''(6) = 0\}$. Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\Poly_4(\R)$.
+  \item Find a subspace $W$ of $\Poly_4(\R)$ such that $\Poly_4(\R) = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 5]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U = \{p \in \Poly_4(\F) : p(2) = p(5)\}$. Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\Poly_4(\F)$.
+  \item Find a subspace $W$ of $\Poly_4(\F)$ such that $\Poly_4(\F) = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 6]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U = \{p \in \Poly_4(\F) : p(2) = p(5) = p(6)\}$. Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\Poly_4(\F)$.
+  \item Find a subspace $W$ of $\Poly_4(\F)$ such that $\Poly_4(\F) = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+\begin{problem}
+\textit{[Source: Axler 2C, Ex.\ 7]}
+
+\smallskip
+\noindent
+\begin{enumerate}[label=(\alph*)]
+  \item Let $U = \bigl\{p \in \Poly_4(\R) : \int_{-1}^{1} p = 0\bigr\}$. Find a basis of $U$.
+  \item Extend the basis in~(a) to a basis of $\Poly_4(\R)$.
+  \item Find a subspace $W$ of $\Poly_4(\R)$ such that $\Poly_4(\R) = U \oplus W$.
+\end{enumerate}
+\end{problem}
+
+\vfill
+\newpage
+
+% NOTE: Axler 2C, Ex. 8 is SKIPPED (already in test bank as Problem 9)

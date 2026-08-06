@@ -1,0 +1,439 @@
+%==============================================================================
+% QUIZ 3 ANSWERS
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% Solution box
+\newtcolorbox{solutionbox}{
+    breakable,
+    boxrule=0.5pt,
+    colback=black!3,
+    colframe=black!40,
+    arc=0pt,
+    boxsep=4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+% Light highlight for key results (no heavy border)
+\newtcolorbox{result}{
+    breakable,
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Quiz 3 Answers}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Quiz 3: Linear Algebra} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Consider $\C$ as a vector space over $\R$ and its basis $\beta = (1, i)$. Fix a complex number $a + bi$, and let $T \colon \C \to \C$ be the map $z \mapsto (a + bi) \cdot z$ sending each $z \in \C$ to its product with $a + bi$. Find the $2 \times 2$ matrix $\mathcal{M}(T)_\beta$.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Compute $T(z)$ for a general $z = x + yi$, express the result as a
+matrix--vector product $M [z]_\beta$, and then confirm via the column method.
+
+\medskip
+\noindent\textit{Step 1 (What $\mathcal{M}(T)_\beta$ means):}
+The matrix $\mathcal{M}(T)_\beta$ is the unique $2 \times 2$ real matrix $M$ satisfying
+\[
+    [T(z)]_\beta \;=\; M \, [z]_\beta
+    \qquad \text{for every } z \in \C,
+\]
+where $[z]_\beta$ denotes the coordinate vector of $z$ with respect to $\beta = (1, i)$.
+
+Since every $z \in \C$ can be written $z = x \cdot 1 + y \cdot i$ with $x, y \in \R$,
+we have
+\[
+    [z]_\beta = \begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+
+\begin{result}
+\textbf{Key fact.} The columns of $M$ are the coordinate vectors of the images of the
+basis vectors: column $j$ of $M$ equals $[T(\beta_j)]_\beta$.
+\end{result}
+
+\medskip
+\noindent\textit{Step 2 (Compute $T(z)$ for a general $z$):}
+Let $z = x + yi$ with $x, y \in \R$.  Multiply out term by term:
+\begin{align*}
+    T(z) \;=\; (a + bi)(x + yi)
+    &= a \cdot x + a \cdot yi + bi \cdot x + bi \cdot yi \\[4pt]
+    &= ax + ayi + bxi + by\,i^2 \\[4pt]
+    &= ax + ayi + bxi + by(-1)
+      \qquad [\text{since } i^2 = -1] \\[4pt]
+    &= (ax - by) + (ay + bx)\,i.
+\end{align*}
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Step 3 (Write the coordinate vector $[T(z)]_\beta$):}
+Reading off the real and imaginary parts from Step~2:
+\[
+    T(z) = \underbrace{(ax - by)}_{\text{coefficient of }1} \cdot 1
+         \;+\; \underbrace{(bx + ay)}_{\text{coefficient of }i} \cdot i,
+\]
+so the coordinate vector is
+\[
+    [T(z)]_\beta
+    \;=\; \begin{pmatrix} ax - by \\ bx + ay \end{pmatrix}.
+\]
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Step 4 (Factor out the matrix):}
+We want to write the result of Step~3 as a matrix times
+$[z]_\beta = \begin{pmatrix} x \\ y \end{pmatrix}$.
+Observe:
+\[
+    \begin{pmatrix} ax - by \\ bx + ay \end{pmatrix}
+    \;=\;
+    \begin{pmatrix} a & -b \\ b & \phantom{-}a \end{pmatrix}
+    \begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+To verify, multiply row by row:
+\begin{align*}
+    \text{Row 1:} &\quad a \cdot x + (-b) \cdot y = ax - by \quad \checkmark \\
+    \text{Row 2:} &\quad b \cdot x + a \cdot y \;= bx + ay \quad \checkmark
+\end{align*}
+Since $[T(z)]_\beta = \begin{pmatrix} a & -b \\ b & a \end{pmatrix} [z]_\beta$
+holds for \emph{every} $z \in \C$, we conclude
+$\mathcal{M}(T)_\beta = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$.
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Step 5 (Confirm via column method):}
+As a sanity check, we verify using the ``columns = images of basis vectors'' rule
+from Step~1.
+
+\smallskip
+\noindent\textbf{Column 1} $= [T(1)]_\beta$:
+\begin{align*}
+    T(1) &= (a + bi) \cdot 1 = a + bi \\
+         &= a \cdot 1 + b \cdot i
+\end{align*}
+\[
+    \implies\quad [T(1)]_\beta = \begin{pmatrix} a \\ b \end{pmatrix}. \qquad \checkmark
+\]
+
+\noindent\textbf{Column 2} $= [T(i)]_\beta$:
+\begin{align*}
+    T(i) &= (a + bi) \cdot i = ai + bi^2 \\
+         &= ai + b(-1) = -b + ai \\
+         &= (-b) \cdot 1 + a \cdot i
+\end{align*}
+\[
+    \implies\quad [T(i)]_\beta = \begin{pmatrix} -b \\ a \end{pmatrix}. \qquad \checkmark
+\]
+
+\noindent Assembling the two columns gives the same matrix.
+
+\begin{result}
+\textbf{Geometric intuition.}
+The matrix $\begin{psmallmatrix} a & -b \\ b & a \end{psmallmatrix}$
+can be factored as $r \begin{psmallmatrix} \cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta \end{psmallmatrix}$
+where $r = \sqrt{a^2 + b^2}$ and $\theta = \arg(a+bi)$.
+So multiplication by $a + bi$ acts on $\R^2$ as a rotation by $\theta$
+followed by a scaling by $r$.
+\end{result}
+
+\hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{Answer:} $\displaystyle \mathcal{M}(T)_\beta = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$.
+}}
+\end{center}
+\end{solutionbox}
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $f_1$ and $f_2$ be the linear functionals on $\mathcal{P}_1(\R)$ defined by the formulas $f_1[p(t)] = p(-1)$ and $f_2[p(t)] = p(1)$. Find the basis of $\mathcal{P}_1(\R)$ for which $(f_1, f_2)$ is the dual basis.
+\end{problem}
+
+\begin{solutionbox}
+\textbf{Solution.}
+
+\smallskip
+\textit{Strategy:} Translate the dual basis condition $f_i(e_j) = \delta_{ij}$
+into concrete polynomial equations, solve each $2 \times 2$ system by hand,
+then verify.
+
+\medskip
+\noindent\textit{Step 1 (What the dual basis condition means):}
+We seek a basis $(e_1, e_2)$ of $\mathcal{P}_1(\R)$ such that
+$(f_1, f_2)$ is its dual basis.  By definition, this requires:
+\[
+    f_i(e_j) = \delta_{ij}
+    \quad\text{(Kronecker delta)}\quad
+    =
+    \begin{cases}
+        1 & \text{if } i = j, \\
+        0 & \text{if } i \neq j.
+    \end{cases}
+\]
+Writing this out explicitly for all four combinations:
+
+\begin{result}
+\[
+    f_1(e_1) = 1, \qquad f_1(e_2) = 0, \qquad f_2(e_1) = 0, \qquad f_2(e_2) = 1.
+\]
+\end{result}
+
+\medskip
+\noindent\textit{Step 2 (Translate into concrete equations):}
+The key idea is to \emph{replace each $f_i$ with what it actually does}.
+The problem tells us $f_1[p(t)] = p(-1)$ and $f_2[p(t)] = p(1)$,
+so applying $f_1$ to any polynomial just means ``plug in $t = -1$'',
+and applying $f_2$ means ``plug in $t = 1$''.
+
+\smallskip
+We substitute this into each of the four conditions from Step~1, one at a time:
+\begin{alignat*}{3}
+    f_1(e_1) &= 1 &\quad&\xrightarrow{\;f_1 \text{ means evaluate at } {-1}\;}&\quad e_1(-1) &= 1, \\[4pt]
+    f_1(e_2) &= 0 &\quad&\xrightarrow{\;f_1 \text{ means evaluate at } {-1}\;}&\quad e_2(-1) &= 0, \\[4pt]
+    f_2(e_1) &= 0 &\quad&\xrightarrow{\;f_2 \text{ means evaluate at } 1\;}&\quad e_1(1) &= 0, \\[4pt]
+    f_2(e_2) &= 1 &\quad&\xrightarrow{\;f_2 \text{ means evaluate at } 1\;}&\quad e_2(1) &= 1.
+\end{alignat*}
+
+\noindent Grouping by polynomial, the conditions we need to solve are:
+
+\begin{result}
+\textbf{For $e_1$:} \quad $e_1(-1) = 1$ \quad and \quad $e_1(1) = 0$.
+
+\smallskip
+\textbf{For $e_2$:} \quad $e_2(-1) = 0$ \quad and \quad $e_2(1) = 1$.
+\end{result}
+
+\noindent Each polynomial gives a separate $2 \times 2$ system that we can solve independently.
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Step 3 (Solve for $e_1$):}
+Every polynomial in $\mathcal{P}_1(\R)$ has the form $\alpha + \beta t$.
+Write $e_1(t) = \alpha + \beta t$.  The two conditions on $e_1$ give:
+\begin{alignat*}{3}
+    e_1(-1) &= \alpha + \beta(-1) &&= \alpha - \beta &&= 1, \\
+    e_1(1)  &= \alpha + \beta(1)  &&= \alpha + \beta &&= 0.
+\end{alignat*}
+
+\noindent\textbf{Solving this $2 \times 2$ system:}
+
+\smallskip
+\noindent\textit{Find $\alpha$:} Add the two equations to eliminate $\beta$:
+\[
+    (\alpha - \beta) + (\alpha + \beta) = 1 + 0
+    \quad\implies\quad
+    2\alpha = 1
+    \quad\implies\quad
+    \alpha = \tfrac{1}{2}.
+\]
+
+\noindent\textit{Find $\beta$:} Substitute $\alpha = \tfrac{1}{2}$ into the second equation:
+\[
+    \tfrac{1}{2} + \beta = 0
+    \quad\implies\quad
+    \beta = -\tfrac{1}{2}.
+\]
+
+\noindent Therefore:
+\[
+    e_1(t) = \tfrac{1}{2} + \bigl(-\tfrac{1}{2}\bigr) t = \frac{1 - t}{2}.
+\]
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Step 4 (Solve for $e_2$):}
+Write $e_2(t) = c + d\, t$.  The two conditions on $e_2$ give:
+\begin{alignat*}{3}
+    e_2(-1) &= c + d(-1) &&= c - d &&= 0, \\
+    e_2(1)  &= c + d(1)  &&= c + d &&= 1.
+\end{alignat*}
+
+\noindent\textbf{Solving this $2 \times 2$ system:}
+
+\smallskip
+\noindent\textit{Find $c$:} Add the two equations to eliminate $d$:
+\[
+    (c - d) + (c + d) = 0 + 1
+    \quad\implies\quad
+    2c = 1
+    \quad\implies\quad
+    c = \tfrac{1}{2}.
+\]
+
+\noindent\textit{Find $d$:} Substitute $c = \tfrac{1}{2}$ into the first equation:
+\[
+    \tfrac{1}{2} - d = 0
+    \quad\implies\quad
+    d = \tfrac{1}{2}.
+\]
+
+\noindent Therefore:
+\[
+    e_2(t) = \tfrac{1}{2} + \tfrac{1}{2}\, t = \frac{1 + t}{2}.
+\]
+
+\hfill $\checkmark$
+
+\medskip
+\noindent\textit{Step 5 (Verify the dual basis conditions):}
+We check all four values $f_i(e_j)$ by plugging our answers back in:
+\begin{alignat*}{2}
+    f_1(e_1) &= e_1(-1) = \frac{1 - (-1)}{2} = \frac{2}{2} = 1 \quad&&\checkmark \\[4pt]
+    f_2(e_1) &= e_1(1\phantom{-}) = \frac{1 - 1}{2} = \frac{0}{2} = 0 \quad&&\checkmark \\[4pt]
+    f_1(e_2) &= e_2(-1) = \frac{1 + (-1)}{2} = \frac{0}{2} = 0 \quad&&\checkmark \\[4pt]
+    f_2(e_2) &= e_2(1\phantom{-}) = \frac{1 + 1}{2} = \frac{2}{2} = 1 \quad&&\checkmark
+\end{alignat*}
+All four conditions $f_i(e_j) = \delta_{ij}$ are satisfied.
+
+\medskip
+\noindent\textit{Step 6 (Verify $(e_1, e_2)$ is a basis):}
+We must confirm that $e_1$ and $e_2$ are linearly independent
+(two LI vectors in a $2$-dimensional space automatically form a basis).
+
+Suppose $c_1\, e_1 + c_2\, e_2 = 0$ (the zero polynomial).
+We use the \emph{same functionals} $f_1, f_2$ to extract the coefficients:
+
+\smallskip
+\noindent Apply $f_1$ (evaluate at $t = -1$) to both sides:
+\[
+    c_1\, \underbrace{e_1(-1)}_{=\,1} + c_2\, \underbrace{e_2(-1)}_{=\,0} = 0
+    \quad\implies\quad c_1 = 0.
+\]
+Apply $f_2$ (evaluate at $t = 1$) to both sides:
+\[
+    c_1\, \underbrace{e_1(1)}_{=\,0} + c_2\, \underbrace{e_2(1)}_{=\,1} = 0
+    \quad\implies\quad c_2 = 0.
+\]
+
+\noindent Since $c_1 = c_2 = 0$, the polynomials $e_1, e_2$ are linearly independent.
+Because $\dim \mathcal{P}_1(\R) = 2$ and we have $2$ linearly independent vectors,
+$(e_1, e_2)$ is indeed a basis.
+
+\hfill $\square$
+
+\bigskip
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{Answer:} The basis is $\displaystyle \left(\, \frac{1-t}{2},\; \frac{1+t}{2} \,\right)$.
+}}
+\end{center}
+\end{solutionbox}
+
+%==============================================================================
+
+\vfill
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Quiz 3 Answers}
+\end{center}
+
+\end{document}

@@ -1,0 +1,186 @@
+%==============================================================================
+% MIDTERM PRACTICE 2
+% Math 110, Spring 2026
+%==============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+%------------------------------------------------------------------------------
+% REQUIRED PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.15}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt, parsep=2pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Midterm Practice 2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+%==============================================================================
+
+\begin{document}
+
+%------------------------------------------------------------------------------
+% TITLE
+%------------------------------------------------------------------------------
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Midterm Practice 2} \\[0.5em]
+    \textit{Math 110, Spring 2026} \\[0.3em]
+    \hrule
+\end{minipage}
+\vspace{1.5em}
+
+%==============================================================================
+% PROBLEM 1
+%==============================================================================
+
+\begin{problem}
+Assume $n \ge 1$. Let $V$ be the subspace of $\mathcal{P}_n(\R)$ consisting of all polynomials $p(t)$
+such that $p'(1) = 0$.
+Construct a basis of $V$ and prove it is indeed a basis.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 2
+%==============================================================================
+
+\begin{problem}
+Let $T \colon \mathcal{P}_2(\R) \to \mathcal{P}_3(\R)$ be defined by
+$T(p(t)) = t\,p(t) - p'(t)$.
+Find the matrix $\mathcal{M}(T)$ with respect to the basis
+$\beta = \{1,\, t+1,\, t^2+t\}$ of $\mathcal{P}_2(\R)$ and the basis
+$\gamma = \{1,\, t,\, t^2,\, t^3\}$ of $\mathcal{P}_3(\R)$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 3
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a finite-dimensional vector space over a field $F$, and let
+$T, S \colon V \to V$ be linear maps. Prove that if $ST = I$, then $TS = I$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 4
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a vector space and let $T \colon V \to V$ be a linear map. Prove that
+\[
+    T^2 = 0 \quad \Longleftrightarrow \quad \range(T) \subseteq \nullsp(T).
+\]
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 5
+%==============================================================================
+
+\begin{problem}
+Let $V$ be an $n$-dimensional vector space over $F$ with basis $(v_1, \ldots, v_n)$.
+Define $\varphi_1, \ldots, \varphi_n \in V'$ by
+\[
+    \varphi_i(v_j) =
+    \begin{cases}
+        1 & \text{if } j \leq i, \\
+        0 & \text{if } j > i.
+    \end{cases}
+\]
+Prove that $(\varphi_1, \ldots, \varphi_n)$ is a basis of $V'$.
+\end{problem}
+
+\vfill
+
+\newpage
+
+%==============================================================================
+% PROBLEM 6
+%==============================================================================
+
+\begin{problem}
+Let $V$ be a vector space over $F$ and let $U$ be a subspace of $V$.
+Define the inclusion map $T \colon U \to V$ by $T(u) = u$ for all $u \in U$.
+Prove that
+\[
+    \nullsp(T') = U^0,
+\]
+where $T' \colon V' \to U'$ is the dual map and
+\[
+    U^0 = \{\varphi \in V' : \varphi(u) = 0 \text{ for all } u \in U\}
+\]
+is the annihilator of $U$.
+\end{problem}
+
+\vfill
+
+%==============================================================================
+
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}
+
+\textit{End of Midterm Practice 2}
+\end{center}
+
+\end{document}

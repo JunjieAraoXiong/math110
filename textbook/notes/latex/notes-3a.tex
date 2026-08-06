@@ -1,0 +1,526 @@
+%==============================================================================
+% MATH 110 - Section 3A Notes: Vector Space of Linear Maps
+% Linear Algebra Done Right, 4th ed. - Sheldon Axler
+%==============================================================================
+
+\documentclass[10pt, twocolumn]{article}
+\usepackage[margin=0.75in, columnsep=0.3in]{geometry}
+
+%------------------------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, cd, shapes.geometric}
+\usepackage{graphicx}
+
+% TikZ style definitions for consistent diagrams
+\tikzset{
+    vector/.style={->, >=Stealth, thick},
+    axis/.style={->, thin},
+    point/.style={fill, circle, inner sep=1.5pt}
+}
+
+%------------------------------------------------------------------------------
+% SPACING
+%------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+%------------------------------------------------------------------------------
+% BOX STYLES
+%------------------------------------------------------------------------------
+\tcbset{
+    boxrule=0.8pt,
+    colback=white,
+    colframe=black,
+    arc=0pt,
+    boxsep=3pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{result}{
+    boxrule=0pt,
+    colback=black!5,
+    colframe=white,
+    arc=0pt,
+    boxsep=2pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+%------------------------------------------------------------------------------
+% SECTION FORMATTING
+%------------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
+
+%------------------------------------------------------------------------------
+% LIST FORMATTING
+%------------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=3pt, parsep=1pt, leftmargin=1.5em}
+
+%------------------------------------------------------------------------------
+% HEADER/FOOTER
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MATH 110}
+\fancyhead[R]{\small Section 3A}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% THEOREM ENVIRONMENTS
+%------------------------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{property}{Property}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+%------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%------------------------------------------------------------------------------
+% Number fields
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% Matrix/space operations
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Deg}{deg}
+
+% Polynomial space
+\newcommand{\Poly}{\mathcal{P}}
+
+% Linear map space
+\newcommand{\Lmap}{\mathcal{L}}
+
+% Inner products and norms
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\| #1 \|}
+\newcommand{\proj}{\operatorname{proj}}
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \textbf{\Large Section 3A: Vector Space of Linear Maps} \\[0.5em]
+    \hrule
+\end{minipage}
+\vspace{1em}
+
+%==============================================================================
+\section{Standing Assumptions}
+%==============================================================================
+
+Throughout Chapter 3, we adopt these conventions:
+
+\begin{itemize}
+    \item $\F$ denotes $\R$ or $\C$.
+    \item $U$, $V$, $W$ are vector spaces over $\F$.
+\end{itemize}
+
+Linear maps are the ``interesting part'' of linear algebra: they are the structure-preserving functions between vector spaces. Everything from matrix multiplication to solving systems of equations to changing coordinates is secretly a linear map.
+
+%==============================================================================
+\section{What Is a Linear Map?}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.1 Definition: Linear Map}
+
+A \textbf{linear map} from $V$ to $W$ is a function $T \colon V \to W$ with the following properties:
+
+\smallskip
+\textbf{\textcolor{blue}{additivity:}} $T(u + v) = Tu + Tv$ for all $u, v \in V$.
+
+\smallskip
+\textbf{\textcolor{blue}{homogeneity:}} $T(\lambda v) = \lambda(Tv)$ for all $\lambda \in \F$ and all $v \in V$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{\textcolor{blue}{Why these two?}} Additivity says $T$ respects vector addition; homogeneity says $T$ respects scalar multiplication. Together, they say $T$ preserves the two operations that make a vector space a vector space.
+
+\smallskip
+\textbf{\textcolor{blue}{Combined version:}} The two conditions are equivalent to a single condition:
+\[
+    T(\alpha u + \beta v) = \alpha\, Tu + \beta\, Tv
+\]
+for all $\alpha, \beta \in \F$ and all $u, v \in V$. This extends by induction to any finite linear combination.
+
+%==============================================================================
+\section{Notation}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.2 Notation: $\Lmap(V, W)$ and $\Lmap(V)$}
+
+\begin{itemize}
+    \item $\Lmap(V, W)$ denotes the set of all linear maps from $V$ to $W$.
+    \item $\Lmap(V)$ denotes $\Lmap(V, V)$, the set of all linear maps from a vector space to itself. Elements of $\Lmap(V)$ are called \textbf{operators}.
+\end{itemize}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Examples of Linear Maps}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.3 Examples: Linear Maps}
+
+\smallskip
+\textbf{\textcolor{blue}{zero:}} $0 \colon V \to W$ defined by $0v = 0$ for every $v \in V$.
+
+\smallskip
+\textbf{\textcolor{blue}{identity operator:}} $I \colon V \to V$ defined by $Iv = v$ for every $v \in V$.
+
+\smallskip
+\textbf{\textcolor{blue}{differentiation:}} $D \colon \Poly(\R) \to \Poly(\R)$ defined by $Dp = p'$.
+
+\smallskip
+\textbf{\textcolor{blue}{integration:}} $T \colon \Poly(\R) \to \R$ defined by $Tp = \displaystyle\int_0^1 p(x)\,dx$.
+
+\smallskip
+\textbf{\textcolor{blue}{multiplication by $x^2$:}} $M \colon \Poly(\R) \to \Poly(\R)$ defined by $(Mp)(x) = x^2 p(x)$.
+
+\smallskip
+\textbf{\textcolor{blue}{backward shift:}} $T \colon \F^\infty \to \F^\infty$ defined by $T(x_1, x_2, x_3, \ldots) = (x_2, x_3, x_4, \ldots)$.
+
+\smallskip
+\textbf{\textcolor{blue}{from $\R^3$ to $\R^2$:}} $T \colon \R^3 \to \R^2$ defined by $T(x, y, z) = (2x - y + 3z,\; 7x + 5y - 6z)$.
+
+\smallskip
+\textbf{\textcolor{blue}{from $\F^n$ to $\F^m$:}} Given an $m \times n$ matrix $A$ with entries in $\F$, define $T \colon \F^n \to \F^m$ by $Tx = Ax$ (matrix--vector multiplication).
+
+\smallskip
+\textbf{\textcolor{blue}{composition:}} If $T \in \Lmap(U, V)$ and $S \in \Lmap(V, W)$, then $S \circ T \in \Lmap(U, W)$.
+\end{tcolorbox}
+
+\medskip
+\textbf{\textcolor{blue}{Verifying linearity:}} To show a function $T$ is linear, check two things:
+\begin{enumerate}
+    \item \textbf{Additivity:} Pick arbitrary $u, v$ and show $T(u + v) = Tu + Tv$.
+    \item \textbf{Homogeneity:} Pick arbitrary $\lambda, v$ and show $T(\lambda v) = \lambda(Tv)$.
+\end{enumerate}
+
+\smallskip
+\textbf{\textcolor{blue}{Worked example:}} Verify that differentiation $D \colon \Poly(\R) \to \Poly(\R)$ is linear.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Additivity):}} Let $p, q \in \Poly(\R)$. Then
+\[
+    D(p + q) = (p + q)' = p' + q' = Dp + Dq. \;\checkmark
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Homogeneity):}} Let $\lambda \in \R$ and $p \in \Poly(\R)$. Then
+\[
+    D(\lambda p) = (\lambda p)' = \lambda p' = \lambda(Dp). \;\checkmark
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Beginner intuition:}} In a first linear algebra course, a linear map is often presented as ``multiply by a matrix.'' The function $x \mapsto Ax$ is indeed linear. The abstract definition captures the same idea without requiring coordinates or matrices.
+
+%==============================================================================
+\section{The Linear Map Lemma}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.4 Linear Map Lemma}
+
+Suppose $v_1, \ldots, v_n$ is a basis of $V$ and $w_1, \ldots, w_n \in W$. Then there exists a unique linear map $T \colon V \to W$ such that
+\[
+    Tv_k = w_k \quad \text{for each } k = 1, \ldots, n.
+\]
+\end{tcolorbox}
+
+\smallskip
+\textbf{\textcolor{blue}{Why this is huge:}} To define a linear map out of a finite-dimensional space, you only need to specify what $T$ does to a basis. The rest is forced by linearity. This reduces an infinite number of choices (what $T$ does to \emph{every} vector) to a finite number (one target per basis vector).
+
+\smallskip
+\textbf{Proof.}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Unique coordinates):}} Since $v_1, \ldots, v_n$ is a basis of $V$, every $v \in V$ can be written uniquely as
+\[
+    v = c_1 v_1 + \cdots + c_n v_n.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Define $T$):}} Define $T \colon V \to W$ by
+\[
+    T(c_1 v_1 + \cdots + c_n v_n) = c_1 w_1 + \cdots + c_n w_n.
+\]
+This is well-defined because the coordinates $c_1, \ldots, c_n$ are unique.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 3 (Hits the basis):}} For each $k$, the vector $v_k$ has coordinates $c_k = 1$ and $c_j = 0$ for $j \neq k$. So $Tv_k = w_k$. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 4 (Linearity):}} Let $u = a_1 v_1 + \cdots + a_n v_n$ and $v = b_1 v_1 + \cdots + b_n v_n$. Then
+\begin{align*}
+    T(u + v) &= T\bigl((a_1 + b_1)v_1 + \cdots + (a_n + b_n)v_n\bigr) \\
+    &= (a_1 + b_1)w_1 + \cdots + (a_n + b_n)w_n \\
+    &= (a_1 w_1 + \cdots + a_n w_n) \\
+    &\quad + (b_1 w_1 + \cdots + b_n w_n) \\
+    &= Tu + Tv.
+\end{align*}
+Similarly, $T(\lambda u) = \lambda(Tu)$. So $T$ is linear. \checkmark
+
+\smallskip
+\textbf{\textcolor{blue}{Step 5 (Uniqueness):}} Suppose $\widetilde{T} \colon V \to W$ is linear with $\widetilde{T}v_k = w_k$ for all $k$. Then for any $v = c_1 v_1 + \cdots + c_n v_n$:
+\[
+    \widetilde{T}v = c_1 w_1 + \cdots + c_n w_n = Tv.
+\]
+So $\widetilde{T} = T$. \hfill $\square$
+
+\medskip
+\begin{result}
+A linear map is completely determined by what it does to a basis.
+\end{result}
+
+%==============================================================================
+\section{Adding and Scaling Linear Maps}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.5 Definition: Addition and Scalar Multiplication on $\Lmap(V, W)$}
+
+Suppose $S, T \in \Lmap(V, W)$ and $\lambda \in \F$.
+
+\smallskip
+\textbf{\textcolor{blue}{sum:}} $(S + T)(v) = Sv + Tv$ for all $v \in V$.
+
+\smallskip
+\textbf{\textcolor{blue}{scalar multiple:}} $(\lambda T)(v) = \lambda(Tv)$ for all $v \in V$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{\textcolor{blue}{Why are $S + T$ and $\lambda T$ linear?}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 ($S + T$ is linear):}} Let $u, v \in V$. Then
+\begin{align*}
+    (S + T)(u + v) &= S(u + v) + T(u + v) \\
+    &= Su + Sv + Tu + Tv \\
+    &= (Su + Tu) + (Sv + Tv) \\
+    &= (S + T)(u) + (S + T)(v). \;\checkmark
+\end{align*}
+Homogeneity is similar.
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 ($\lambda T$ is linear):}} Let $u, v \in V$. Then
+\begin{align*}
+    (\lambda T)(u + v) &= \lambda\bigl(T(u + v)\bigr) \\
+    &= \lambda(Tu + Tv) \\
+    &= \lambda(Tu) + \lambda(Tv) \\
+    &= (\lambda T)(u) + (\lambda T)(v). \;\checkmark
+\end{align*}
+Homogeneity is similar.
+
+%==============================================================================
+\section{$\Lmap(V, W)$ Is a Vector Space}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.6 $\Lmap(V, W)$ Is a Vector Space}
+
+With the operations defined in 3.5, $\Lmap(V, W)$ is a vector space over $\F$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{\textcolor{blue}{Additive identity:}} The zero map $0 \colon V \to W$ (sending every vector to $0$) serves as the additive identity: $(T + 0)(v) = Tv + 0 = Tv$.
+
+\smallskip
+\textbf{\textcolor{blue}{Additive inverse:}} For $T \in \Lmap(V, W)$, define $(-T)(v) = -(Tv)$. Then $(T + (-T))(v) = Tv + (-(Tv)) = 0$.
+
+\medskip
+\begin{result}
+The pointwise operations on $\Lmap(V, W)$ inherit the vector space properties from $W$. Commutativity, associativity, and the other axioms all follow because they hold in $W$ at each point $v$.
+\end{result}
+
+%==============================================================================
+\section{Product (Composition) of Linear Maps}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.7 Definition: Product of Linear Maps}
+
+If $T \in \Lmap(U, V)$ and $S \in \Lmap(V, W)$, the \textbf{product} $ST \in \Lmap(U, W)$ is defined by
+\[
+    (ST)(u) = S(Tu) \quad \text{for all } u \in U.
+\]
+\end{tcolorbox}
+
+\smallskip
+\textbf{\textcolor{blue}{Key point:}} This is just function composition ($ST = S \circ T$) written multiplicatively. We write $ST$ instead of $S \circ T$ because the notation mirrors matrix multiplication.
+
+\smallskip
+\textbf{\textcolor{blue}{Verify $ST$ is linear:}}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 1 (Additivity):}} Let $u_1, u_2 \in U$. Then
+\begin{align*}
+    (ST)(u_1 + u_2) &= S\bigl(T(u_1 + u_2)\bigr) \\
+    &= S(Tu_1 + Tu_2) \\
+    &= S(Tu_1) + S(Tu_2) \\
+    &= (ST)(u_1) + (ST)(u_2). \;\checkmark
+\end{align*}
+
+\smallskip
+\textbf{\textcolor{blue}{Step 2 (Homogeneity):}} Let $\lambda \in \F$ and $u \in U$. Then
+\begin{align*}
+    (ST)(\lambda u) &= S\bigl(T(\lambda u)\bigr) = S\bigl(\lambda(Tu)\bigr) \\
+    &= \lambda\, S(Tu) = \lambda\,(ST)(u). \;\checkmark
+\end{align*}
+
+%==============================================================================
+\section{Algebraic Properties of Products}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.8 Algebraic Properties of Products of Linear Maps}
+
+\smallskip
+\textbf{\textcolor{blue}{associativity:}} $(T_1 T_2) T_3 = T_1 (T_2 T_3)$ whenever the products make sense.
+
+\smallskip
+\textbf{\textcolor{blue}{identity:}} $TI = T$ and $IT = T$ whenever the products make sense.
+
+\smallskip
+\textbf{\textcolor{blue}{distributive properties:}}
+\begin{align*}
+    (S_1 + S_2)\,T &= S_1 T + S_2 T, \\
+    S\,(T_1 + T_2) &= S T_1 + S T_2.
+\end{align*}
+\end{tcolorbox}
+
+\smallskip
+These all follow directly from the definitions. Associativity holds because function composition is associative. The identity map acts as a multiplicative identity. Distributivity follows from the linearity of $S$ (for the second equation) and from pointwise addition (for the first).
+
+%==============================================================================
+\section{Noncommutativity}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=black!50]
+\textbf{3.9 Example: Noncommuting Linear Maps}
+
+Let $D, M \in \Lmap\bigl(\Poly(\R)\bigr)$ where $D$ is differentiation and $M$ is multiplication by $x^2$:
+\[
+    Dp = p', \qquad (Mp)(x) = x^2 p(x).
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Compute $MD$ on $p$:}} First differentiate, then multiply by $x^2$:
+\[
+    (MD)(p) = M(p') = x^2 p'.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Compute $DM$ on $p$:}} First multiply by $x^2$, then differentiate:
+\[
+    (DM)(p) = D(x^2 p) = 2xp + x^2 p'.
+\]
+
+\smallskip
+\textbf{\textcolor{blue}{Conclusion:}} $MD \neq DM$. For example, taking $p(x) = x$ gives $(MD)(x) = x^2$ but $(DM)(x) = 2x + x^2 = x^2 + 2x$.
+\end{tcolorbox}
+
+\begin{result}
+Products of linear maps are \textbf{not} commutative in general. The order matters: $ST$ and $TS$ may not even have the same domain and codomain, and even when they do, they can give different results.
+\end{result}
+
+%==============================================================================
+\section{Linear Maps Take 0 to 0}
+%==============================================================================
+
+\begin{tcolorbox}
+\textbf{3.10 Linear Maps Take 0 to 0}
+
+Suppose $T \in \Lmap(V, W)$. Then $T(0) = 0$.
+\end{tcolorbox}
+
+\smallskip
+\textbf{\textcolor{blue}{Proof:}}
+\[
+    T(0) = T(0 + 0) = T(0) + T(0).
+\]
+Subtracting $T(0)$ from both sides gives $0 = T(0)$. \hfill $\square$
+
+\smallskip
+\textbf{\textcolor{blue}{Why ``$y = mx + b$'' is only linear when $b = 0$:}} The function $f(x) = mx + b$ satisfies $f(0) = b$. If $b \neq 0$, then $f$ does not send $0$ to $0$, so $f$ is \emph{not} a linear map. Functions of the form $f(x) = mx + b$ with $b \neq 0$ are called \textbf{affine}, not linear.
+
+\medskip
+\begin{result}
+Linear $\neq$ affine. A linear map must pass ``through the origin'': $T(0) = 0$ is a necessary condition. If a function fails this test, it cannot be linear.
+\end{result}
+
+%==============================================================================
+\section{Common Mistakes}
+%==============================================================================
+
+\begin{tcolorbox}[colframe=red!60!black, colback=red!3]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Confusing ``linear'' (algebra) with ``linear'' ($y = mx + b$).} In linear algebra, linear means $T(0) = 0$ and $T$ preserves addition and scaling. The function $f(x) = 3x + 1$ is affine, not linear.
+
+    \item \textbf{Assuming $ST = TS$.} Products of linear maps are generally not commutative. Always check the order.
+
+    \item \textbf{Forgetting to check both additivity AND homogeneity.} A function can satisfy one without the other (over $\R$, counterexamples require the axiom of choice, but over other fields they arise naturally). Always verify both.
+
+    \item \textbf{Applying the linear map lemma without verifying you have a basis.} The lemma (3.4) requires the list $v_1, \ldots, v_n$ to be a basis --- not just a spanning list, not just an independent list.
+\end{enumerate}
+\end{tcolorbox}
+
+%==============================================================================
+\section*{Key Takeaways}
+%==============================================================================
+
+\begin{enumerate}
+    \item \textbf{Linear maps preserve addition and scalar multiplication (3.1):} $T(u + v) = Tu + Tv$ and $T(\lambda v) = \lambda(Tv)$
+    \item \textbf{$\Lmap(V, W)$ notation; $\Lmap(V) = \Lmap(V, V)$ (3.2):} the set of all linear maps forms a key object of study
+    \item \textbf{Linear map lemma (3.4):} basis values determine the map uniquely --- specify $Tv_k = w_k$ for a basis, and the rest is forced
+    \item \textbf{$\Lmap(V, W)$ is itself a vector space (3.6):} addition and scalar multiplication of linear maps are defined pointwise
+    \item \textbf{Product = composition; usually not commutative (3.7, 3.9):} $ST$ means ``apply $T$ first, then $S$''; order matters
+    \item \textbf{Linear maps always send 0 to 0 (3.10):} a quick necessary-condition check for linearity
+\end{enumerate}
+
+\subsection*{Relevant Exercises}
+Practice these problems from LADR to reinforce the material:
+\begin{itemize}
+    \item Section 3A: 1, 2, 4, 5, 7, 8, 9, 12, 15, 16
+\end{itemize}
+
+\end{document}
