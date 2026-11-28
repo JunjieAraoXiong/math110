@@ -1,86 +1,41 @@
 # Math 110: Linear Algebra
 
-**UC Berkeley | Spring 2026**
+Study notes, exercise worksheets and review materials for UC Berkeley's Math 110, organized around Sheldon Axler's *Linear Algebra Done Right* (4th edition).
 
-<p align="center">
-  <img src="assets/LADR.png" alt="Linear Algebra Done Right" width="300">
-</p>
+**Collection:** Spring 2026
 
-> *"The study of linear algebra is a beautiful subject in its own right."*
-> — Sheldon Axler
+[Textbook](https://linear.axler.net/) · [Assignment index](textbook/README.md) · [Lecture notes](lec/) · [Review materials](slc/)
 
-Course materials for Math 110, based on *Linear Algebra Done Right* (4th edition) by Sheldon Axler.
+## Browse the collection
 
----
+| Folder | Contents |
+| --- | --- |
+| [`hw/`](hw/) | Homework worksheets and LaTeX sources |
+| [`lec/`](lec/) | Lecture notes |
+| [`textbook/exercises/`](textbook/exercises/) | Chapter exercises, worksheets and solutions |
+| [`textbook/notes/`](textbook/notes/) | Personal study notes |
+| [`slc/`](slc/) | Review packets and worksheet sources |
+| [`assets/`](assets/) | Supporting images |
 
-## Overview
+Topics include vector spaces, linear maps, eigenvalues and inner product spaces. This is a study collection, not an official course website.
 
-This repository contains exercise worksheets, lecture notes, and study materials for UC Berkeley's Math 110 course. The course covers core topics in linear algebra including vector spaces, linear maps, eigenvalues, and inner product spaces.
+## Read or build
 
-**Instructor:** TBD
-**Office Hours:** TBD
+Browse the checked-in PDFs directly on GitHub. To compile a LaTeX document, use a TeX installation with the packages required by that file.
 
----
-
-## Repository Structure
-
-```
-math110/
-├── style-guide.tex           # LaTeX formatting reference
-├── lec/                      # Weekly lecture notes (PDF)
-├── textbook/
-│   ├── exercises/            # Chapter exercise worksheets
-│   ├── notes/                # Personal study notes
-│   └── README.md             # Homework assignments
-└── slc/                      # SLC review packets
-    ├── VecSpaceLinMapsPacket.pdf
-    ├── EigenTheoryPacket.pdf
-    ├── InnerProductsPacket.pdf
-    ├── Midterm Review Packet.pdf
-    └── Math110FinalsPacket.pdf
-```
-
----
-
-## Chapter Progress
-
-| Chapter | Topic | Exercises | Status |
-|---------|-------|-----------|--------|
-| 1A | R^n and C^n | 6 problems | Complete |
-| 1B | Definition of Vector Space | 7 problems | Complete |
-| 1C | Subspaces | 17 problems | Complete |
-| 2A | Span and Linear Independence | TBD | In Progress |
-| 2B | Bases | TBD | Not Started |
-| 2C | Dimension | TBD | Not Started |
-
----
-
-## Building Documents
-
-Compile LaTeX files using:
+For example, from the repository root:
 
 ```bash
-pdflatex <filename>.tex
+pdflatex style-guide.tex
 ```
 
-For documents with cross-references, run twice:
+Run LaTeX again when cross-references need updating. The [style guide source](style-guide.tex) and [compiled PDF](style-guide.pdf) provide a formatting reference.
 
-```bash
-pdflatex <filename>.tex && pdflatex <filename>.tex
-```
+## References and credits
 
----
+- Sheldon Axler, [*Linear Algebra Done Right*](https://linear.axler.net/), 4th edition
+- [UC Berkeley Math 110](https://math.berkeley.edu/courses/math-110)
+- SLC review packets are organized in [`slc/`](slc/)
 
-## Resources
+The collection includes course and textbook materials alongside personal notes and worksheets.
 
-| Resource | Link |
-|----------|------|
-| Course Website | [math.berkeley.edu](https://math.berkeley.edu/courses/math-110) |
-| Free Textbook | [linear.axler.net](https://linear.axler.net/) |
-| Homework Assignments | [textbook/README.md](./textbook/README.md) |
-
----
-
-## Acknowledgments
-
-Course materials based on *Linear Algebra Done Right* by Sheldon Axler, available freely at [linear.axler.net](https://linear.axler.net/).
