@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[top=.82in,bottom=.93in,left=.94in,right=.94in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{182F40}
+\definecolor{green}{HTML}{05675D}
+\definecolor{rulegray}{HTML}{CCD8DC}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\topic}[1]{\par\vspace{11pt}{\sffamily\bfseries\large\color{green}#1\par}\vspace{4pt}}
+\newcommand{\heading}[2]{{\sffamily\small\bfseries\color{green}#1\par}\vspace{7pt}{\bfseries\fontsize{23}{26}\selectfont #2\par}\vspace{12pt}}
+\newcommand{\workspace}{\par\vfill{\color{rulegray}\hrule}\vspace{19pt}{\color{rulegray}\hrule}\vspace{19pt}{\color{rulegray}\hrule}\vspace{5pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Math 110 \quad / \quad 3F}
+\fancyhead[R]{\small\sffamily Dual spaces and annihilators}
+\fancyfoot[L]{\small\sffamily Independent review \quad / \quad Axler 4e, \S 3F}
+\fancyfoot[R]{\small\sffamily\thepage\ / 2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\begin{document}
+\color{ink}\raggedright
+\heading{RECALL \quad / \quad Try one question at a time}{Which functionals survive a quotient?}
+Write \(V'=\mathcal L(V,\F)\) and \(U^0=\{f\in V':f(u)=0\text{ for every }u\in U\}\). A functional eats a vector and returns a scalar. Say aloud what each map below accepts.
+\topic{1 \quad Reverse an arrow}
+For \(T\colon V\to W\) and \(\varphi\in W'\), what is the domain of \(\varphi\circ T\)? Give the domain and codomain of \(T'\). If \(T\) is onto, prove \(T'\) is injective using an arbitrary \(w\in W\).
+\workspace
+\topic{2 \quad Evaluate a finite list}
+Suppose \(V\) is finite-dimensional and \(U=\operatorname{span}(v_1,\ldots,v_m)\). Define
+\[
+R\colon V'\longrightarrow\F^m,\qquad R(f)=(f(v_1),\ldots,f(v_m)).
+\]
+Identify \(\ker R\) using \(U^0\). If \(U\) is proper, construct a nonzero functional in this kernel. Finish with a complete condition for injectivity.
+\workspace
+\topic{3 \quad Remove the dimension assumption}
+Let \(U\) be any subspace of any \(V\) and \(\pi(v)=v+U\). Prove that \(\pi'\) identifies \((V/U)'\) with \(U^0\). For the harder inclusion, start with \(f\in U^0\). What value should the new functional assign to \(v+U\)?
+\workspace
+\vfill
+{\small\sffamily\color{green}Before turning the page, explain why the value is independent of the representative.}
+\newpage
+\heading{CHECK \quad / \quad 3F}{Follow a vector through the maps}
+\topic{1 \quad The direction is forced by composition}
+\[
+V\xrightarrow{\,T\,}W\xrightarrow{\,\varphi\,}\F,\qquad
+T'\colon W'\to V',\qquad (T'\varphi)(v)=\varphi(Tv).
+\]
+Suppose \(T'\varphi=0\). For every \(w\in W\), surjectivity supplies \(v\) with \(Tv=w\). Hence \(\varphi(w)=(T'\varphi)(v)=0\), so \(\ker T'=\{0\}\). No dimension count was needed.
+\topic{2 \quad Complete the equivalence}
+Vanishing on every \(v_j\) is equivalent by linearity to vanishing on their span. Thus \(\ker R=U^0\). If \(U=V\), the zero functional is the only one vanishing on \(U\).
+
+If \(U\ne V\), extend a basis of \(U\) to one of \(V\). Assign value \(1\) to one added vector and \(0\) to all other basis vectors. The linear extension belongs to \(U^0\) and is nonzero. Consequently
+\[
+R\text{ is injective}\quad\Longleftrightarrow\quad\ker R=\{0\}
+\quad\Longleftrightarrow\quad U=V.
+\]
+\topic{3 \quad Construct the inverse}
+Since \(\pi\) is onto, \(\pi'\) is injective by the first argument. Every \(\psi\circ\pi\) vanishes on \(U\), since \(\pi(u)\) is the zero coset for \(u\in U\).
+
+For \(f\in U^0\), define \(\psi(v+U)=f(v)\). Equal cosets give \(v-w\in U\), so \(f(v)-f(w)=0\). This proves well-definedness. The quotient operations give
+\[
+\psi(a(v+U)+b(w+U))=f(av+bw)=a\psi(v+U)+b\psi(w+U).
+\]
+Therefore \(\psi\in(V/U)'\) and \(\pi'\psi=f\). Restricting the codomain to \(U^0\) gives the desired isomorphism.
+\vfill
+{\small\sffamily\color{green}Retry with \(U=\operatorname{span}(1,1)\) in \(\R^2\). Which \(f(x,y)=ax+by\) factor through \(\pi\)?}
+\end{document}

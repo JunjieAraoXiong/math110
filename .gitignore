@@ -6,3 +6,9 @@
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+
+# Local files and temporary builds
+.claude/settings.local.json
+textbook/notes/.build-*/
+textbook/notes/latex/*.pdf
+*.tex.backup

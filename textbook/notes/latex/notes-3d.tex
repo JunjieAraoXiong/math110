@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[top=.82in,bottom=.93in,left=.94in,right=.94in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{182F40}
+\definecolor{green}{HTML}{05675D}
+\definecolor{rulegray}{HTML}{CCD8DC}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\topic}[1]{\par\vspace{11pt}{\sffamily\bfseries\large\color{green}#1\par}\vspace{4pt}}
+\newcommand{\heading}[2]{{\sffamily\small\bfseries\color{green}#1\par}\vspace{7pt}{\bfseries\fontsize{23}{26}\selectfont #2\par}\vspace{12pt}}
+\newcommand{\workspace}{\par\vfill{\color{rulegray}\hrule}\vspace{19pt}{\color{rulegray}\hrule}\vspace{19pt}{\color{rulegray}\hrule}\vspace{5pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Math 110 \quad / \quad 3D}
+\fancyhead[R]{\small\sffamily Invertibility and isomorphisms}
+\fancyfoot[L]{\small\sffamily Independent review \quad / \quad Axler 4e, \S 3D}
+\fancyfoot[R]{\small\sffamily\thepage\ / 2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\begin{document}
+\color{ink}\raggedright
+\heading{RECALL \quad / \quad Try one question at a time}{When can you reverse a linear map?}
+Let \(T\colon V\to V\) be linear, where \(V\) is finite-dimensional over \(\F\). Suppose \(Tv_1,\ldots,Tv_n\) is a basis of \(V\). You know nothing else about the original list.
+\topic{1 \quad Start with the outputs}
+Which property of \(T\) follows from the fact that the images span \(V\)? Prove it by taking an arbitrary \(w\in V\) and finding an input. Use only the spanning assumption.
+\workspace
+\topic{2 \quad Recover the inputs}
+Can you prove that \(v_1,\ldots,v_n\) is a basis in four lines? Name the theorem that lets you pass from a statement about the range to one about the kernel. Underline the step that uses finite dimension.
+\workspace
+\topic{3 \quad Change one hypothesis}
+Now work in the space of all real polynomials. Let \(D(p)=p'\) and let
+\[
+(Jp)(x)=\int_0^x p(t)\,dt.
+\]
+Compute \(DJp\) and \(JDp\). Which map is injective? Which is onto? Decide whether one identity is enough to call \(J\) the inverse of \(D\).
+\workspace
+\vfill
+{\small\sffamily\color{green}Before turning the page, distinguish an inverse on both sides from a one-sided inverse.}
+\newpage
+\heading{CHECK \quad / \quad 3D}{Three ways to check your proof}
+\topic{1 \quad Spanning gives surjectivity}
+For an arbitrary \(w\in V\), choose coefficients with \(w=\sum_j a_jTv_j\). Linearity gives
+\[
+w=T\!\left(\sum_j a_jv_j\right).
+\]
+Thus \(T\) is onto. This step only required the images to span.
+\topic{2 \quad Use the hypotheses once}
+Rank--nullity gives \(\dim\ker T=\dim V-\dim V=0\), so \(T\) is also injective and hence invertible. Applying \(T^{-1}\) to the image basis gives the required basis \(v_1,\ldots,v_n\), since an isomorphism carries bases to bases.
+
+If that last fact needs a proof, apply \(T\) to \(\sum_j a_jv_j=0\). Independence of the images forces every coefficient to vanish. There are \(n=\dim V\) vectors, so the independent list is a basis.
+\topic{3 \quad A one-sided inverse}
+The fundamental theorem of calculus gives
+\[
+DJp=p,\qquad JDp=p-p(0).
+\]
+Every polynomial has a preimage under \(D\), but constants lie in its kernel. The map \(J\) is injective because \(DJ=I\), and its range contains only polynomials vanishing at zero. The constant polynomial \(1\) shows \(JD\ne I\).
+
+\topic{An assumption worth remembering}
+For \(T\colon V\to W\) between finite-dimensional spaces of equal dimension, injective, surjective and invertible are equivalent. For unequal dimensions, projection \((x,y)\mapsto x\) is onto with nonzero kernel.
+\vfill
+\topic{Retry without notes}
+Suppose \(AB=I_V\) for endomorphisms of a finite-dimensional \(V\). Why must \(BA=I_V\)? Which two maps above defeat the conclusion in infinite dimension?
+\end{document}

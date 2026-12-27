@@ -1,0 +1,58 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[top=.82in,bottom=.93in,left=.94in,right=.94in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{182F40}
+\definecolor{green}{HTML}{05675D}
+\definecolor{rulegray}{HTML}{CCD8DC}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\topic}[1]{\par\vspace{11pt}{\sffamily\bfseries\large\color{green}#1\par}\vspace{4pt}}
+\newcommand{\heading}[2]{{\sffamily\small\bfseries\color{green}#1\par}\vspace{7pt}{\bfseries\fontsize{23}{26}\selectfont #2\par}\vspace{12pt}}
+\newcommand{\workspace}{\par\vfill{\color{rulegray}\hrule}\vspace{19pt}{\color{rulegray}\hrule}\vspace{19pt}{\color{rulegray}\hrule}\vspace{5pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Math 110 \quad / \quad 3E}
+\fancyhead[R]{\small\sffamily Products and quotients}
+\fancyfoot[L]{\small\sffamily Independent review \quad / \quad Axler 4e, \S 3E}
+\fancyfoot[R]{\small\sffamily\thepage\ / 2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\begin{document}
+\color{ink}\raggedright
+\heading{RECALL \quad / \quad Try one question at a time}{What information does a coset keep?}
+Let \(V=\R^3\), \(U=\{(0,0,z):z\in\R\}\) and \(\pi(v)=v+U\). Draw the set of representatives of \((2,-1,0)+U\).
+\topic{1 \quad Equality of cosets}
+Which of \((2,-1,7)\), \((2,1,0)\) and \((2,-1,-3)\) have the same image under \(\pi\) as \((2,-1,0)\)? Express your test for general \(v,w\in V\) using their difference.
+\workspace
+\topic{2 \quad Choose a rule}
+A function on \(V/U\) must give each coset one value. Decide which proposed rules work. For each failure, give two representatives of one coset with different outputs.
+\[
+A((x,y,z)+U)=(x,y),\qquad B((x,y,z)+U)=x+z.
+\]
+Can you write an inverse for the rule that works? Specify its domain.
+\workspace
+\topic{3 \quad Find the general condition}
+For a linear map \(T\colon V\to W\), when does \(\widetilde T(v+U)=Tv\) define a map on \(V/U\)? When is this map injective? Use only subspaces and kernels in your answers.
+\workspace
+\vfill
+{\small\sffamily\color{green}Before turning the page, give an example of a well-defined map that fails to be injective.}
+\newpage
+\heading{CHECK \quad / \quad 3E}{Compare representatives first}
+\topic{1 \quad One vertical line is one vector in the quotient}
+Two cosets are equal exactly when \(v-w\in U\). Indeed, equality puts \(v\) in \(w+U\). Conversely, translating \(U\) by one of its own vectors leaves it unchanged. Here the first and third candidates stay on the same vertical line.
+\topic{2 \quad Reconstruct a coset}
+Adding \((0,0,z')\) preserves \((x,y)\), so \(A\) is well-defined. Its inverse is the linear map
+\[
+\R^2\longrightarrow V/U,\qquad(a,b)\longmapsto(a,b,0)+U.
+\]
+One composition returns \((a,b)\). The other returns \((x,y,0)+U=(x,y,z)+U\). For \(B\), representatives \((0,0,0)\) and \((0,0,1)\) give \(0\) and \(1\) for the zero coset.
+\topic{3 \quad Well-definedness versus injectivity}
+If the proposed map is well-defined, every \(u\in U\) represents \(0+U\), so \(Tu=T0=0\). Conversely, if \(U\subseteq\ker T\) then
+\[
+v+U=w+U \ \Longrightarrow\ v-w\in U\ \Longrightarrow\ Tv=Tw.
+\]
+The quotient operations now give linearity. The only cosets sent to zero are the \(v+U\) for \(v\in\ker T\). Thus \(\widetilde T\) is injective exactly when \(\ker T=U\). For example \(T(x,y,z)=x\) descends to the quotient but kills the nonzero coset \((0,1,0)+U\).
+\topic{Connect products and quotients}
+The product \(X\times Y\) records both entries. The map \((x,y)\mapsto x\) forgets the second, so \((X\times Y)/(\{0\}\times Y)\cong X\). In finite dimensions this agrees with \(\dim(V/U)=\dim V-\dim U\).
+\vfill
+{\small\sffamily\color{green}Retry with \(U\) the diagonal in \(\R^2\). Can a sum or a difference label each coset uniquely?}
+\end{document}
