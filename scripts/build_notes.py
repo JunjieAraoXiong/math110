@@ -45,7 +45,11 @@ def main():
             jobs = [pool.submit(build, sources[k], out) for k in keys]
             pdfs = [job.result() for job in jobs]
         for pdf in pdfs:
-            pdf.replace(NOTES / pdf.name)
+            target = NOTES / pdf.name
+            if target.is_file() and target.read_bytes() == pdf.read_bytes():
+                print(f"Unchanged {pdf.name}")
+                continue
+            pdf.replace(target)
             print(f"Built {pdf.name}")
 
 
